@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liv Haibara</title>
+<meta name="claude:search" content="One-page artist website for Liv Haibara, an AI-generated singer. It shows a glitching brush-script logo, a short introduction, a music video frame and a custom audio player with a track list and a live visualizer. Dark, cinematic look with a deep red accent, like a modern musician landing page or EPK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Syne:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a0b;--bg2:#141113;--ink:#f3eeea;--mute:#9b9196;--red:#ba0b2f;--red2:#ff2b55;--line:#ffffff17}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Syne,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:110px 0 70px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:-2;background:radial-gradient(40% 45% at 50% 42%,#ba0b2f55,transparent 70%),radial-gradient(30% 30% at 80% 80%,#5a0a2a40,transparent 70%);animation:breathe 9s ease-in-out infinite}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px)}
+@keyframes breathe{50%{transform:scale(1.08) translateY(-2%);opacity:.8}}
+.logo{position:relative;font-family:"Yuji Boku",serif;font-size:clamp(84px,19vw,250px);line-height:1;letter-spacing:-.02em;text-align:center;user-select:none}
+.logo span{display:block;position:relative}
+.logo .r,.logo .b{position:absolute;inset:0;mix-blend-mode:screen;opacity:.85}
+.logo .r{color:#ff1744;animation:gr 3.2s steps(1) infinite}
+.logo .b{color:#00e5ff;animation:gb 3.2s steps(1) infinite}
+.logo .m{color:var(--ink);animation:intro 1.4s steps(8) both}
+.seal{position:absolute;right:-.18em;top:.06em;width:.2em;height:.2em;border-radius:50%;background:var(--red);box-shadow:0 0 40px var(--red2);animation:intro 1.4s .2s steps(6) both}
+@keyframes gr{0%,100%{transform:translate(-3px,0);clip-path:inset(0)}8%{transform:translate(-14px,2px);clip-path:inset(20% 0 55% 0)}10%{transform:translate(-3px,0);clip-path:inset(0)}52%{transform:translate(10px,-2px);clip-path:inset(62% 0 12% 0)}55%{transform:translate(-3px,0);clip-path:inset(0)}}
+@keyframes gb{0%,100%{transform:translate(3px,0);clip-path:inset(0)}8%{transform:translate(12px,-1px);clip-path:inset(40% 0 30% 0)}10%{transform:translate(3px,0);clip-path:inset(0)}52%{transform:translate(-9px,2px);clip-path:inset(8% 0 70% 0)}55%{transform:translate(3px,0);clip-path:inset(0)}}
+@keyframes intro{0%{opacity:0;filter:blur(8px);transform:translateX(-20px) skewX(20deg)}40%{opacity:1;transform:translateX(12px)}60%{opacity:.3}100%{opacity:1;filter:none;transform:none}}
+.name{font-family:Syne;font-weight:800;font-size:clamp(34px,6vw,64px);letter-spacing:.04em;text-align:center;margin-top:8px}
+.intro{max-width:620px;margin:22px auto 0;text-align:center;color:#d6cdd1;font-size:clamp(16px,1.6vw,18px)}
+.tag{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:8px 14px;border:1px solid #ba0b2f88;border-radius:99px;font-size:13px;color:#ffb3c2;background:#ba0b2f1a}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red2);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
+.btn.g{border:1px solid var(--line)}.btn.g:hover{border-color:#fff5}
+.hc{text-align:center}
+</style>
+<header class="hero" id="top"><div class="wrap hc">
+  <div class="logo" aria-label="Haibara">
+    <span class="r" aria-hidden="true">ハイバラ</span><span class="b" aria-hidden="true">ハイバラ</span><span class="m">ハイバラ</span><i class="seal"></i>
+  </div>
+  <h1 class="name">LIV HAIBARA</h1>
+  <p class="intro">Liv is an AI-generated artist who never quite fit in anywhere. Her songs are about growing up, falling apart and finding the bright garden behind every dark wall. Debut album <em>lost youth</em> is on its way.</p>
+  <span class="tag">Virtual artist · created with AI</span>
+  <div class="cta"><a class="btn p" href="#clip">Watch the teasers</a><a class="btn g" href="#songs">Listen now</a></div>
+</div></header>
+
+<style>
+section{padding:clamp(70px,10vw,130px) 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{font-size:clamp(34px,5vw,52px)}
+.head p{color:var(--mute);margin:0;max-width:420px}
+.vids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.16fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+@media(max-width:760px){.vids{grid-template-columns:minmax(0,1fr)}.vids .v.tall{max-width:340px;width:100%;margin:0 auto}}
+.v figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
+.v figcaption b{font-family:Syne;font-size:clamp(20px,2.2vw,26px);font-weight:700}
+.v figcaption a{font-size:14px;color:var(--mute);text-decoration:none}.v figcaption a:hover{color:var(--red2)}
+.v{margin:0}
+.clip{position:relative;aspect-ratio:var(--ar);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px -40px #ba0b2f88,0 0 0 1px var(--line)}
+.clip video,.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.poster{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 80% at 30% 70%,#ba0b2f66,transparent 60%),radial-gradient(50% 60% at 75% 25%,#3b1d4d88,transparent 65%),linear-gradient(160deg,#1b1218,#060506);cursor:pointer}
+.poster.lb{background:radial-gradient(50% 70% at 70% 60%,#4b2a8a77,transparent 60%),radial-gradient(40% 60% at 20% 30%,#ba0b2f55,transparent 65%),linear-gradient(160deg,#120f1c,#050408)}
+.poster::before{content:attr(data-t);position:absolute;left:5%;bottom:7%;font-family:Syne;font-weight:500;font-size:clamp(22px,3.4vw,40px);letter-spacing:.3em;color:#fffc}
+.poster::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 7px)}
+.play{position:relative;z-index:1;width:clamp(72px,9vw,104px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#ffffff14;backdrop-filter:blur(10px);border:1px solid #fff3;transition:transform .25s,background .25s}
+.poster:hover .play{transform:scale(1.08);background:var(--red)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<section id="clip"><div class="wrap">
+  <div class="head"><h2>Videos</h2><p>First glimpses of <em>lost youth</em>. The full music videos drop soon.</p></div>
+  <div class="vids" id="vids"></div>
+</div></section>
+
+<style>
+#photos{padding-top:0}
+.gnav{display:flex;gap:8px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s}
+.gnav button:hover{background:#ffffff12}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,calc((100vw - 1240px)/2 + 40px)) 8px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.ph{flex:0 0 clamp(220px,28vw,340px);aspect-ratio:4/5;margin:0;position:relative;border-radius:18px;overflow:hidden;scroll-snap-align:center;background:var(--g)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ph:hover img{transform:scale(1.05)}
+.ph figcaption{position:absolute;left:16px;bottom:14px;font-size:14px;color:#fffd}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#0008);pointer-events:none}
+</style>
+<section id="photos">
+  <div class="wrap head"><h2>Moments</h2><div class="gnav"><button id="gPrev" aria-label="Previous photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button id="gNext" aria-label="Next photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+  <p class="wrap note">Placeholder tiles, Liv’s social media pictures go here.</p>
+</section>
+
+<style>
+#songs{background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg))}
+.player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);background:#ffffff08;border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px)}
+@media(max-width:820px){.player{grid-template-columns:minmax(0,1fr)}}
+.cover{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--c,linear-gradient(140deg,#ba0b2f,#2a0812))}
+.cover b{position:absolute;inset:auto 0 0 0;padding:22px;font-family:Syne;font-size:clamp(30px,4vw,46px);letter-spacing:.06em;font-weight:500}
+.cover em{position:absolute;top:18px;right:20px;font-family:"Yuji Boku";font-style:normal;font-size:26px;opacity:.85}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.now{display:flex;flex-direction:column;gap:18px}
+.meta small{color:var(--mute);font-size:14px}
+.meta h3{font-size:clamp(28px,3.4vw,40px);margin-top:4px}
+.seek{display:grid;gap:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red2) var(--p,0%),#ffffff22 var(--p,0%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red2) var(--p,0%),#ffffff22 var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ba0b2f55}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.times{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctrl{display:flex;align-items:center;gap:10px}
+.ctrl button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.ctrl button:hover{background:#ffffff12}
+.ctrl .pp{width:64px;height:64px;background:var(--red);box-shadow:0 10px 40px -8px var(--red2)}
+.ctrl .pp:hover{background:var(--red2)}
+.vol{margin-left:auto;display:flex;align-items:center;gap:8px;width:150px}
+.list{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li button{width:100%;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px solid var(--line);text-align:left;border-radius:0;transition:background .2s}
+.list li button:hover{background:#ffffff08}
+.list .n{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.list .t{font-weight:500}
+.list .t small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.list .d{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.list .on .t,.list .on .n{color:var(--red2)}
+.eq{display:none;gap:2px;align-items:end;height:14px}.on .eq{display:flex}.on .ix{display:none}
+.eq i{width:3px;background:var(--red2);animation:eq .8s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+.paused .eq i{animation-play-state:paused}
+@keyframes eq{from{height:3px}to{height:14px}}
+</style>
+<section id="songs"><div class="wrap">
+  <div class="head"><h2>Songs</h2><p>First tracks from <em>lost youth</em>. Floating yet driving, dark but full of courage.</p></div>
+  <div class="player">
+    <div class="cover" id="cover"><canvas id="viz"></canvas><em>ハイバラ</em><b id="cTitle">beyond</b></div>
+    <div class="now">
+      <div class="meta"><small>Liv Haibara · lost youth</small><h3 id="title">beyond</h3></div>
+      <div class="seek">
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+        <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+      </div>
+      <div class="ctrl">
+        <button id="prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button id="pp" class="pp" aria-label="Play"><svg id="ppI" width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>
+        <button id="next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6zm10-12h2v12h-2z"/></svg></button>
+        <div class="vol"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume" style="--p:80%"></div>
+      </div>
+      <ul class="list" id="list"></ul>
+      <p class="note">Demo sounds stand in until the real song files are added.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+  <span>© 2026 Liv Haibara · lost youth. Liv is a virtual artist; vocals, visuals and video are created with AI.</span>
+  <a href="https://instagram.com/livtaibara">@livtaibara</a>
+</div></footer>
+
+<script>
+{
+/* ===== Tracks: set src to your files, e.g. "audio/beyond.mp3". Empty src = demo sound ===== */
+const tracks=[
+  {t:"beyond",s:"Single · 2026",src:"",c:"linear-gradient(140deg,#ba0b2f,#2a0812 70%)",k:[220,277.2,329.6,415.3]},
+  {t:"ashes",s:"lost youth",src:"",c:"linear-gradient(140deg,#ff5a1f,#3a0a0a 70%)",k:[196,246.9,293.7,370]},
+  {t:"low battery",s:"lost youth",src:"",c:"linear-gradient(140deg,#4b2a8a,#0b0a14 70%)",k:[174.6,220,261.6,349.2]}
+];
+/* ===== Photos: put files from "Liv Social" / "beyond Shots" into img/ and set src ===== */
+const PHOTOS=[
+  {src:"",cap:"beyond",g:"linear-gradient(160deg,#ba0b2f,#1a0710)"},
+  {src:"",cap:"studio",g:"linear-gradient(160deg,#e9dfe3,#6d5a63)"},
+  {src:"",cap:"my mind in december",g:"linear-gradient(160deg,#2b3a55,#0b0d14)"},
+  {src:"",cap:"low battery",g:"linear-gradient(160deg,#4b2a8a,#0b0a14)"},
+  {src:"",cap:"ashes",g:"linear-gradient(160deg,#ff5a1f,#2a0a0a)"},
+  {src:"",cap:"between worlds",g:"linear-gradient(160deg,#6b1530,#120a0e)"}
+];
+/* ===== Videos (YouTube IDs) ===== */
+const VIDEOS=[
+  {t:"beyond",yt:"6oSi7cTeggw",url:"https://youtube.com/shorts/6oSi7cTeggw",ar:"9/16",cls:"tall"},
+  {t:"low battery",yt:"XNar2uxmENA",url:"https://youtu.be/XNar2uxmENA",ar:"16/9",cls:"wide lb"}
+];
+const EMBED=!/claude\.ai|claudeusercontent/.test(location.hostname+document.referrer); // artifact preview blocks YouTube embeds → link out there
+
+const $=id=>document.getElementById(id);
+const audio=new Audio();audio.preload="metadata";
+let i=0,ctx,an,data,demo={};
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+
+function demoWav(k){ // soft pad, 24s, so the player works before real files exist
+  const sr=22050,len=sr*24,b=new ArrayBuffer(44+len*2),v=new DataView(b);
+  const w=(o,s)=>[...s].forEach((c,j)=>v.setUint8(o+j,c.charCodeAt(0)));
+  w(0,"RIFF");v.setUint32(4,36+len*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,len*2,true);
+  for(let n=0;n<len;n++){const t=n/sr,env=Math.min(1,t/2,(24-t)/2),beat=.6+.4*Math.exp(-((t*2)%1)*6);
+    let x=0;k.forEach((f,j)=>{x+=Math.sin(2*Math.PI*f*t+Math.sin(t*.7+j))*(j?.16:.24)});x+=Math.sin(2*Math.PI*k[0]/2*t)*.2*beat;
+    v.setInt16(44+n*2,Math.max(-1,Math.min(1,x*env*.55))*32767,true)}
+  return URL.createObjectURL(new Blob([b],{type:"audio/wav"}));
+}
+const srcOf=n=>tracks[n].src||(demo[n]??=demoWav(tracks[n].k));
+
+$("list").innerHTML=tracks.map((x,n)=>`<li><button data-n="${n}"><span class="n"><span class="ix">${String(n+1).padStart(2,"0")}</span><span class="eq"><i></i><i></i><i></i></span></span><span class="t">${x.t}<small>${x.s}</small></span><span class="d" id="d${n}">–</span></button></li>`).join("");
+
+function load(n,play){
+  i=(n+tracks.length)%tracks.length;const x=tracks[i];
+  audio.src=srcOf(i);$("title").textContent=x.t;$("cTitle").textContent=x.t;$("cover").style.setProperty("--c",x.c);
+  document.querySelectorAll("#list button").forEach(b=>b.parentElement.classList.toggle("on",+b.dataset.n===i));
+  if(play)go();
+}
+function setup(){
+  if(ctx)return;
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)();const s=ctx.createMediaElementSource(audio);an=ctx.createAnalyser();an.fftSize=128;
+  s.connect(an);an.connect(ctx.destination);data=new Uint8Array(an.frequencyBinCount);}catch(e){}
+}
+async function go(){setup();try{ctx&&ctx.resume();await audio.play()}catch(e){}}
+function ui(){
+  const p=!audio.paused;$("pp").setAttribute("aria-label",p?"Pause":"Play");
+  $("ppI").innerHTML=p?'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+  $("list").classList.toggle("paused",!p);
+}
+$("pp").onclick=()=>audio.paused?go():audio.pause();
+$("prev").onclick=()=>audio.currentTime>3?audio.currentTime=0:load(i-1,true);
+$("next").onclick=()=>load(i+1,true);
+$("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;+b.dataset.n===i?(audio.paused?go():audio.pause()):load(+b.dataset.n,true)};
+audio.onplay=audio.onpause=ui;
+audio.onended=()=>load(i+1,true);
+audio.onloadedmetadata=()=>{$("dur").textContent=fmt(audio.duration);$("d"+i).textContent=fmt(audio.duration)};
+let drag=false;
+audio.ontimeupdate=()=>{if(drag)return;const p=audio.currentTime/audio.duration||0;$("seek").value=p*1000;$("seek").style.setProperty("--p",p*100+"%");$("cur").textContent=fmt(audio.currentTime)};
+$("seek").oninput=e=>{drag=true;e.target.style.setProperty("--p",e.target.value/10+"%");$("cur").textContent=fmt(e.target.value/1000*audio.duration)};
+$("seek").onchange=e=>{audio.currentTime=e.target.value/1000*audio.duration;drag=false};
+$("vol").oninput=e=>{audio.volume=e.target.value/100;e.target.style.setProperty("--p",e.target.value+"%")};
+audio.volume=.8;
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|BUTTON|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$("pp").click()}});
+
+/* visualizer */
+const cv=$("viz"),g=cv.getContext("2d");
+const viz=new ResizeObserver(()=>{cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio});viz.observe(cv);
+(function draw(){
+  requestAnimationFrame(draw);g.clearRect(0,0,cv.width,cv.height);
+  const W=cv.width,H=cv.height,N=48,bw=W/N;
+  if(an&&!audio.paused)an.getByteFrequencyData(data);
+  for(let n=0;n<N;n++){
+    const v=an&&!audio.paused?data[Math.floor(n*data.length/N*.8)]/255:.04+.03*Math.sin(Date.now()/700+n/3);
+    const h=v*H*.55;g.fillStyle=`rgba(255,${80+v*120|0},${120+v*80|0},${.25+v*.6})`;
+    g.fillRect(n*bw+bw*.2,H*.62-h,bw*.6,h);g.fillStyle="rgba(255,255,255,.08)";g.fillRect(n*bw+bw*.2,H*.62+4,bw*.6,h*.35);
+  }
+})();
+load(0,false);
+
+/* clip */
+$("vids").innerHTML=VIDEOS.map((v,n)=>`<figure class="v ${v.cls.split(" ")[0]}"><div class="clip" style="--ar:${v.ar}"><a class="poster ${v.cls.split(" ")[1]||""}" data-n="${n}" data-t="${v.t}" href="${v.url}" aria-label="Play the ${v.t} teaser"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a></div><figcaption><b>${v.t}</b><a href="${v.url}">Teaser · YouTube ↗</a></figcaption></figure>`).join("");
+$("vids").onclick=e=>{
+  const a=e.target.closest(".poster");if(!a||!EMBED)return;
+  e.preventDefault();audio.pause();const v=VIDEOS[+a.dataset.n];
+  a.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title="${v.t} teaser"></iframe>`;
+};
+
+/* gallery */
+$("gal").innerHTML=PHOTOS.map((p,n)=>`<figure class="ph" style="--g:${p.g}">${p.src?`<img src="${p.src}" alt="${p.cap}" loading="lazy">`:""}<figcaption>${p.cap}</figcaption></figure>`).join("");
+const gal=$("gal"),step=d=>gal.scrollBy({left:d*gal.clientWidth*.7,behavior:"smooth"});
+$("gPrev").onclick=()=>step(-1);$("gNext").onclick=()=>step(1);
+gal.onkeydown=e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)};
+}
+</script>
+</body>
+</html>
