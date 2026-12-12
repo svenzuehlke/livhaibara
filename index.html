@@ -8,11 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Syne:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0a0b;--bg2:#141113;--ink:#f3eeea;--mute:#9b9196;--red:#ba0b2f;--red2:#ff2b55;--line:#ffffff17}
+@font-face{font-family:Kantor;src:url(fonts/Kantor.woff2) format("woff2"),url(fonts/Kantor.woff) format("woff"),url(fonts/Kantor.otf) format("opentype"),url(fonts/Kantor.ttf) format("truetype");font-display:swap}
+:root{--brand:Kantor,Syne,sans-serif;color-scheme:dark;--bg:#0b0a0b;--bg2:#141113;--ink:#f3eeea;--mute:#9b9196;--red:#ba0b2f;--red2:#ff2b55;--line:#ffffff17}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Syne,sans-serif;line-height:1.05;margin:0}
+h1,h2,h3{font-family:var(--brand);line-height:1.05;margin:0}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -39,7 +40,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;ba
 @keyframes gr{0%,100%{transform:translate(-3px,0);clip-path:inset(0)}8%{transform:translate(-14px,2px);clip-path:inset(20% 0 55% 0)}10%{transform:translate(-3px,0);clip-path:inset(0)}52%{transform:translate(10px,-2px);clip-path:inset(62% 0 12% 0)}55%{transform:translate(-3px,0);clip-path:inset(0)}}
 @keyframes gb{0%,100%{transform:translate(3px,0);clip-path:inset(0)}8%{transform:translate(12px,-1px);clip-path:inset(40% 0 30% 0)}10%{transform:translate(3px,0);clip-path:inset(0)}52%{transform:translate(-9px,2px);clip-path:inset(8% 0 70% 0)}55%{transform:translate(3px,0);clip-path:inset(0)}}
 @keyframes intro{0%{opacity:0;filter:blur(8px);transform:translateX(-20px) skewX(20deg)}40%{opacity:1;transform:translateX(12px)}60%{opacity:.3}100%{opacity:1;filter:none;transform:none}}
-.name{font-family:Syne;font-weight:800;font-size:clamp(34px,6vw,64px);letter-spacing:.04em;text-align:center;margin-top:8px}
+.name{font-family:var(--brand);font-weight:800;font-size:clamp(34px,6vw,64px);letter-spacing:.04em;text-align:center;margin-top:8px}
 .intro{max-width:620px;margin:22px auto 0;text-align:center;color:#d6cdd1;font-size:clamp(16px,1.6vw,18px)}
 .tag{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:8px 14px;border:1px solid #ba0b2f88;border-radius:99px;font-size:13px;color:#ffb3c2;background:#ba0b2f1a}
 .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red2);animation:blink 1.6s infinite}
@@ -68,14 +69,14 @@ section{padding:clamp(70px,10vw,130px) 0}
 .vids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.16fr);gap:clamp(16px,2.4vw,28px);align-items:start}
 @media(max-width:760px){.vids{grid-template-columns:minmax(0,1fr)}.vids .v.tall{max-width:340px;width:100%;margin:0 auto}}
 .v figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
-.v figcaption b{font-family:Syne;font-size:clamp(20px,2.2vw,26px);font-weight:700}
+.v figcaption b{font-family:var(--brand);font-size:clamp(20px,2.2vw,26px);font-weight:700}
 .v figcaption a{font-size:14px;color:var(--mute);text-decoration:none}.v figcaption a:hover{color:var(--red2)}
 .v{margin:0}
 .clip{position:relative;aspect-ratio:var(--ar);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px -40px #ba0b2f88,0 0 0 1px var(--line)}
 .clip video,.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .poster{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 80% at 30% 70%,#ba0b2f66,transparent 60%),radial-gradient(50% 60% at 75% 25%,#3b1d4d88,transparent 65%),linear-gradient(160deg,#1b1218,#060506);cursor:pointer}
 .poster.lb{background:radial-gradient(50% 70% at 70% 60%,#4b2a8a77,transparent 60%),radial-gradient(40% 60% at 20% 30%,#ba0b2f55,transparent 65%),linear-gradient(160deg,#120f1c,#050408)}
-.poster::before{content:attr(data-t);position:absolute;left:5%;bottom:7%;font-family:Syne;font-weight:500;font-size:clamp(22px,3.4vw,40px);letter-spacing:.3em;color:#fffc}
+.poster::before{content:attr(data-t);position:absolute;left:5%;bottom:7%;font-family:var(--brand);font-weight:500;font-size:clamp(22px,3.4vw,40px);letter-spacing:.3em;color:#fffc}
 .poster::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 7px)}
 .play{position:relative;z-index:1;width:clamp(72px,9vw,104px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#ffffff14;backdrop-filter:blur(10px);border:1px solid #fff3;transition:transform .25s,background .25s}
 .poster:hover .play{transform:scale(1.08);background:var(--red)}
@@ -110,7 +111,7 @@ section{padding:clamp(70px,10vw,130px) 0}
 .player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);background:#ffffff08;border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px)}
 @media(max-width:820px){.player{grid-template-columns:minmax(0,1fr)}}
 .cover{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--c,linear-gradient(140deg,#ba0b2f,#2a0812))}
-.cover b{position:absolute;inset:auto 0 0 0;padding:22px;font-family:Syne;font-size:clamp(30px,4vw,46px);letter-spacing:.06em;font-weight:500}
+.cover b{position:absolute;inset:auto 0 0 0;padding:22px;font-family:var(--brand);font-size:clamp(30px,4vw,46px);letter-spacing:.06em;font-weight:500}
 .cover em{position:absolute;top:18px;right:20px;font-family:"Yuji Boku";font-style:normal;font-size:26px;opacity:.85}
 .cover canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
 .now{display:flex;flex-direction:column;gap:18px}
