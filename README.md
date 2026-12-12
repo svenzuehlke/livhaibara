@@ -8,6 +8,6 @@ Everything lives in `index.html` (no build step). Host it anywhere static, e.g. 
 
 All content is configured at the top of the `<script>` block in `index.html`:
 
-- **Songs:** put MP3s in `audio/` and set `src` in `tracks` (e.g. `"audio/beyond.mp3"`). Empty `src` plays a demo sound.
-- **Photos:** put images in `img/` and set `src` in `PHOTOS`.
+- **Songs:** MP3s live in `audio/`, listed in `tracks` (title, duration, cover image).
+- **Photos:** images live in `img/`, listed in `PHOTOS` (gallery) and used for hero, video posters and covers.
 - **Videos:** YouTube IDs in `VIDEOS`.

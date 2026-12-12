@@ -4,85 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liv Haibara</title>
-<meta name="claude:search" content="One-page artist website for Liv Haibara, an AI-generated singer. It shows a glitching brush-script logo, a short introduction, a music video frame and a custom audio player with a track list and a live visualizer. Dark, cinematic look with a deep red accent, like a modern musician landing page or EPK.">
+<meta name="claude:search" content="One-page artist website for Liv Haibara, an AI-generated singer. A flowing black and red shader moves behind her portrait, glitching brush-script logo, video teasers, a photo gallery and a custom audio player with a live visualizer. Dark, cinematic musician landing page or EPK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Syne:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:Kantor;src:url(fonts/Kantor.woff2) format("woff2"),url(fonts/Kantor.woff) format("woff"),url(fonts/Kantor.otf) format("opentype"),url(fonts/Kantor.ttf) format("truetype");font-weight:400;font-display:swap}
-:root{--brand:Kantor,Syne,sans-serif;color-scheme:dark;--bg:#0b0a0b;--bg2:#141113;--ink:#f3eeea;--mute:#9b9196;--red:#ba0b2f;--red2:#ff2b55;--line:#ffffff17}
+@font-face{font-family:Kantor;src:url(fonts/Kantor.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--brand:Kantor,"Inter Tight",sans-serif;--bg:#070606;--ink:#f3eeea;--mute:#a59a9f;--red:#ba0b2f;--red2:#ff2b55;--line:#ffffff1a;--glass:#0a0708b8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--brand);font-weight:400;font-synthesis:none;line-height:1.05;margin:0}
-a{color:inherit}
+h1,h2,h3{font-family:var(--brand);font-weight:400;font-synthesis:none;line-height:1;margin:0}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");z-index:50}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:radial-gradient(60% 60% at 70% 40%,#ba0b2f66,transparent 70%),#070606}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");z-index:50}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <style>
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:110px 0 70px;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:-20%;z-index:-2;background:radial-gradient(40% 45% at 50% 42%,#ba0b2f55,transparent 70%),radial-gradient(30% 30% at 80% 80%,#5a0a2a40,transparent 70%);animation:breathe 9s ease-in-out infinite}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px)}
-@keyframes breathe{50%{transform:scale(1.08) translateY(-2%);opacity:.8}}
-.logo{position:relative;font-family:"Yuji Boku",serif;font-size:clamp(84px,19vw,250px);line-height:1;letter-spacing:-.02em;text-align:center;user-select:none}
-.logo span{display:block;position:relative}
+.hero{min-height:100svh;display:grid;align-items:center;padding:48px 0 64px;position:relative}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;max-width:420px;margin:0 auto}}
+.logo{position:relative;display:inline-block;white-space:nowrap;font-family:"Yuji Boku",serif;font-size:clamp(64px,9vw,132px);line-height:1;letter-spacing:-.02em;user-select:none}
+.logo span{display:block}
 .logo .r,.logo .b{position:absolute;inset:0;mix-blend-mode:screen;opacity:.85}
-.logo .r{color:#ff1744;animation:gr 3.2s steps(1) infinite}
-.logo .b{color:#00e5ff;animation:gb 3.2s steps(1) infinite}
-.logo .m{color:var(--ink);animation:intro 1.4s steps(8) both}
-.seal{position:absolute;right:-.18em;top:.06em;width:.2em;height:.2em;border-radius:50%;background:var(--red);box-shadow:0 0 40px var(--red2);animation:intro 1.4s .2s steps(6) both}
+.logo .r{color:#ff1744;animation:gr 3.4s steps(1) infinite}
+.logo .b{color:#00e5ff;animation:gb 3.4s steps(1) infinite}
+.logo .m{position:relative;animation:intro 1.4s steps(8) both}
+.seal{position:absolute;right:-.2em;top:.04em;width:.2em;height:.2em;border-radius:50%;background:var(--red);box-shadow:0 0 40px var(--red2);animation:intro 1.4s .2s steps(6) both}
 @keyframes gr{0%,100%{transform:translate(-3px,0);clip-path:inset(0)}8%{transform:translate(-14px,2px);clip-path:inset(20% 0 55% 0)}10%{transform:translate(-3px,0);clip-path:inset(0)}52%{transform:translate(10px,-2px);clip-path:inset(62% 0 12% 0)}55%{transform:translate(-3px,0);clip-path:inset(0)}}
 @keyframes gb{0%,100%{transform:translate(3px,0);clip-path:inset(0)}8%{transform:translate(12px,-1px);clip-path:inset(40% 0 30% 0)}10%{transform:translate(3px,0);clip-path:inset(0)}52%{transform:translate(-9px,2px);clip-path:inset(8% 0 70% 0)}55%{transform:translate(3px,0);clip-path:inset(0)}}
 @keyframes intro{0%{opacity:0;filter:blur(8px);transform:translateX(-20px) skewX(20deg)}40%{opacity:1;transform:translateX(12px)}60%{opacity:.3}100%{opacity:1;filter:none;transform:none}}
-.name{font-family:var(--brand);font-weight:400;font-synthesis:none;font-size:clamp(34px,6vw,64px);letter-spacing:.04em;text-align:center;margin-top:8px}
-.intro{max-width:620px;margin:22px auto 0;text-align:center;color:#d6cdd1;font-size:clamp(16px,1.6vw,18px)}
-.tag{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:8px 14px;border:1px solid #ba0b2f88;border-radius:99px;font-size:13px;color:#ffb3c2;background:#ba0b2f1a}
+.name{font-size:clamp(52px,8.5vw,120px);letter-spacing:.02em;margin-top:6px}
+.intro{max-width:520px;margin:22px 0 0;color:#ddd3d7;font-size:clamp(16px,1.5vw,18px)}
+.tag{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 14px;border:1px solid #ba0b2f99;border-radius:99px;font-size:13px;color:#ffb3c2;background:#ba0b2f22;backdrop-filter:blur(6px)}
 .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red2);animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.2}}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
 .btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
-.btn.g{border:1px solid var(--line)}.btn.g:hover{border-color:#fff5}
-.hc{text-align:center}
+.btn.g{border:1px solid #ffffff33;background:#00000040;backdrop-filter:blur(6px)}.btn.g:hover{border-color:#fff8}
+.portrait{position:relative;width:100%;aspect-ratio:4/5;max-height:82svh;justify-self:end}
+.portrait .f{position:absolute;inset:0;border-radius:24px;overflow:hidden;box-shadow:0 40px 120px -30px #ba0b2fcc,0 0 0 1px #ffffff22;transform:rotate(1.5deg);transition:transform .6s}
+.portrait:hover .f{transform:rotate(0) scale(1.01)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .ghost{mix-blend-mode:screen;opacity:0;filter:url(#rg)}
+.portrait:hover .ghost{opacity:.55;animation:jit .5s steps(2) infinite}
+@keyframes jit{50%{transform:translate(6px,-2px)}}
+.portrait .f::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#07060699),repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 4px)}
+.portrait small{position:absolute;left:18px;bottom:16px;z-index:1;font-size:13px;color:#fffc}
+.scroll{position:absolute;left:50%;bottom:18px;translate:-50% 0;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll i{width:1px;height:34px;background:linear-gradient(var(--red2),transparent);animation:drop 1.8s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 </style>
-<header class="hero" id="top"><div class="wrap hc">
-  <div class="logo" aria-label="Haibara">
-    <span class="r" aria-hidden="true">ハイバラ</span><span class="b" aria-hidden="true">ハイバラ</span><span class="m">ハイバラ</span><i class="seal"></i>
+<svg width="0" height="0" style="position:absolute"><filter id="rg"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>
+<header class="hero" id="top"><div class="wrap hgrid">
+  <div>
+    <div class="logo" aria-label="Haibara"><span class="r" aria-hidden="true">ハイバラ</span><span class="b" aria-hidden="true">ハイバラ</span><span class="m">ハイバラ</span><i class="seal"></i></div>
+    <h1 class="name">LIV HAIBARA</h1>
+    <p class="intro">Liv is an AI-generated artist who never quite fit in anywhere. Her songs are about growing up, falling apart and finding the bright garden behind every dark wall. Debut album <em>lost youth</em> is on its way.</p>
+    <span class="tag">Virtual artist · created with AI</span>
+    <div class="cta"><a class="btn p" href="#songs">Listen now</a><a class="btn g" href="#videos">Watch the teasers</a></div>
   </div>
-  <h1 class="name">LIV HAIBARA</h1>
-  <p class="intro">Liv is an AI-generated artist who never quite fit in anywhere. Her songs are about growing up, falling apart and finding the bright garden behind every dark wall. Debut album <em>lost youth</em> is on its way.</p>
-  <span class="tag">Virtual artist · created with AI</span>
-  <div class="cta"><a class="btn p" href="#clip">Watch the teasers</a><a class="btn g" href="#songs">Listen now</a></div>
-</div></header>
+  <div class="portrait"><div class="f"><img src="img/social-104.jpg" alt="Liv Haibara in a red-lit stairwell"><img class="ghost" src="img/social-104.jpg" alt=""></div></div>
+</div><span class="scroll"><i></i></span></header>
+
+<style>
+.marq{overflow:hidden;border-block:1px solid #ba0b2f66;background:#ba0b2f;color:#fff;padding:14px 0}
+.marq div{display:flex;width:max-content;animation:mq 28s linear infinite}
+.marq span{font-family:var(--brand);font-size:clamp(26px,3.4vw,40px);white-space:nowrap;padding-right:.6em}
+.marq b{font-family:"Yuji Boku";font-weight:400;opacity:.75;padding:0 .5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
 
 <style>
 section{padding:clamp(70px,10vw,130px) 0}
 .head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
-.head h2{font-size:clamp(34px,5vw,52px)}
+.head h2{font-size:clamp(44px,6.5vw,84px)}
 .head p{color:var(--mute);margin:0;max-width:420px}
 .vids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.16fr);gap:clamp(16px,2.4vw,28px);align-items:start}
-@media(max-width:760px){.vids{grid-template-columns:minmax(0,1fr)}.vids .v.tall{max-width:340px;width:100%;margin:0 auto}}
-.v figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
-.v figcaption b{font-family:var(--brand);font-weight:400;font-synthesis:none;font-size:clamp(20px,2.2vw,26px)}
-.v figcaption a{font-size:14px;color:var(--mute);text-decoration:none}.v figcaption a:hover{color:var(--red2)}
+@media(max-width:760px){.vids{grid-template-columns:minmax(0,1fr)}.vids .tall{max-width:340px;width:100%;margin:0 auto}}
 .v{margin:0}
-.clip{position:relative;aspect-ratio:var(--ar);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px -40px #ba0b2f88,0 0 0 1px var(--line)}
-.clip video,.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.poster{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 80% at 30% 70%,#ba0b2f66,transparent 60%),radial-gradient(50% 60% at 75% 25%,#3b1d4d88,transparent 65%),linear-gradient(160deg,#1b1218,#060506);cursor:pointer}
-.poster.lb{background:radial-gradient(50% 70% at 70% 60%,#4b2a8a77,transparent 60%),radial-gradient(40% 60% at 20% 30%,#ba0b2f55,transparent 65%),linear-gradient(160deg,#120f1c,#050408)}
-.poster::before{content:attr(data-t);position:absolute;left:5%;bottom:7%;font-family:var(--brand);font-weight:400;font-size:clamp(22px,3.4vw,40px);letter-spacing:.3em;color:#fffc}
-.poster::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 7px)}
-.play{position:relative;z-index:1;width:clamp(72px,9vw,104px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#ffffff14;backdrop-filter:blur(10px);border:1px solid #fff3;transition:transform .25s,background .25s}
+.v figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
+.v figcaption b{font-family:var(--brand);font-weight:400;font-size:clamp(24px,2.6vw,32px)}
+.v figcaption a{font-size:14px;color:var(--mute);text-decoration:none}.v figcaption a:hover{color:var(--red2)}
+.clip{position:relative;aspect-ratio:var(--ar);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px -40px #ba0b2f99,0 0 0 1px var(--line)}
+.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .4s;filter:saturate(.9) brightness(.8)}
+.poster:hover img{transform:scale(1.04);filter:none}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#000a)}
+.play{position:relative;z-index:1;width:clamp(68px,8vw,96px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;backdrop-filter:blur(10px);border:1px solid #fff4;transition:transform .25s,background .25s}
 .poster:hover .play{transform:scale(1.08);background:var(--red)}
-.note{font-size:13px;color:var(--mute);margin-top:12px}
 </style>
-<section id="clip"><div class="wrap">
+<section id="videos"><div class="wrap">
   <div class="head"><h2>Videos</h2><p>First glimpses of <em>lost youth</em>. The full music videos drop soon.</p></div>
   <div class="vids" id="vids"></div>
 </div></section>
@@ -90,33 +111,34 @@ section{padding:clamp(70px,10vw,130px) 0}
 <style>
 #photos{padding-top:0}
 .gnav{display:flex;gap:8px}
-.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s}
-.gnav button:hover{background:#ffffff12}
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,calc((100vw - 1240px)/2 + 40px)) 8px;scrollbar-width:none}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#00000040;display:grid;place-items:center;transition:background .2s}
+.gnav button:hover{background:var(--red)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,calc((100vw - 1240px)/2 + 40px)) 8px;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
-.ph{flex:0 0 clamp(220px,28vw,340px);aspect-ratio:4/5;margin:0;position:relative;border-radius:18px;overflow:hidden;scroll-snap-align:center;background:var(--g)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.ph:hover img{transform:scale(1.05)}
-.ph figcaption{position:absolute;left:16px;bottom:14px;font-size:14px;color:#fffd}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#0008);pointer-events:none}
+.ph{flex:0 0 clamp(220px,26vw,330px);aspect-ratio:4/5;margin:0;position:relative;border-radius:18px;overflow:hidden;scroll-snap-align:center;background:#1a1013}
+.ph:nth-child(even){margin-top:42px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .5s;filter:grayscale(.35)}
+.ph:hover img{transform:scale(1.05);filter:none}
+.ph figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font-size:14px;color:#fffd}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#000a);pointer-events:none}
 </style>
 <section id="photos">
   <div class="wrap head"><h2>Moments</h2><div class="gnav"><button id="gPrev" aria-label="Previous photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button id="gNext" aria-label="Next photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
   <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
-  <p class="wrap note">Placeholder tiles, Liv’s social media pictures go here.</p>
 </section>
 
 <style>
-#songs{background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg))}
-.player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);background:#ffffff08;border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px)}
+.player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px)}
 @media(max-width:820px){.player{grid-template-columns:minmax(0,1fr)}}
-.cover{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--c,linear-gradient(140deg,#ba0b2f,#2a0812))}
-.cover b{position:absolute;inset:auto 0 0 0;padding:22px;font-family:var(--brand);font-size:clamp(30px,4vw,46px);letter-spacing:.06em;font-weight:400}
-.cover em{position:absolute;top:18px;right:20px;font-family:"Yuji Boku";font-style:normal;font-size:26px;opacity:.85}
-.cover canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.cover{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#1a1013}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#000c)}
+.cover b{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px;font-family:var(--brand);font-size:clamp(34px,4.4vw,54px);font-weight:400;letter-spacing:.04em}
+.cover em{position:absolute;top:18px;right:20px;z-index:2;font-family:"Yuji Boku";font-style:normal;font-size:26px;opacity:.9}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;mix-blend-mode:screen}
 .now{display:flex;flex-direction:column;gap:18px}
 .meta small{color:var(--mute);font-size:14px}
-.meta h3{font-size:clamp(28px,3.4vw,40px);margin-top:4px}
+.meta h3{font-size:clamp(36px,4vw,52px);margin-top:4px}
 .seek{display:grid;gap:6px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red2) var(--p,0%),#ffffff22 var(--p,0%))}
@@ -131,24 +153,25 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .ctrl .pp:hover{background:var(--red2)}
 .vol{margin-left:auto;display:flex;align-items:center;gap:8px;width:150px}
 .list{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
-.list li button{width:100%;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px solid var(--line);text-align:left;border-radius:0;transition:background .2s}
+.list li button{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;transition:background .2s}
 .list li button:hover{background:#ffffff08}
-.list .n{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.list .th{position:relative;width:44px;height:44px;border-radius:8px;overflow:hidden}
+.list .th img{width:100%;height:100%;object-fit:cover}
 .list .t{font-weight:500}
 .list .t small{display:block;color:var(--mute);font-weight:400;font-size:13px}
 .list .d{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
-.list .on .t,.list .on .n{color:var(--red2)}
-.eq{display:none;gap:2px;align-items:end;height:14px}.on .eq{display:flex}.on .ix{display:none}
+.list .on .t{color:var(--red2)}
+.eq{position:absolute;inset:0;display:none;gap:2px;align-items:end;justify-content:center;padding-bottom:10px;background:#000a}.on .eq{display:flex}
 .eq i{width:3px;background:var(--red2);animation:eq .8s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
 .paused .eq i{animation-play-state:paused}
-@keyframes eq{from{height:3px}to{height:14px}}
+@keyframes eq{from{height:3px}to{height:16px}}
 </style>
 <section id="songs"><div class="wrap">
-  <div class="head"><h2>Songs</h2><p>First tracks from <em>lost youth</em>. Floating yet driving, dark but full of courage.</p></div>
+  <div class="head"><h2>Songs</h2><p>Five songs from <em>lost youth</em>. Floating yet driving, dark but full of courage.</p></div>
   <div class="player">
-    <div class="cover" id="cover"><canvas id="viz"></canvas><em>ハイバラ</em><b id="cTitle">beyond</b></div>
+    <div class="cover"><img id="cImg" src="img/social-61.jpg" alt=""><canvas id="viz"></canvas><em>ハイバラ</em><b id="cTitle">halfmoon</b></div>
     <div class="now">
-      <div class="meta"><small>Liv Haibara · lost youth</small><h3 id="title">beyond</h3></div>
+      <div class="meta"><small>Liv Haibara · lost youth</small><h3 id="title">halfmoon</h3></div>
       <div class="seek">
         <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
         <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
@@ -160,13 +183,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
         <div class="vol"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume" style="--p:80%"></div>
       </div>
       <ul class="list" id="list"></ul>
-      <p class="note">Demo sounds stand in until the real song files are added.</p>
     </div>
   </div>
 </div></section>
 
 <style>
-footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--mute);font-size:14px;background:#070606cc}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </style>
@@ -177,34 +199,47 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <script>
 {
-/* ===== Tracks: set src to your files, e.g. "audio/beyond.mp3". Empty src = demo sound ===== */
-const tracks=[
-  {t:"beyond",s:"Single · 2026",src:"",c:"linear-gradient(140deg,#ba0b2f,#2a0812 70%)",k:[220,277.2,329.6,415.3]},
-  {t:"ashes",s:"lost youth",src:"",c:"linear-gradient(140deg,#ff5a1f,#3a0a0a 70%)",k:[196,246.9,293.7,370]},
-  {t:"low battery",s:"lost youth",src:"",c:"linear-gradient(140deg,#4b2a8a,#0b0a14 70%)",k:[174.6,220,261.6,349.2]}
+/* ===== Content ===== */
+const tracks=[ // order of the album; empty src = demo sound
+  {t:"halfmoon",d:"3:09",s:"lost youth · 02",src:"audio/halfmoon.mp3",img:"img/social-61.jpg",k:[220,277.2,329.6,415.3]},
+  {t:"ashes",d:"3:41",s:"lost youth · 04",src:"audio/ashes.mp3",img:"img/social-77.jpg",k:[196,246.9,293.7,370]},
+  {t:"low battery",d:"1:25",s:"lost youth · 08",src:"audio/low_battery.mp3",img:"img/social-3.jpg",k:[174.6,220,261.6,349.2]},
+  {t:"kintsugi",d:"3:01",s:"lost youth · 09",src:"audio/kintsugi.mp3",img:"img/shots-46.jpg",k:[164.8,207.7,246.9,329.6]},
+  {t:"beyond",d:"4:32",s:"lost youth · 11",src:"audio/beyond.mp3",img:"img/social-27.jpg",k:[220,277.2,329.6,415.3]}
 ];
-/* ===== Photos: put files from "Liv Social" / "beyond Shots" into img/ and set src ===== */
-const PHOTOS=[
-  {src:"",cap:"beyond",g:"linear-gradient(160deg,#ba0b2f,#1a0710)"},
-  {src:"",cap:"studio",g:"linear-gradient(160deg,#e9dfe3,#6d5a63)"},
-  {src:"",cap:"my mind in december",g:"linear-gradient(160deg,#2b3a55,#0b0d14)"},
-  {src:"",cap:"low battery",g:"linear-gradient(160deg,#4b2a8a,#0b0a14)"},
-  {src:"",cap:"ashes",g:"linear-gradient(160deg,#ff5a1f,#2a0a0a)"},
-  {src:"",cap:"between worlds",g:"linear-gradient(160deg,#6b1530,#120a0e)"}
-];
-/* ===== Videos (YouTube IDs) ===== */
 const VIDEOS=[
-  {t:"beyond",yt:"6oSi7cTeggw",url:"https://youtube.com/shorts/6oSi7cTeggw",ar:"9/16",cls:"tall"},
-  {t:"low battery",yt:"XNar2uxmENA",url:"https://youtu.be/XNar2uxmENA",ar:"16/9",cls:"wide lb"}
+  {t:"beyond",yt:"6oSi7cTeggw",url:"https://youtube.com/shorts/6oSi7cTeggw",ar:"9/16",cls:"tall",img:"img/social-19.jpg"},
+  {t:"low battery",yt:"XNar2uxmENA",url:"https://youtu.be/XNar2uxmENA",ar:"16/9",cls:"wide",img:"img/social-23.jpg"}
 ];
-const EMBED=!/claude\.ai|claudeusercontent/.test(location.hostname+document.referrer); // artifact preview blocks YouTube embeds → link out there
+const PHOTOS=["social-100","social-116","social-11","social-118","social-108","social-55","social-41","social-56","social-61","social-83","social-1","shots-46"];
+const WORDS=["halfmoon","ashes","low battery","kintsugi","beyond","lost youth"];
 
 const $=id=>document.getElementById(id);
-const audio=new Audio();audio.preload="metadata";
-let i=0,ctx,an,data,demo={};
-const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+const EMBED=!/claude\.ai|claudeusercontent/.test(location.hostname+document.referrer);
 
-function demoWav(k){ // soft pad, 24s, so the player works before real files exist
+/* marquee */
+const row=WORDS.map(w=>`${w}<b>ハイバラ</b>`).join("");
+$("mq").innerHTML=`<span>${row}${row}</span><span>${row}${row}</span>`;
+
+/* videos */
+$("vids").innerHTML=VIDEOS.map((v,n)=>`<figure class="v ${v.cls}"><div class="clip" style="--ar:${v.ar}"><a class="poster" data-n="${n}" href="${v.url}" aria-label="Play the ${v.t} teaser"><img src="${v.img}" alt="" loading="lazy"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a></div><figcaption><b>${v.t}</b><a href="${v.url}">Teaser · YouTube ↗</a></figcaption></figure>`).join("");
+$("vids").onclick=e=>{
+  const a=e.target.closest(".poster");if(!a||!EMBED)return;
+  e.preventDefault();audio.pause();const v=VIDEOS[+a.dataset.n];
+  a.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title="${v.t} teaser"></iframe>`;
+};
+
+/* gallery */
+$("gal").innerHTML=PHOTOS.map(p=>`<figure class="ph"><img src="img/${p}.jpg" alt="Liv Haibara" loading="lazy"></figure>`).join("");
+const gal=$("gal"),step=d=>gal.scrollBy({left:d*gal.clientWidth*.7,behavior:"smooth"});
+$("gPrev").onclick=()=>step(-1);$("gNext").onclick=()=>step(1);
+gal.onkeydown=e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)};
+
+/* player */
+const audio=new Audio();audio.preload="metadata";
+let i=0,ctx,an,data,demo={},level=0;
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+function demoWav(k){
   const sr=22050,len=sr*24,b=new ArrayBuffer(44+len*2),v=new DataView(b);
   const w=(o,s)=>[...s].forEach((c,j)=>v.setUint8(o+j,c.charCodeAt(0)));
   w(0,"RIFF");v.setUint32(4,36+len*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
@@ -215,12 +250,10 @@ function demoWav(k){ // soft pad, 24s, so the player works before real files exi
   return URL.createObjectURL(new Blob([b],{type:"audio/wav"}));
 }
 const srcOf=n=>tracks[n].src||(demo[n]??=demoWav(tracks[n].k));
-
-$("list").innerHTML=tracks.map((x,n)=>`<li><button data-n="${n}"><span class="n"><span class="ix">${String(n+1).padStart(2,"0")}</span><span class="eq"><i></i><i></i><i></i></span></span><span class="t">${x.t}<small>${x.s}</small></span><span class="d" id="d${n}">–</span></button></li>`).join("");
-
+$("list").innerHTML=tracks.map((x,n)=>`<li><button data-n="${n}"><span class="th"><img src="${x.img}" alt=""><span class="eq"><i></i><i></i><i></i></span></span><span class="t">${x.t}<small>${x.s}</small></span><span class="d" id="d${n}">${x.d||"–"}</span></button></li>`).join("");
 function load(n,play){
   i=(n+tracks.length)%tracks.length;const x=tracks[i];
-  audio.src=srcOf(i);$("title").textContent=x.t;$("cTitle").textContent=x.t;$("cover").style.setProperty("--c",x.c);
+  audio.src=srcOf(i);$("title").textContent=x.t;$("cTitle").textContent=x.t;$("cImg").src=x.img;
   document.querySelectorAll("#list button").forEach(b=>b.parentElement.classList.toggle("on",+b.dataset.n===i));
   if(play)go();
 }
@@ -248,36 +281,64 @@ $("seek").oninput=e=>{drag=true;e.target.style.setProperty("--p",e.target.value/
 $("seek").onchange=e=>{audio.currentTime=e.target.value/1000*audio.duration;drag=false};
 $("vol").oninput=e=>{audio.volume=e.target.value/100;e.target.style.setProperty("--p",e.target.value+"%")};
 audio.volume=.8;
-document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|BUTTON|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$("pp").click()}});
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|BUTTON|TEXTAREA|A/.test(e.target.tagName)){e.preventDefault();$("pp").click()}});
 
-/* visualizer */
 const cv=$("viz"),g=cv.getContext("2d");
-const viz=new ResizeObserver(()=>{cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio});viz.observe(cv);
-(function draw(){
-  requestAnimationFrame(draw);g.clearRect(0,0,cv.width,cv.height);
-  const W=cv.width,H=cv.height,N=48,bw=W/N;
-  if(an&&!audio.paused)an.getByteFrequencyData(data);
+const vro=new ResizeObserver(()=>{cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio});vro.observe(cv);
+function drawViz(){
+  g.clearRect(0,0,cv.width,cv.height);
+  const W=cv.width,H=cv.height,N=48,bw=W/N,on=an&&!audio.paused;let sum=0;
+  if(on)an.getByteFrequencyData(data);
   for(let n=0;n<N;n++){
-    const v=an&&!audio.paused?data[Math.floor(n*data.length/N*.8)]/255:.04+.03*Math.sin(Date.now()/700+n/3);
-    const h=v*H*.55;g.fillStyle=`rgba(255,${80+v*120|0},${120+v*80|0},${.25+v*.6})`;
-    g.fillRect(n*bw+bw*.2,H*.62-h,bw*.6,h);g.fillStyle="rgba(255,255,255,.08)";g.fillRect(n*bw+bw*.2,H*.62+4,bw*.6,h*.35);
+    const v=on?data[Math.floor(n*data.length/N*.8)]/255:.03+.02*Math.sin(Date.now()/700+n/3);sum+=v;
+    const h=v*H*.32;g.fillStyle=`rgba(255,${60+v*110|0},${100+v*80|0},${.3+v*.6})`;g.fillRect(n*bw+bw*.2,H*.97-h,bw*.6,h);
   }
-})();
+  level+=((on?sum/N:0)-level)*.1;
+}
 load(0,false);
 
-/* clip */
-$("vids").innerHTML=VIDEOS.map((v,n)=>`<figure class="v ${v.cls.split(" ")[0]}"><div class="clip" style="--ar:${v.ar}"><a class="poster ${v.cls.split(" ")[1]||""}" data-n="${n}" data-t="${v.t}" href="${v.url}" aria-label="Play the ${v.t} teaser"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a></div><figcaption><b>${v.t}</b><a href="${v.url}">Teaser · YouTube ↗</a></figcaption></figure>`).join("");
-$("vids").onclick=e=>{
-  const a=e.target.closest(".poster");if(!a||!EMBED)return;
-  e.preventDefault();audio.pause();const v=VIDEOS[+a.dataset.n];
-  a.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title="${v.t} teaser"></iframe>`;
-};
-
-/* gallery */
-$("gal").innerHTML=PHOTOS.map((p,n)=>`<figure class="ph" style="--g:${p.g}">${p.src?`<img src="${p.src}" alt="${p.cap}" loading="lazy">`:""}<figcaption>${p.cap}</figcaption></figure>`).join("");
-const gal=$("gal"),step=d=>gal.scrollBy({left:d*gal.clientWidth*.7,behavior:"smooth"});
-$("gPrev").onclick=()=>step(-1);$("gNext").onclick=()=>step(1);
-gal.onkeydown=e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)};
+/* ===== Shader background: flowing smoke in black and brand red, reacts to music + pointer ===== */
+const fx=$("fx"),gl=fx.getContext("webgl",{antialias:false,alpha:false});
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let mx=.7,my=.4,tmx=.7,tmy=.4,t0=performance.now();
+addEventListener("pointermove",e=>{tmx=e.clientX/innerWidth;tmy=1-e.clientY/innerHeight});
+let draw=()=>{};
+if(gl){
+  const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const fs=`precision highp float;uniform vec2 r;uniform float t,l,s;uniform vec2 m;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fb(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int k=0;k<5;k++){v+=a*n(p);p=R*p*2.02;a*=.5;}return v;}
+  void main(){
+    vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);
+    float T=t*.06;p.y+=s*.35;
+    vec2 q=vec2(fb(p*1.4+T),fb(p*1.4-T+5.2));
+    vec2 w=vec2(fb(p*1.6+2.*q+vec2(1.7,9.2)+T*1.3),fb(p*1.6+2.*q+vec2(8.3,2.8)-T));
+    float f=fb(p*1.2+2.6*w+l*.8);
+    float d=length(uv-m);
+    float glow=exp(-d*d*6.)*.35;
+    vec3 c=mix(vec3(.02,.012,.014),vec3(.38,.02,.08),smoothstep(.25,.85,f));
+    c=mix(c,vec3(.73,.04,.18),smoothstep(.62,1.,f*(1.+l*.6))*.9);
+    c+=vec3(1.,.17,.33)*pow(smoothstep(.55,1.,f),4.)*(.5+l);
+    c+=vec3(.6,.03,.12)*glow*(1.+l);
+    c*=1.-.55*length(uv-.5);
+    c+=(h(gl_FragCoord.xy+t)-.5)*.035;
+    gl_FragColor=vec4(c,1.);}`;
+  const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+    gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const U=k=>gl.getUniformLocation(pr,k),ur=U("r"),ut=U("t"),ul=U("l"),us=U("s"),um=U("m");
+    const size=()=>{const d=Math.min(devicePixelRatio,1.5)*.6;fx.width=innerWidth*d|0;fx.height=innerHeight*d|0;gl.viewport(0,0,fx.width,fx.height)};
+    size();addEventListener("resize",size);
+    draw=now=>{mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
+      gl.uniform2f(ur,fx.width,fx.height);gl.uniform1f(ut,(still?40000:now-t0)/1000);gl.uniform1f(ul,level);
+      gl.uniform1f(us,scrollY/innerHeight);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)};
+  }
+}
+(function loop(now){requestAnimationFrame(loop);drawViz();draw(now)})(performance.now());
 }
 </script>
 </body>
