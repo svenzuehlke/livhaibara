@@ -20,6 +20,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:linear-gradient(#fff,#f3f1ee 55%,#e9e6e2)}
+#pt{position:fixed;inset:0;width:100%;height:100%;z-index:35;pointer-events:none}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:60;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
 .btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
@@ -30,6 +31,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="pt" aria-hidden="true"></canvas>
 
 <style>
 .stage{position:fixed;inset:0;z-index:1;perspective:var(--persp,1100px);perspective-origin:50% 46%;overflow:hidden;transition:opacity .4s}
@@ -83,7 +85,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 <style>
 .intro{position:fixed;inset:0;z-index:25;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .6s,visibility .6s}
 .intro::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 45% at 50% 50%,#f7f4f1e6,#f7f4f100)}
-.logo{position:relative;display:inline-block;font-family:var(--jp);font-size:clamp(60px,15vw,230px);line-height:1;margin-bottom:clamp(6px,1.5vw,18px)}
+.logo{position:fixed;left:0;top:0;z-index:26;font-family:var(--jp);font-size:clamp(60px,15vw,230px);line-height:1;white-space:nowrap;transform-origin:0 0;pointer-events:none;will-change:transform}
+.slot{height:clamp(60px,15vw,230px);margin-bottom:clamp(6px,1.5vw,18px)}
+.mark{transition:opacity .25s}.mark.hide{opacity:0}
 .logo span{display:block;animation:ink 1.6s cubic-bezier(.6,0,.2,1) both}
 @keyframes ink{from{clip-path:inset(0 100% 0 0);filter:blur(6px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}
 .logo .seal{position:absolute;right:.02em;top:.1em;width:.2em;height:.2em;animation:pop .5s 1.45s cubic-bezier(.3,1.6,.5,1) both}
@@ -96,9 +100,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 .hint{margin-top:22px;font-size:13px;color:var(--mute)}
 .gone{opacity:0;visibility:hidden}
 </style>
+<div class="logo" id="flogo" aria-hidden="true"><span>ハイバラ</span><i class="seal"></i></div>
 <div class="intro" id="intro">
   <div>
-    <div class="logo" aria-hidden="true"><span>ハイバラ</span><i class="seal"></i></div>
+    <div class="slot" id="slot"></div>
     <h1 id="h1">LIV HAIBARA</h1>
     <p>An AI-generated artist, five songs and one full circle. Scroll to fly around her; every song is a station on the orbit.</p>
     <div class="btns"><button class="btn p" id="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Enter with sound</button><button class="btn g" id="quiet">Enter silent</button></div>
@@ -109,8 +114,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 <div id="track" style="height:1000vh"></div>
 
 <style>
-.after{position:relative;z-index:30;background:var(--bg)}
-.after::before{content:"";position:absolute;left:0;right:0;top:-40vh;height:40vh;background:linear-gradient(#f7f5f200,var(--bg));pointer-events:none}
+.after{position:relative;z-index:30}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .film{padding:clamp(40px,8vw,90px) 0 clamp(60px,9vw,120px)}
 .film .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
@@ -238,14 +242,15 @@ html+=`<div class="o floor" id="floor"><svg viewBox="-500 -500 1000 1000">
 <circle r="480" fill="url(#fg)"/>
 ${[120,210,300,390].map((r,i)=>`<circle r="${r}" fill="none" stroke="${i==2?"#ba0b2f":"#161213"}" stroke-opacity="${i==2?.9:.16}" stroke-width="${i==2?2:1}"/>`).join("")}
 ${Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,l=i%18==0?30:i%2?8:16;return`<line x1="${Math.sin(a)*390}" y1="${-Math.cos(a)*390}" x2="${Math.sin(a)*(390-l)}" y2="${-Math.cos(a)*(390-l)}" stroke="#161213" stroke-opacity=".45"/>`}).join("")}
-<text font-family="Kantor,sans-serif" font-size="30" fill="#161213" fill-opacity=".8" letter-spacing="6"><textPath href="#cp">${"LIV HAIBARA · LOST YOUTH · ".repeat(3)}</textPath></text>
+<text font-family="Kantor,sans-serif" font-size="30" fill="#161213" fill-opacity=".8" letter-spacing="6"><textPath href="#cp">${"LIV HAIBARA · ".repeat(6)}</textPath></text>
 ${SONGS.map((s,i)=>{const a=i*72*Math.PI/180;return`<circle cx="${Math.sin(a)*300}" cy="${-Math.cos(a)*300}" r="9" fill="#ba0b2f"/>`}).join("")}
 </svg></div>`;
-html+=`<div class="o" id="bb"><div class="o big" id="big"><span id="bigT"></span><small id="bigS"></small></div><div class="o liv" id="liv">${POSES.map(p=>`<img src="img/liv-${p}.webp" alt="" data-p="${p}">`).join("")}</div></div>`;
+html+=`<div class="o" id="bb"><div class="o big" id="big"><span id="bigT"></span></div><div class="o liv" id="liv">${POSES.map(p=>`<img src="img/liv-${p}.webp" alt="" data-p="${p}">`).join("")}</div></div>`;
 html+=PANELS.map((p,i)=>`<div class="o panel" data-a="${i*36+18}" data-y="${[-.15,.12,-.3,.05,-.2,.18,-.08,-.28,.1,-.12][i]}" data-r="${[-4,3,-2,5,-3,2,-5,3,-2,4][i]}"><img src="img/${p}.jpg" alt="" loading="lazy"></div>`).join("");
-html+=Array.from({length:70},(_,i)=>`<div class="o dust${i%7?"":" r"}" data-r="${200+Math.random()*900}" data-a="${Math.random()*360}" data-y="${-Math.random()*1.4+.1}" data-s="${.3+Math.random()}"></div>`).join("");
+html+=Array.from({length:150},(_,i)=>`<div class="o dust${i%8?"":" r"}"></div>`).join("");
 W.innerHTML=html;
 const liv=$("liv"),floor=$("floor"),panels=[...W.querySelectorAll(".panel")],dust=[...W.querySelectorAll(".dust")];
+const DP=dust.map(()=>({a:Math.random()*360,r:180+Math.random()*950,y:-Math.random()*1.5+.12,s:.3+Math.random(),v:(Math.random()*.6+.2)*(Math.random()<.5?-1:1),ph:Math.random()*6.28}));
 $("rail").innerHTML=SONGS.map((s,i)=>`<button data-i="${i}"><span>${s.t}</span><i></i></button>`).join("");
 const railB=[...$("rail").children];
 
@@ -260,14 +265,14 @@ function size(){
   floor.style.transform="rotateX(90deg)";
   panels.forEach(p=>p.style.transform=`rotateY(${p.dataset.a}deg) translateZ(${-R}px) translateY(${p.dataset.y*LH-LH*.55}px)`);
   $("big").style.transform=`translateZ(${-R*.38}px) translateY(${-LH*.92}px)`;
-  dust.forEach(a=>a.style.transform=`rotateY(${a.dataset.a}deg) translateZ(${a.dataset.r*U}px) translateY(${a.dataset.y*LH}px) scale(${a.dataset.s})`);
 }
 size();addEventListener("resize",size);
 
 /* ===== Scroll → camera ===== */
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-let SP=0,mx=0,my=0,smx=0,smy=0,station=-1,level=0,HZ=.4;
+let SP=0,mx=0,my=0,smx=0,smy=0,station=-1,level=0,HZ=.4,lastY=scrollY,VEL=0,lastT=performance.now();
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ORB0=.12,ORB1=.86;
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const span=()=>$("track").offsetHeight-innerHeight; // the orbit ends where the track ends
@@ -276,6 +281,11 @@ railB.forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
 $("home").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})};
 
 function frame(){
+  const nowT=performance.now(),dt=Math.min(.05,(nowT-lastT)/1000);lastT=nowT;
+  VEL+=((scrollY-lastY)-VEL)*.2;lastY=scrollY;
+  if(!calm&&scrollY<span()+innerHeight){const tt=nowT/1000;
+    DP.forEach((p,i)=>{p.a+=(p.v*6+VEL*.35*p.s)*dt;p.y-=VEL*.0004*p.s;if(p.y<-1.7)p.y+=1.9;if(p.y>.25)p.y-=1.9;
+      dust[i].style.transform=`rotateY(${p.a}deg) translateZ(${p.r*U}px) translateY(${(p.y+Math.sin(tt*.6+p.ph)*.03)*LH}px) scale(${p.s})`})}
   const P=clamp(scrollY/span());SP+=(P-SP)*.08;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
   const intro=clamp(SP/ORB0),orb=clamp((SP-ORB0)/(ORB1-ORB0)),out=clamp((SP-ORB1)/(1-ORB1));
   const theta=ease(orb)*360;
@@ -296,7 +306,8 @@ function frame(){
   $("intro").classList.toggle("gone",SP>.04);
   const past=scrollY>span()+innerHeight*.15;
   ["rail","bot","dial"].forEach(id=>$(id).classList.toggle("away",past));
-  $("stage").style.opacity=scrollY>span()+innerHeight*1.2?0:1;
+  $("stage").style.opacity=scrollY>span()+innerHeight*.6?0:1;
+  const aft=clamp((scrollY-span())/innerHeight);HZ=lerp(HZ,.3,aft);
 }
 
 /* ===== Stations ===== */
@@ -305,8 +316,8 @@ function setStation(i){
   const pose=i<0?"studio":SONGS[i].liv;
   liv.querySelectorAll("img").forEach(m=>m.classList.toggle("on",m.dataset.p===pose));
   railB.forEach((b,k)=>b.classList.toggle("on",k===i));
-  $("now").textContent=i<0?"Scroll to orbit Liv":`${SONGS[i].t} · lost youth ${SONGS[i].n}`;
-  if(i>=0){const T=$("bigT");T.classList.add("sw");clearTimeout(T._t);T._t=setTimeout(()=>{T.textContent=SONGS[i].t;$("bigS").textContent=`lost youth · ${SONGS[i].n} · ${SONGS[i].d}`;T.classList.remove("sw")},320)}
+  $("now").textContent=i<0?"Scroll to orbit Liv":SONGS[i].t;
+  if(i>=0){const T=$("bigT");T.classList.add("sw");clearTimeout(T._t);T._t=setTimeout(()=>{T.textContent=SONGS[i].t;T.classList.remove("sw")},320)}
   if(soundOn)playSong(i<0?0:i);
 }
 
@@ -343,6 +354,35 @@ const EMBED=!/claude\.ai|claudeusercontent/.test(location.hostname+document.refe
 $("playV").onclick=e=>{if(!EMBED)return;e.preventDefault();if(soundOn)sound(false);
   $("screen").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${YT}?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title="low battery teaser"></iframe>`};
 
+/* ===== Logo: big on the start screen, flies to the top-left corner as you scroll ===== */
+const flogo=$("flogo"),slot=$("slot"),mark=$("home");let L0,L1;
+function logoMeasure(){flogo.style.transform="none";const w=flogo.offsetWidth,h=flogo.offsetHeight,s=slot.getBoundingClientRect(),m=mark.getBoundingClientRect();
+  L0={x:s.left+s.width/2-w/2,y:s.top+(s.height-h)/2,k:1};L1={x:m.left,y:m.top+(m.height-h*m.height/h)/2,k:m.height/h*1.0}; L1.k=(m.width)/w; L1.y=m.top+(m.height-h*L1.k)/2}
+addEventListener("load",logoMeasure);addEventListener("resize",logoMeasure);document.fonts&&document.fonts.ready.then(logoMeasure);logoMeasure();
+let LK=0;
+function logoTick(){if(!L0)return;const target=clamp(scrollY/(ORB0*span()*.55));LK+=(target-LK)*.12;if(Math.abs(target-LK)<.001)LK=target;
+  const e=ease(LK),x=lerp(L0.x,L1.x,e),y=lerp(L0.y,L1.y,e),k=lerp(1,L1.k,e);
+  flogo.style.transform=`translate(${x}px,${y}px) scale(${k})`;const done=LK>.995;flogo.style.opacity=done?0:1;mark.classList.toggle("hide",!done)}
+
+/* ===== Particles across the whole page: drifting dust that streaks when you scroll ===== */
+const pt=$("pt"),pc=pt.getContext("2d");let PW=0,PH=0;
+const DOTS=Array.from({length:110},(_,i)=>({x:Math.random(),y:Math.random(),z:.3+Math.random()*.9,ph:Math.random()*6.28,red:i%9===0}));
+function ptSize(){const d=Math.min(devicePixelRatio,2);PW=pt.width=innerWidth*d;PH=pt.height=innerHeight*d;pc.setTransform(d,0,0,d,0,0)}
+ptSize();addEventListener("resize",ptSize);
+function ptTick(now){
+  const w=innerWidth,h=innerHeight,t=now/1000;pc.clearRect(0,0,w,h);
+  const dark=document.querySelector(".social").getBoundingClientRect();
+  DOTS.forEach(d=>{
+    if(!calm){d.y+=(-.00012-VEL*.0009)*d.z;d.x+=Math.sin(t*.4+d.ph)*.00025*d.z;
+      if(d.y<-.05)d.y+=1.1;if(d.y>1.05)d.y-=1.1;if(d.x<-.02)d.x+=1.04;if(d.x>1.02)d.x-=1.04}
+    const x=d.x*w,y=d.y*h,r=d.z*1.8,onDark=y>dark.top&&y<dark.bottom;
+    pc.globalAlpha=(d.red?.7:.26)*d.z;pc.fillStyle=pc.strokeStyle=d.red?"#ba0b2f":onDark?"#f3eeea":"#161213";
+    const st=Math.min(24,Math.abs(VEL)*d.z*.5);
+    if(st>2){pc.lineWidth=r*1.3;pc.lineCap="round";pc.beginPath();pc.moveTo(x,y);pc.lineTo(x,y+(VEL>0?st:-st));pc.stroke()}
+    else{pc.beginPath();pc.arc(x,y,r,0,6.283);pc.fill()}
+  });pc.globalAlpha=1;
+}
+
 /* ===== Bio image library: two columns drifting at different speeds ===== */
 const LIB=["kintsugi","alley","garden","social-104","reach","studio","social-116","shadow","social-100","dance","social-108"];
 const fig=p=>`<figure><img src="img/${p}.jpg" alt="Liv Haibara" loading="lazy"></figure>`;
@@ -378,14 +418,15 @@ if(gl){
     vec3 floorC=mix(vec3(.895,.885,.874),vec3(.952,.946,.938),smoothstep(-.2,hz,y));
     vec3 c=mix(floorC,wallC,wall);
     /* key light from above, and the pool it throws on the floor */
-    vec2 d=(uv-vec2(.5,1.05))*vec2(asp*.55,1.);
-    c+=vec3(.045,.04,.035)*exp(-dot(d,d)*2.2)*(1.+l*1.5);
+    vec2 d=(uv-vec2(.5+sin(t*.13)*.08,1.05))*vec2(asp*.55,1.);
+    c+=vec3(.05,.045,.04)*exp(-dot(d,d)*2.2)*(1.+.25*sin(t*.4)+l*1.5);
     vec2 f2=(uv-vec2(.5,hz*.55))*vec2(asp*.7,2.4);
     c+=vec3(.03,.028,.025)*exp(-dot(f2,f2)*3.)*(1.+l);
     /* slow haze drifting through the light */
-    float T=t*.03;vec2 p=uv*vec2(asp,1.)*1.6+vec2(a*1.2,0.);
-    float f=fb(p+vec2(T,-T*.6)+fb(p*1.3-T));
-    c+=(f-.5)*.035*(.6+wall*.4);
+    float T=t*.07;vec2 p=uv*vec2(asp,1.)*1.6+vec2(a*1.2,0.);
+    float f=fb(p+vec2(T,-T*.6)+1.4*fb(p*1.3-T*.8));
+    c+=(f-.5)*.06*(.6+wall*.4);
+    float g=fb(uv*vec2(asp,1.)*3.+vec2(-T*1.6,T*.4));c+=smoothstep(.62,.9,g)*.025;
     c*=1.-.10*length((uv-vec2(.5,.55))*vec2(1.,.8));
     c+=(h(gl_FragCoord.xy+fract(t))-.5)*.018;
     gl_FragColor=vec4(c,1.);}`;
@@ -405,7 +446,7 @@ if(gl){
 (function loop(now){
   requestAnimationFrame(loop);
   if(an&&soundOn&&!A.paused){an.getByteFrequencyData(data);let s=0;for(let i=0;i<data.length;i++)s+=data[i];level+=(s/data.length/255*1.6-level)*.15}else level*=.95;
-  frame();libTick();if(scrollY<span()+innerHeight*1.3)draw(now);
+  frame();logoTick();libTick();ptTick(now);draw(now);
 })(performance.now());
 }
 </script>
