@@ -145,6 +145,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .ctrl{display:flex;align-items:center;gap:10px}
 .ctrl button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
 .ctrl button:hover{background:#16121310}
+.mute{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer}.mute:hover{background:#16121310}.mute[aria-pressed="true"]{color:var(--red)}
 .ctrl .pp{width:64px;height:64px;background:var(--red)}
 .ctrl .pp.cue{animation:cue 1.4s ease-in-out infinite}@keyframes cue{50%{transform:scale(1.12)}}
 .ctrl .pp:hover{background:var(--red2)}
@@ -177,7 +178,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
         <button id="prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
         <button id="pp" class="pp" aria-label="Play"><svg id="ppI" width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>
         <button id="next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6zm10-12h2v12h-2z"/></svg></button>
-        <div class="vol"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume" style="--p:80%"></div>
+        <div class="vol"><button class="mute" id="mute" type="button" aria-label="Mute" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="muteI"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume" style="--p:80%"></div>
       </div>
       <ul class="list" id="list"></ul>
     </div>
@@ -356,7 +357,14 @@ let drag=false;
 audio.ontimeupdate=()=>{if(drag)return;const p=audio.currentTime/audio.duration||0;$("seek").value=p*1000;$("seek").style.setProperty("--p",p*100+"%");$("cur").textContent=fmt(audio.currentTime)};
 $("seek").oninput=e=>{drag=true;e.target.style.setProperty("--p",e.target.value/10+"%");$("cur").textContent=fmt(e.target.value/1000*audio.duration)};
 $("seek").onchange=e=>{audio.currentTime=e.target.value/1000*audio.duration;drag=false};
-$("vol").oninput=e=>{audio.volume=e.target.value/100;e.target.style.setProperty("--p",e.target.value+"%")};
+/* volume and mute: the speaker icon mutes and unmutes; the slider goes to 0 while muted and back afterwards */
+const ICON_ON='<path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/>',
+      ICON_OFF='<path d="M3 9v6h4l5 5V4L7 9zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/>';
+let lastVol=80;
+function setVol(v){v=Math.max(0,Math.min(100,v));audio.volume=v/100;audio.muted=v===0;const r=$("vol");r.value=v;r.style.setProperty("--p",v+"%");
+  $("muteI").innerHTML=v===0?ICON_OFF:ICON_ON;$("mute").setAttribute("aria-label",v===0?"Unmute":"Mute");$("mute").setAttribute("aria-pressed",String(v===0))}
+$("vol").oninput=e=>{const v=+e.target.value;if(v>0)lastVol=v;setVol(v)};
+$("mute").onclick=()=>setVol(+$("vol").value>0?0:(lastVol||80));
 audio.volume=.8;
 document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|BUTTON|TEXTAREA|A/.test(e.target.tagName)){e.preventDefault();$("pp").click()}});
 
