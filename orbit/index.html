@@ -22,7 +22,8 @@ a{color:inherit}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:linear-gradient(#e8e3de,#ddd8d2 55%,#d2ccc6)}
 #scn{position:absolute;inset:0;pointer-events:none}
 #scn .pl{position:absolute;left:0;top:0;visibility:hidden;will-change:transform,opacity}
-#scn .pl img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
+#scn .pl img{display:block;width:100%;height:auto}
+.prop{transform-origin:50% 100%;pointer-events:none;visibility:hidden}.prop.lb img{filter:saturate(.7) brightness(1.12) contrast(.92)}.prop img{display:block;width:100%;height:100%}
 .spr{position:absolute;left:0;top:0;transform-origin:50% 50%;pointer-events:none;visibility:hidden}
 .spr img,.spr b{display:block;width:100%;height:100%}
 .spr.str img{filter:brightness(.35) contrast(1.6)}
@@ -260,9 +261,22 @@ html+=Array.from({length:240},(_,i)=>{const bk=i%8===0,z=bk?22+Math.random()*44:
 /* flying elements per song, cut out of the diorama foregrounds: ash, threads, shards, spray; fireflies for halfmoon */
 const SPR={"ashes": [["ashes-00.webp", 281, 219], ["ashes-01.webp", 179, 203], ["ashes-02.webp", 169, 197], ["ashes-03.webp", 110, 112], ["ashes-04.webp", 96, 105], ["ashes-05.webp", 79, 78], ["ashes-06.webp", 87, 87], ["ashes-07.webp", 96, 67], ["ashes-08.webp", 82, 80], ["ashes-09.webp", 73, 68], ["ashes-10.webp", 76, 66], ["ashes-11.webp", 83, 61], ["ashes-12.webp", 68, 73], ["ashes-13.webp", 60, 61], ["ashes-14.webp", 52, 60], ["ashes-15.webp", 53, 58], ["ashes-16.webp", 56, 53], ["ashes-17.webp", 57, 47], ["ashes-18.webp", 48, 65], ["ashes-19.webp", 53, 43], ["ashes-20.webp", 46, 53], ["ashes-21.webp", 52, 43]], "low-battery": [["low-battery-00.webp", 166, 360], ["low-battery-01.webp", 125, 360], ["low-battery-02.webp", 116, 360], ["low-battery-03.webp", 144, 360], ["low-battery-04.webp", 123, 360]], "kintsugi": [["kintsugi-00.webp", 359, 360], ["kintsugi-01.webp", 360, 338], ["kintsugi-02.webp", 336, 360], ["kintsugi-03.webp", 346, 360], ["kintsugi-04.webp", 360, 314], ["kintsugi-05.webp", 360, 328], ["kintsugi-06.webp", 298, 307], ["kintsugi-07.webp", 360, 313], ["kintsugi-11.webp", 230, 154]], "beyond": [["beyond-00.webp", 226, 291], ["beyond-01.webp", 215, 307], ["beyond-02.webp", 156, 178], ["beyond-03.webp", 162, 147], ["beyond-04.webp", 142, 142], ["beyond-05.webp", 124, 136], ["beyond-06.webp", 146, 124], ["beyond-07.webp", 118, 126], ["beyond-08.webp", 106, 128], ["beyond-09.webp", 111, 113], ["beyond-10.webp", 105, 111], ["beyond-11.webp", 101, 154], ["beyond-12.webp", 113, 102], ["beyond-13.webp", 98, 125], ["beyond-14.webp", 90, 85], ["beyond-15.webp", 87, 91], ["beyond-16.webp", 86, 90], ["beyond-17.webp", 82, 85], ["beyond-18.webp", 82, 60], ["beyond-19.webp", 74, 79], ["beyond-20.webp", 75, 82], ["beyond-21.webp", 75, 77]]};
 const KEYS=["halfmoon","ashes","low-battery","kintsugi","beyond"];
-const MIDS={halfmoon:1,ashes:1,"low-battery":1,kintsugi:0,beyond:1}; // kintsugi's middle layer is the shards, they fly
-/* song scenes: flat 4:5 cards behind her on screen, not part of the 3D orbit; they slide in from the left, hold, and leave to the right */
-$("scn").innerHTML=KEYS.map((k,g)=>`<div class="pl bg" data-g="${g}"><img src="dio/${k}-bg.webp" alt="" decoding="async"></div>`+(MIDS[k]?`<div class="pl mid" data-g="${g}"><img src="dio/${k}-mid.webp" alt="" decoding="async"></div>`:"")).join("");
+/* ===== Scenes: no more pictures in frames. Each song puts a few cut-out pieces into the light room =====
+   WALL: printed on the far wall behind her (flat, slides in from the left and out to the right like before)
+     x/y/w in units of her height on screen; y is the bottom edge, measured up from the far edge of the floor ring
+   PROPS: standing on the floor of the 3D room around her; da = angle from the spot right behind her, r like the sprites, h = height in units of her height */
+const WALL={halfmoon:[{f:"halfmoon-moon",x:.62,y:.78,w:.34}],ashes:[{f:"ashes-angel",x:0,y:-.02,w:1.55}],
+  kintsugi:[{f:"kintsugi-crack",x:.05,y:-.04,w:1.5}],beyond:[{f:"beyond-headland",x:-.35,y:.05,w:2.3,par:.7}]};
+const PROPS={halfmoon:Array.from({length:26},(_,j)=>({f:"halfmoon-grass-"+[0,1,2,4,5,3][j%6],da:-170+j*13.6+((j*53)%9),r:300+((j*97)%11)*45,h:.26+((j*37)%10)/30,grow:1,flip:j%2})),
+  ashes:[{f:"ashes-umbrella",da:34,r:430,h:.42}],
+  "low-battery":[{f:"low-battery-pillar",da:-40,r:900,h:1.9,thin:.72},{f:"low-battery-pillar",da:18,r:980,h:2.1,flip:1,thin:.72},{f:"low-battery-pillar",da:74,r:860,h:1.8,thin:.72},
+    {f:"low-battery-hydrant",da:-72,r:470,h:.3},{f:"low-battery-cable",da:46,r:360,h:.06}],
+  beyond:[{f:"beyond-rock-0",da:-34,r:560,h:.62},{f:"beyond-rock-1",da:44,r:640,h:.55,flip:1}]};
+const PSZ={"ashes-angel":[1161,883],"ashes-umbrella":[1050,571],"beyond-headland":[1468,325],"beyond-rock-0":[762,866],"beyond-rock-1":[797,757],"halfmoon-grass-0":[378,594],"halfmoon-grass-1":[338,422],"halfmoon-grass-2":[338,635],"halfmoon-grass-3":[309,147],"halfmoon-grass-4":[348,393],"halfmoon-grass-5":[338,403],"halfmoon-moon":[234,203],"kintsugi-crack":[1185,1101],"low-battery-cable":[271,74],"low-battery-hydrant":[102,263],"low-battery-pillar":[360,1877]};
+const WL=[],PR=[];
+$("scn").innerHTML=KEYS.map((k,g)=>(WALL[k]||[]).map(w=>{WL.push({...w,g});return`<div class="pl"><img src="scn/${w.f}.webp" alt="" decoding="async"></div>`}).join("")).join("");
+KEYS.forEach((k,g)=>(PROPS[k]||[]).forEach(p=>{const z=PSZ[p.f];PR.push({...p,g,a:g*72+36+p.da,asp:z[0]/z[1]});
+  html+=`<div class="o prop${p.f.includes("pillar")?" lb":""}"><img src="scn/${p.f}.webp" alt="" decoding="async"${p.flip?' style="transform:scaleX(-1)"':""}></div>`}));
 const SP_CFG={halfmoon:{n:34,sz:[10,22],spin:0,r:[160,950],y:[-1.05,-.05],fly:1},ashes:{n:34,sz:[26,80],spin:40,r:[160,980],y:[-1.2,0],fly:-1},
  "low-battery":{n:13,sz:[70,110],spin:0,r:[220,900],y:[-1.25,-1.25],hang:1},kintsugi:{n:14,sz:[90,230],spin:14,r:[260,950],y:[-1.05,-.15]},
  beyond:{n:34,sz:[30,110],spin:0,r:[160,980],y:[-1.0,-.05],fly:.6}};
@@ -279,7 +293,7 @@ const DP=dust.map(()=>({a:Math.random()*360,r:90+Math.pow(Math.random(),.8)*880,
 $("rail").innerHTML=SONGS.map((s,i)=>`<button data-i="${i}"><span>${s.t}</span><i></i></button>`).join("");
 const railB=[...$("rail").children];
 const sprEl=[...W.querySelectorAll(".spr")],GV=[0,0,0,0,0];
-const PL=[...$("scn").querySelectorAll(".pl")];
+const PL=[...$("scn").querySelectorAll(".pl")],propEl=[...W.querySelectorAll(".prop")];
 function sprTick(dt,g){
   const t=performance.now()/1000;
   for(let k=0;k<5;k++)GV[k]+=((k===g?1:0)-GV[k])*Math.min(1,dt*2.2);
@@ -292,6 +306,12 @@ function sprTick(dt,g){
     const W2=p.w*U,H2=p.hang?LH*1.1:p.h*U,bob=p.hang?0:Math.sin(t*.7+p.ph)*.03*LH,sway=p.hang?Math.sin(t*.9+p.ph)*4:0;
     e.style.width=W2+"px";e.style.height=H2+"px";
     e.style.transform=`rotateY(${p.a}deg) translateZ(${p.r*U}px) translate3d(${-W2/2}px,${(p.hang?-LH*1.0:p.y*LH)+bob-H2/2}px,0) rotateY(${-p.a-YAW}deg) rotateX(${-TILT}deg) rotateZ(${p.hang?sway:p.rot}deg)`});
+  /* props stand on the floor and always turn to face the camera; grass grows up out of the floor */
+  PR.forEach((p,i)=>{const e=propEl[i],v=GV[p.g],near=p.r*U*Math.cos((p.a+YAW)*Math.PI/180),nf=clamp(1-(near-.35*R)/(.25*R)),o=v*nf;
+    if(o<.01){if(e.style.visibility!=="hidden")e.style.visibility="hidden";return}
+    const H2=p.h*LH,W2=H2*p.asp*(p.thin||1),sy=p.grow?Math.max(.02,ease(v)):1;
+    e.style.visibility="visible";e.style.opacity=(p.grow?nf:o).toFixed(3);e.style.width=W2+"px";e.style.height=H2+"px";
+    e.style.transform=`rotateY(${p.a}deg) translateZ(${p.r*U}px) translate3d(${-W2/2}px,${-H2}px,0) rotateY(${-p.a-YAW}deg) scaleY(${sy.toFixed(3)})`});
 }
 
 /* ===== Sizing ===== */
@@ -346,15 +366,13 @@ function frame(){
   drawLiv();
   const st=orb>0?Math.min(4,Math.floor(theta/72)):-1; // beyond holds until the orbit ends, no wrap back to halfmoon
   $("big").style.opacity=intro>.9&&out<.25&&st>=0?1:0;
-  /* song scene: a flat 4:5 card behind her, about 1.25x her canvas height, standing behind the floor ring.
-     Per song it slides in from the left, holds while the song plays, and slides out to the right; the middle layer moves a bit more (parallax) */
-  const live=intro>.6&&out<.35,lr=$("livC").getBoundingClientRect(),fr=floor.getBoundingClientRect(),cx=lr.left+lr.width/2,feet=fr.top+(fr.height*.04),ch=lr.height*1.05,cw=ch*.8; // the card stands behind the ring: its bottom edge sits on the far edge of the floor orbit, so her feet stay in the ring
-  PL.forEach(p=>{const g=+p.dataset.g,m=p.classList.contains("mid"),u=(theta-g*72)/72; // 0..1 across this song's part of the orbit
+  /* wall pieces: flat, behind everything in the room; each slides in from the left, holds during its song, and slides out to the right */
+  const live=intro>.6&&out<.35,lr=$("livC").getBoundingClientRect(),fr=floor.getBoundingClientRect(),cx=lr.left+lr.width/2,wallY=fr.top+fr.height*.04,Lh=lr.height*.9;
+  PL.forEach((p,i)=>{const c=WL[i],u=(theta-c.g*72)/72;
     const inn=ease(clamp(u/.3)),outt=ease(clamp((u-.7)/.3)),x=(1-inn)*-1+outt*1,v=live&&u>-.02&&u<1.02?Math.min(inn,1-outt):0;
     if(v<.005){if(p.style.visibility!=="hidden")p.style.visibility="hidden";return}
-    /* diorama: the middle layer is wider and a little taller than the card and sits a touch lower, so it breaks out over the card's edges like a cut-out set piece in front of the backdrop */
-    const w=cw*(m?1.42:1),h=ch*(m?1.1:1),px=cx-w/2+x*(innerWidth*.6+cw)*(m?1.3:1),py=feet-h+(m?ch*.035:0);
-    p.style.visibility="visible";p.style.opacity=v.toFixed(3);p.style.width=w+"px";p.style.height=h+"px";
+    const w=c.w*Lh,px=cx+c.x*Lh-w/2+x*(innerWidth*.6+w)*(c.par||1),h=p.firstChild.naturalHeight?w*p.firstChild.naturalHeight/p.firstChild.naturalWidth:0,py=wallY-c.y*Lh-h;
+    p.style.visibility="visible";p.style.opacity=v.toFixed(3);p.style.width=w+"px";
     p.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`});
   sprTick(dt,intro>.85&&out<.3?st:-1);
   if(st!==station)setStation(st);
