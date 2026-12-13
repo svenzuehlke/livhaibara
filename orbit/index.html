@@ -23,7 +23,7 @@ a{color:inherit}
 #scn{position:absolute;inset:0;pointer-events:none}
 #scn .pl{position:absolute;left:0;top:0;visibility:hidden;will-change:transform,opacity}
 #scn .pl img{display:block;width:100%;height:auto}
-.prop{transform-origin:50% 100%;pointer-events:none;visibility:hidden}.prop.lb img{filter:saturate(.7) brightness(1.12) contrast(.92)}.prop img{display:block;width:100%;height:100%}
+.prop{transform-origin:50% 100%;pointer-events:none;visibility:hidden}.prop img{display:block;width:100%;height:100%}
 .spr{position:absolute;left:0;top:0;transform-origin:50% 50%;pointer-events:none;visibility:hidden}
 .spr img,.spr b{display:block;width:100%;height:100%}
 .spr.str img{filter:brightness(.35) contrast(1.6)}
@@ -265,18 +265,18 @@ const KEYS=["halfmoon","ashes","low-battery","kintsugi","beyond"];
    WALL: printed on the far wall behind her (flat, slides in from the left and out to the right like before)
      x/y/w in units of her height on screen; y is the bottom edge, measured up from the far edge of the floor ring
    PROPS: standing on the floor of the 3D room around her; da = angle from the spot right behind her, r like the sprites, h = height in units of her height */
-const WALL={halfmoon:[{f:"halfmoon-moon",x:.62,y:.78,w:.34}],ashes:[{f:"ashes-angel",x:0,y:-.02,w:1.55}],
-  kintsugi:[{f:"kintsugi-crack",x:.05,y:-.04,w:1.5}],beyond:[{f:"beyond-headland",x:-.35,y:.05,w:2.3,par:.7}]};
-const PROPS={halfmoon:Array.from({length:26},(_,j)=>({f:"halfmoon-grass-"+[0,1,2,4,5,3][j%6],da:-170+j*13.6+((j*53)%9),r:300+((j*97)%11)*45,h:.26+((j*37)%10)/30,grow:1,flip:j%2})),
+const WALL={halfmoon:[{f:"halfmoon-moon",x:.6,y:.72,w:.36}],ashes:[{f:"ashes-angel",x:.05,y:-.02,w:1.45}],
+  kintsugi:[{f:"kintsugi-crack",x:.1,y:-.02,w:1.35}],beyond:[{f:"beyond-headland",x:-.55,y:.02,w:1.6,par:.7}]};
+const PROPS={halfmoon:Array.from({length:22},(_,j)=>({f:"halfmoon-grass-"+[0,1,2,4,3][j%5],da:-165+j*15.5+((j*53)%9),r:320+((j*97)%11)*48,h:.3+((j*37)%10)/28,grow:1,flip:j%2})),
   ashes:[{f:"ashes-umbrella",da:34,r:430,h:.42}],
-  "low-battery":[{f:"low-battery-pillar",da:-40,r:900,h:1.9,thin:.72},{f:"low-battery-pillar",da:18,r:980,h:2.1,flip:1,thin:.72},{f:"low-battery-pillar",da:74,r:860,h:1.8,thin:.72},
-    {f:"low-battery-hydrant",da:-72,r:470,h:.3},{f:"low-battery-cable",da:46,r:360,h:.06}],
-  beyond:[{f:"beyond-rock-0",da:-34,r:560,h:.62},{f:"beyond-rock-1",da:44,r:640,h:.55,flip:1}]};
-const PSZ={"ashes-angel":[1161,883],"ashes-umbrella":[1050,571],"beyond-headland":[1468,325],"beyond-rock-0":[762,866],"beyond-rock-1":[797,757],"halfmoon-grass-0":[378,594],"halfmoon-grass-1":[338,422],"halfmoon-grass-2":[338,635],"halfmoon-grass-3":[309,147],"halfmoon-grass-4":[348,393],"halfmoon-grass-5":[338,403],"halfmoon-moon":[234,203],"kintsugi-crack":[1185,1101],"low-battery-cable":[271,74],"low-battery-hydrant":[102,263],"low-battery-pillar":[360,1877]};
+  "low-battery":[{f:"low-battery-pillar-0",da:-58,r:1000,h:1.0},{f:"low-battery-pillar-1",da:8,r:1080,h:1.1},{f:"low-battery-pillar-2",da:64,r:980,h:.95},
+    {f:"low-battery-hydrant",da:-74,r:470,h:.32},{f:"low-battery-reel",da:44,r:380,h:.14},{f:"low-battery-papers",da:-14,r:330,h:.08}],
+  beyond:[{f:"beyond-rock-0",da:-36,r:560,h:.85},{f:"beyond-rock-1",da:40,r:640,h:.72},{f:"beyond-rock-2",da:92,r:420,h:.16}]};
+const PSZ={"ashes-angel":[1400,1233],"ashes-umbrella":[900,602],"beyond-headland":[982,214],"beyond-rock-0":[800,876],"beyond-rock-1":[680,727],"beyond-rock-2":[645,211],"halfmoon-grass-0":[436,1086],"halfmoon-grass-1":[520,1291],"halfmoon-grass-2":[520,965],"halfmoon-grass-3":[337,1070],"halfmoon-grass-4":[520,680],"halfmoon-moon":[223,328],"kintsugi-crack":[1390,1321],"low-battery-hydrant":[303,604],"low-battery-papers":[700,205],"low-battery-pillar-0":[407,1035],"low-battery-pillar-1":[416,1066],"low-battery-pillar-2":[410,967],"low-battery-reel":[649,275]};
 const WL=[],PR=[];
 $("scn").innerHTML=KEYS.map((k,g)=>(WALL[k]||[]).map(w=>{WL.push({...w,g});return`<div class="pl"><img src="scn/${w.f}.webp" alt="" decoding="async"></div>`}).join("")).join("");
 KEYS.forEach((k,g)=>(PROPS[k]||[]).forEach(p=>{const z=PSZ[p.f];PR.push({...p,g,a:g*72+36+p.da,asp:z[0]/z[1]});
-  html+=`<div class="o prop${p.f.includes("pillar")?" lb":""}"><img src="scn/${p.f}.webp" alt="" decoding="async"${p.flip?' style="transform:scaleX(-1)"':""}></div>`}));
+  html+=`<div class="o prop"><img src="scn/${p.f}.webp" alt="" decoding="async"${p.flip?' style="transform:scaleX(-1)"':""}></div>`}));
 const SP_CFG={halfmoon:{n:34,sz:[10,22],spin:0,r:[160,950],y:[-1.05,-.05],fly:1},ashes:{n:34,sz:[26,80],spin:40,r:[160,980],y:[-1.2,0],fly:-1},
  "low-battery":{n:13,sz:[70,110],spin:0,r:[220,900],y:[-1.25,-1.25],hang:1},kintsugi:{n:14,sz:[90,230],spin:14,r:[260,950],y:[-1.05,-.15]},
  beyond:{n:34,sz:[30,110],spin:0,r:[160,980],y:[-1.0,-.05],fly:.6}};
@@ -308,9 +308,9 @@ function sprTick(dt,g){
     e.style.transform=`rotateY(${p.a}deg) translateZ(${p.r*U}px) translate3d(${-W2/2}px,${(p.hang?-LH*1.0:p.y*LH)+bob-H2/2}px,0) rotateY(${-p.a-YAW}deg) rotateX(${-TILT}deg) rotateZ(${p.hang?sway:p.rot}deg)`});
   /* props stand on the floor and always turn to face the camera; grass grows up out of the floor */
   PR.forEach((p,i)=>{const e=propEl[i],v=GV[p.g],near=p.r*U*Math.cos((p.a+YAW)*Math.PI/180),nf=clamp(1-(near-.35*R)/(.25*R)),o=v*nf;
-    if(o<.01){if(e.style.visibility!=="hidden")e.style.visibility="hidden";return}
+    if(o<.03){if(e.style.visibility!=="hidden")e.style.visibility="hidden";return}
     const H2=p.h*LH,W2=H2*p.asp*(p.thin||1),sy=p.grow?Math.max(.02,ease(v)):1;
-    e.style.visibility="visible";e.style.opacity=(p.grow?nf:o).toFixed(3);e.style.width=W2+"px";e.style.height=H2+"px";
+    e.style.visibility="visible";e.style.opacity=(p.grow?nf*clamp(v*3):o).toFixed(3);e.style.width=W2+"px";e.style.height=H2+"px";
     e.style.transform=`rotateY(${p.a}deg) translateZ(${p.r*U}px) translate3d(${-W2/2}px,${-H2}px,0) rotateY(${-p.a-YAW}deg) scaleY(${sy.toFixed(3)})`});
 }
 
