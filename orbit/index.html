@@ -20,6 +20,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:linear-gradient(#e8e3de,#ddd8d2 55%,#d2ccc6)}
+#bd{position:fixed;inset:-3%;z-index:0;pointer-events:none;overflow:hidden}
+#bd i{position:absolute;inset:0;background:center 42%/cover no-repeat;opacity:0;transition:opacity 1.4s ease,transform .2s linear}
+#bd i.on{opacity:1}
+#bd::after{content:"";position:absolute;inset:0;background:linear-gradient(#ebe6e133,#ebe6e100 30%,#ebe6e100 62%,#ebe6e166)}
+.spr{position:absolute;left:0;top:0;transform-origin:50% 50%;pointer-events:none;visibility:hidden}
+.spr img,.spr b{display:block;width:100%;height:100%}
+.spr.str img{filter:brightness(.35) contrast(1.6)}
+.spr b{border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffe98ad0 20%,#ffd95255 45%,#ffd95200 70%)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:60;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
 .btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
@@ -30,6 +38,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div id="bd" aria-hidden="true"></div>
 
 <style>
 .stage{position:fixed;inset:0;z-index:1;perspective:var(--persp,1100px);perspective-origin:50% 46%;overflow:hidden;transition:opacity .4s}
@@ -43,10 +52,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 .liv img[data-p=shadow]{-webkit-mask-image:linear-gradient(to top,transparent,#000 24%);mask-image:linear-gradient(to top,transparent,#000 24%)}
 .floor{width:var(--fd);height:var(--fd);margin:calc(var(--fd)/-2) 0 0 calc(var(--fd)/-2)}
 .floor svg{width:100%;height:100%;overflow:visible}
-.dio{transform-origin:0 0;backface-visibility:hidden;transition:opacity .5s;pointer-events:none}
-.dio img{display:block;width:100%;height:100%}
-.dio.bg img{-webkit-mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000),linear-gradient(#0000,#000 8%,#000 92%,#0000);mask-composite:intersect}
-.dio.mid img,.dio.fg img{-webkit-mask-image:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000);mask-image:linear-gradient(90deg,#0000,#000 8%,#000 92%,#0000)}
 .panel{width:var(--pw);margin-left:calc(var(--pw)/-2);backface-visibility:hidden;transition:opacity .4s,filter .4s}
 .panel img{display:block;width:100%;border-radius:2px}
 .big{margin-left:-150vw;width:300vw;text-align:center;font-family:var(--k);font-size:calc(var(--u)*470);line-height:.8;color:var(--ink);white-space:nowrap;pointer-events:none;transition:opacity .5s}
@@ -81,6 +86,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 .rail button.on{color:var(--ink)}.rail button.on i{background:var(--red);border-color:var(--red);transform:scale(1.4)}
 @media(max-width:700px){.rail span{display:none}}
 .away{opacity:0;pointer-events:none}
+.ondark .deg,.ondark .rail button,.ondark .mark{color:#f3eeea}.ondark .deg small{color:#f3eeeacc}.ondark .rail button i{border-color:#f3eeea99}.ondark #arc{stroke:#ff2b55}
+.deg,.rail button,.mark{transition:color .6s}
 </style>
 <div class="hud top" id="top"><a class="mark" href="#" id="home" aria-label="Haibara, back to start">ハイバラ<i class="seal"></i></a><button class="chip snd" id="snd" aria-label="Sound on or off"><i><b></b><b></b><b></b></i><span id="sndT">Sound off</span></button></div>
 <nav class="rail" id="rail" aria-label="Songs"></nav>
@@ -236,7 +243,7 @@ const SONGS=[
   {t:"kintsugi",n:"09",d:"3:01",src:"../audio/kintsugi.mp3",liv:"shadow"},
   {t:"beyond",n:"11",d:"4:32",src:"../audio/beyond.mp3",liv:"dance"}
 ];
-const PANELS=["kintsugi","garden","social-104","reach","social-116","studio","social-100","shadow","social-108","dance"];
+const PANELS=[]; // photo ring removed: the song backdrops carry the scenes now
 const YT="78hE5hhmigQ";
 
 /* ===== Build the world ===== */
@@ -250,16 +257,40 @@ ${Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,l=i%18==0?30:i%2?8:16;r
 ${SONGS.map((s,i)=>{const a=(i*72+36)*Math.PI/180;return`<circle cx="${Math.sin(a)*300}" cy="${-Math.cos(a)*300}" r="9" fill="#ba0b2f"/>`}).join("")}
 </svg></div>`;
 html+=`<div class="o" id="bb"><div class="o big" id="big"><span id="bigT"></span></div><div class="o liv" id="liv"><canvas id="livC" width="791" height="877"></canvas></div></div>`;
-const DIO=["halfmoon","ashes","low-battery","kintsugi","beyond"],LAY=[["bg",1.5],["mid",1.0],["fg",.55]];
-html+=DIO.map((d,i)=>LAY.map(([t,z])=>`<div class="o dio ${t}" data-i="${i}" data-z="${z}"><img src="dio/${d}-${t}.webp" alt="" decoding="async"></div>`).join("")).join("");
 html+=PANELS.map((p,i)=>`<div class="o panel" data-a="${i*36+18}" data-y="${[-.15,.12,-.3,.05,-.2,.18,-.08,-.28,.1,-.12][i]}" data-r="${[-4,3,-2,5,-3,2,-5,3,-2,4][i]}"><img src="img/${p}.jpg" alt="" loading="lazy"></div>`).join("");
 html+=Array.from({length:240},(_,i)=>{const bk=i%8===0,z=bk?22+Math.random()*44:3+Math.pow(Math.random(),2)*9,o=bk?.28+Math.random()*.25:.75+Math.random()*.25;return`<div class="o dust${bk?" bk":""}"><i style="--z:${z.toFixed(1)}px;--o:${o.toFixed(2)};--d:${(3+Math.random()*6).toFixed(2)}s;--dl:${(-Math.random()*8).toFixed(2)}s"></i></div>`}).join("");
+/* flying elements per song, cut out of the diorama foregrounds: ash, threads, shards, spray; fireflies for halfmoon */
+const SPR={"ashes": [["ashes-00.webp", 281, 219], ["ashes-01.webp", 179, 203], ["ashes-02.webp", 169, 197], ["ashes-03.webp", 110, 112], ["ashes-04.webp", 96, 105], ["ashes-05.webp", 79, 78], ["ashes-06.webp", 87, 87], ["ashes-07.webp", 96, 67], ["ashes-08.webp", 82, 80], ["ashes-09.webp", 73, 68], ["ashes-10.webp", 76, 66], ["ashes-11.webp", 83, 61], ["ashes-12.webp", 68, 73], ["ashes-13.webp", 60, 61], ["ashes-14.webp", 52, 60], ["ashes-15.webp", 53, 58], ["ashes-16.webp", 56, 53], ["ashes-17.webp", 57, 47], ["ashes-18.webp", 48, 65], ["ashes-19.webp", 53, 43], ["ashes-20.webp", 46, 53], ["ashes-21.webp", 52, 43]], "low-battery": [["low-battery-00.webp", 166, 360], ["low-battery-01.webp", 125, 360], ["low-battery-02.webp", 116, 360], ["low-battery-03.webp", 144, 360], ["low-battery-04.webp", 123, 360]], "kintsugi": [["kintsugi-00.webp", 359, 360], ["kintsugi-01.webp", 360, 338], ["kintsugi-02.webp", 336, 360], ["kintsugi-03.webp", 346, 360], ["kintsugi-04.webp", 360, 314], ["kintsugi-05.webp", 360, 328], ["kintsugi-06.webp", 298, 307], ["kintsugi-07.webp", 360, 313], ["kintsugi-11.webp", 230, 154]], "beyond": [["beyond-00.webp", 226, 291], ["beyond-01.webp", 215, 307], ["beyond-02.webp", 156, 178], ["beyond-03.webp", 162, 147], ["beyond-04.webp", 142, 142], ["beyond-05.webp", 124, 136], ["beyond-06.webp", 146, 124], ["beyond-07.webp", 118, 126], ["beyond-08.webp", 106, 128], ["beyond-09.webp", 111, 113], ["beyond-10.webp", 105, 111], ["beyond-11.webp", 101, 154], ["beyond-12.webp", 113, 102], ["beyond-13.webp", 98, 125], ["beyond-14.webp", 90, 85], ["beyond-15.webp", 87, 91], ["beyond-16.webp", 86, 90], ["beyond-17.webp", 82, 85], ["beyond-18.webp", 82, 60], ["beyond-19.webp", 74, 79], ["beyond-20.webp", 75, 82], ["beyond-21.webp", 75, 77]]};
+const KEYS=["halfmoon","ashes","low-battery","kintsugi","beyond"];
+const SP_CFG={halfmoon:{n:28,sz:[10,22],spin:0,r:[120,620],y:[-1.05,-.05],fly:1},ashes:{n:30,sz:[26,80],spin:40,r:[110,640],y:[-1.2,0],fly:-1},
+ "low-battery":{n:9,sz:[70,110],spin:0,r:[160,520],y:[-1.25,-1.25],hang:1},kintsugi:{n:11,sz:[90,230],spin:14,r:[200,600],y:[-1.05,-.15]},
+ beyond:{n:30,sz:[30,110],spin:0,r:[110,620],y:[-1.0,-.05],fly:.6}};
+const rnd=(a,b)=>a+Math.random()*(b-a),SPRS=[];
+KEYS.forEach((k,g)=>{const c=SP_CFG[k],L=SPR[k]||[];for(let j=0;j<c.n;j++){
+  const src=L.length?L[j%L.length]:null,w=rnd(c.sz[0],c.sz[1]),asp=src?src[2]/src[1]:1;
+  SPRS.push({g,a:rnd(0,360),r:rnd(c.r[0],c.r[1]),y:rnd(c.y[0],c.y[1]),v:rnd(4,11)*(Math.random()<.5?-1:1),w,h:c.hang?0:w*asp,hang:c.hang,
+    rot:rnd(0,360),spin:rnd(-c.spin,c.spin),fly:c.fly||0,ph:rnd(0,6.28),o:src?1:rnd(.5,1)});
+  html+=`<div class="o spr${c.hang?" str":""}" data-n="${SPRS.length-1}">${src?`<img src="spr/${src[0]}" alt="" decoding="async">`:"<b></b>"}</div>`}});
 W.innerHTML=html;
-const liv=$("liv"),floor=$("floor"),panels=[...W.querySelectorAll(".panel")],dios=[...W.querySelectorAll(".dio")],dust=[...W.querySelectorAll(".dust")];
+const liv=$("liv"),floor=$("floor"),panels=[...W.querySelectorAll(".panel")],dust=[...W.querySelectorAll(".dust")];
 /* dust fills the whole orbit, from right next to Liv out to the ring of photos; all of it drifts the same way, slowly */
 const DP=dust.map(()=>({a:Math.random()*360,r:90+Math.pow(Math.random(),.8)*880,y:-Math.random()*1.35+.05,v:.6+Math.random()*1.6,bx:Math.random()*6.28,by:Math.random()*6.28,f:.15+Math.random()*.35}));
 $("rail").innerHTML=SONGS.map((s,i)=>`<button data-i="${i}"><span>${s.t}</span><i></i></button>`).join("");
 const railB=[...$("rail").children];
+const sprEl=[...W.querySelectorAll(".spr")],GV=[0,0,0,0,0];
+$("bd").innerHTML=KEYS.map(k=>`<i style="background-image:url(bd/${k}.webp)"></i>`).join("");const BD=[...$("bd").children];
+function sprTick(dt,g){
+  const t=performance.now()/1000;
+  for(let k=0;k<5;k++)GV[k]+=((k===g?1:0)-GV[k])*Math.min(1,dt*2.2);
+  SPRS.forEach((p,i)=>{const e=sprEl[i],v=GV[p.g];
+    if(v<.01){if(e.style.visibility!=="hidden")e.style.visibility="hidden";return}
+    e.style.visibility="visible";e.style.opacity=(v*p.o).toFixed(3);
+    if(!calm){p.a+=(p.v+VEL*.15)*dt;p.rot+=p.spin*dt;
+      if(p.fly){p.y-=p.fly*dt*.03;if(p.y<-1.3)p.y+=1.35;if(p.y>.05)p.y-=1.35}}
+    const W2=p.w*U,H2=p.hang?LH*1.1:p.h*U,bob=p.hang?0:Math.sin(t*.7+p.ph)*.03*LH,sway=p.hang?Math.sin(t*.9+p.ph)*4:0;
+    e.style.width=W2+"px";e.style.height=H2+"px";
+    e.style.transform=`rotateY(${p.a}deg) translateZ(${p.r*U}px) translate3d(${-W2/2}px,${(p.hang?-LH*1.0:p.y*LH)+bob-H2/2}px,0) rotateY(${-p.a-YAW}deg) rotateX(${-TILT}deg) rotateZ(${p.hang?sway:p.rot}deg)`});
+}
 
 /* ===== Sizing ===== */
 let U=1,R=1000,LH=600;
@@ -272,10 +303,6 @@ function size(){
   floor.style.transform="rotateX(90deg)";
   panels.forEach(p=>p.style.transform=`rotateY(${p.dataset.a}deg) translateZ(${-R}px) translateY(${p.dataset.y*LH-LH*.55}px)`);
   $("big").style.transform=`translateZ(${-R*1.25}px) translateY(${-LH*1.42}px)`;
-  const P=1100*U,cov=Math.max(innerWidth,innerHeight*16/9)*1.6;
-  dios.forEach(d=>{const z=+d.dataset.z*R,w=cov*(1.12*R+z)/P,h=w*9/16,eye=-LH*.5;
-    d.style.width=w+"px";d.style.height=h+"px";
-    d.style.transform=`rotateY(${d.dataset.i*72+36}deg) translateZ(${z}px) rotateY(180deg) translate(${-w/2}px,${eye-h*.40}px)`});
 }
 size();addEventListener("resize",size);
 
@@ -309,12 +336,17 @@ function frame(){
   W.style.transform=`translateY(${lift}px) translateZ(${-dist}px) rotateX(${tilt}deg) rotateY(${yaw}deg)`;YAW=yaw;TILT=tilt;
   $("bb").style.transform=`rotateY(${-yaw}deg)`;liv.style.transform=`scale(${1+level*.05})`;
   liv.style.opacity=1-out*.8;
-  drawLiv(theta);
+  drawLiv(dt);
   const st=orb>0?Math.min(4,Math.floor(theta/72)):-1; // beyond holds until the orbit ends, no wrap back to halfmoon
   $("big").style.opacity=intro>.9&&out<.25&&st>=0?1:0;
-  let dv=0;const angTo=a=>Math.abs(((theta-a)%360+540)%360-180);
-  dios.forEach(d=>{const v=intro>.6?clamp(1-angTo(d.dataset.i*72+36)/32)*(1-out):0;d.style.opacity=v;d.style.visibility=v>0?"visible":"hidden";dv=Math.max(dv,v)});
-  panels.forEach(p=>{const d=Math.abs(((theta+180-p.dataset.a)%360+540)%360-180);p.style.opacity=lerp(1,.45,clamp(d/100))*clamp(1-dv*1.6);p.style.filter=`blur(${clamp((d-40)/80)*3}px)`});
+  /* song backdrop: anchored behind her for the whole song, drifting only a little as the camera moves */
+  const bdOn=intro>.85&&out<.3&&st>=0;
+  BD.forEach((d,k)=>d.classList.toggle("on",bdOn&&k===st));
+  if(bdOn){const loc=theta-(st*72+36),oy=[0,0,-9,-36,-2][st],sc=[1.16,1.16,1.2,1.82,1.16][st]; /* lift each scene so its ground meets her feet */
+    BD[st].style.transform=`translate3d(${-loc*.35-smx*18}px,calc(${oy}% + ${-smy*10}px),0) scale(${sc})`}
+  floor.style.opacity=bdOn?.16:1;
+  document.body.classList.toggle("ondark",bdOn&&[0,2,4].includes(st)); // HUD turns light on dark scenes
+  sprTick(dt,bdOn?st:-1);
   if(st!==station)setStation(st);
   $("deg").textContent=String(Math.round(theta)).padStart(3,"0")+"°";
   $("arc").style.strokeDashoffset=176-176*orb;
@@ -327,13 +359,15 @@ function frame(){
   const aft=clamp((scrollY-span())/innerHeight);HZ=lerp(HZ,.3,aft);
 }
 
-/* ===== Liv's dance: 145 transparent frames, picked by the camera angle so she turns as you fly around her ===== */
+/* ===== Liv's dance: 145 transparent frames on its own clock — she keeps dancing when you stop, scrolling pushes her on ===== */
 const NF=145,DIR=1;            // DIR=-1 if she should turn the other way
 const frames=new Array(NF),lc=$("livC"),lx=lc.getContext("2d");let shown=-1;
 function loadFrame(i){if(frames[i])return;const im=new Image();im.decoding="async";im.src=`seq/${String(i).padStart(3,"0")}.webp`;im.onload=()=>{frames[i]=im;shown=-1};}
 [16,8,4,2,1].forEach((st,k)=>setTimeout(()=>{for(let i=0;i<NF;i+=st)loadFrame(i)},k*400)); // coarse first, then fill in
-function drawLiv(theta){
-  let i=Math.round(Math.min(1,Math.max(0,(DIR>0?theta:360-theta)/360))*(NF-1)); // 0…last frame, no wrap back to the first
+let DANCE=0;const DFPS=12;   // frames per second when nobody scrolls
+function drawLiv(dt){
+  if(!calm)DANCE+=dt*DFPS+Math.min(Math.abs(VEL),60)*.05;
+  let i=(((Math.floor(DANCE)*DIR)%NF)+NF)%NF;          // the sequence loops
   if(!frames[i]){let d=1;while(d<NF&&!frames[(i+d)%NF]&&!frames[(i-d+NF)%NF])d++;i=frames[(i+d)%NF]?(i+d)%NF:(i-d+NF)%NF}
   if(i===shown||!frames[i])return;shown=i;lx.clearRect(0,0,lc.width,lc.height);lx.drawImage(frames[i],0,0,lc.width,lc.height)}
 
