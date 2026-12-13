@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liv Haibara</title>
-<meta name="claude:search" content="One-page artist website for Liv Haibara, an AI-generated singer. A full-screen cinematic video still opens the page, then a flowing black and red shader behind video teasers, a photo gallery and a custom audio player with a live visualizer. Dark, cinematic musician landing page or EPK.">
+<meta name="claude:search" content="One-page artist website for Liv Haibara, an AI-generated singer. A full-screen looping music-video cutdown opens the page, then a light, hazy studio shader behind video teasers, a photo gallery and a custom audio player with a live visualizer. Light, cinematic musician landing page or EPK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:Kantor;src:url(fonts/Kantor.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{color-scheme:dark;--brand:Kantor,"Inter Tight",sans-serif;--bg:#070606;--ink:#f3eeea;--mute:#a59a9f;--red:#ba0b2f;--red2:#ff2b55;--line:#ffffff1a;--glass:#0a0708b8}
+:root{color-scheme:light;--brand:Kantor,"Inter Tight",sans-serif;--bg:#ebe6e1;--ink:#161213;--mute:#6f6569;--red:#ba0b2f;--red2:#e0153f;--line:#1612131f;--glass:#ffffff8c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -17,8 +17,8 @@ h1,h2,h3{font-family:var(--brand);font-weight:400;font-synthesis:none;line-heigh
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 :focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:radial-gradient(60% 60% at 70% 40%,#ba0b2f66,transparent 70%),#070606}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");z-index:50}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:linear-gradient(#efebe6,#e2dcd6)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");z-index:50}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -27,23 +27,24 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;ba
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <style>
-.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(16px,4vw,48px) clamp(28px,4vw,52px);isolation:isolate}
+.hero{position:relative;min-height:100svh;color:#f7f3f0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(16px,4vw,48px) clamp(28px,4vw,52px);isolation:isolate}
 .hero .bg{position:absolute;inset:0;z-index:-1;background:#000}
-.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kb 26s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.08) translateY(-1%)}}
-.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000c,#0004 55%,#0000),linear-gradient(0deg,#070606,#0000 55%)}
+.hero .bg video,.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0003 55%,#0000),linear-gradient(0deg,#000a,#0000 45%),linear-gradient(180deg,#0006,#0000 25%)}
 .hero nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .mark{font-family:"Yuji Boku",serif;font-size:28px;line-height:1}
+.hero .mark{font-size:clamp(54px,8vw,124px)}
 .seal{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--red);vertical-align:.6em;margin-left:.08em}
 .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #ffffff33;border-radius:99px;font-size:13px;color:#fffd;background:#0004;backdrop-filter:blur(8px)}
 .line{height:2px;background:var(--red);width:clamp(60px,12vw,160px);margin-bottom:18px}
 .name{font-size:clamp(64px,15vw,230px);line-height:.85;letter-spacing:.01em}
 .hrow{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:24px}
-.intro{max-width:460px;margin:0 0 18px;color:#e9e0e4;font-size:clamp(16px,1.4vw,18px)}
+.intro{max-width:460px;margin:0 0 18px;color:#f1e9ec;font-size:clamp(16px,1.4vw,18px)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
 .btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
-.btn.g{border:1px solid #ffffff44;background:#0004;backdrop-filter:blur(8px)}.btn.g:hover{border-color:#fff9}
+.btn.g{border:1px solid #ffffff55;background:#0003;backdrop-filter:blur(8px)}.btn.g:hover{border-color:#fffb}
+.btn.l{border:1px solid #16121333;background:#ffffff80;backdrop-filter:blur(8px);color:var(--ink)}.btn.l:hover{border-color:var(--ink)}
 .strip{display:flex;gap:10px}
 .strip button{width:clamp(96px,11vw,150px);text-align:left;padding:0}
 .strip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;outline:1px solid #ffffff2a;transition:outline-color .2s,transform .3s}
@@ -52,7 +53,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.09;ba
 @media(max-width:600px){.strip{display:none}}
 </style>
 <header class="hero" id="top">
-  <div class="bg"><img src="img/studio.jpg" alt="Liv Haibara in a bright, misty studio"></div>
+  <div class="bg"><video id="hv" src="video/header.mp4" poster="video/header.jpg" autoplay muted loop playsinline preload="auto" aria-label="Liv Haibara singing and dancing in a bright, misty studio"></video></div>
   <nav><span class="mark" aria-label="Haibara">ハイバラ<i class="seal"></i></span><span class="tag">Virtual artist · created with AI</span></nav>
   <div>
     <div class="line"></div>
@@ -85,7 +86,7 @@ section{padding:clamp(70px,10vw,130px) 0}
 .v figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
 .v figcaption b{font-family:var(--brand);font-weight:400;font-size:clamp(24px,2.6vw,32px)}
 .v figcaption a{font-size:14px;color:var(--mute);text-decoration:none}.v figcaption a:hover{color:var(--red2)}
-.clip{position:relative;aspect-ratio:var(--ar);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px -40px #ba0b2f99,0 0 0 1px var(--line)}
+.clip{position:relative;aspect-ratio:var(--ar);border-radius:22px;overflow:hidden;background:#000;outline:1px solid var(--line)}
 .clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .poster{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .4s;filter:saturate(.9) brightness(.8)}
@@ -102,16 +103,16 @@ section{padding:clamp(70px,10vw,130px) 0}
 <style>
 #photos{padding-top:0}
 .gnav{display:flex;gap:8px}
-.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#00000040;display:grid;place-items:center;transition:background .2s}
-.gnav button:hover{background:var(--red)}
+.gnav button{width:48px;height:48px;border-radius:50%;border:1px solid #16121333;background:#ffffff80;display:grid;place-items:center;transition:background .2s}
+.gnav button:hover{background:var(--red);color:#fff;border-color:var(--red)}
 .gal{display:flex;gap:14px;overflow-x:auto;padding:0 max(16px,calc((100vw - 1240px)/2 + 40px)) 8px;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
-.ph{flex:0 0 clamp(220px,26vw,330px);aspect-ratio:4/5;margin:0;position:relative;border-radius:18px;overflow:hidden;background:#1a1013}
+.ph{flex:0 0 clamp(220px,26vw,330px);aspect-ratio:4/5;margin:0;position:relative;border-radius:18px;overflow:hidden;background:#ddd5cf}
 .ph:nth-child(even){margin-top:42px}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .5s;filter:grayscale(.35)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
 .ph:hover img{transform:scale(1.05);filter:none}
 .ph figcaption{position:absolute;left:16px;bottom:14px;z-index:1;font-size:14px;color:#fffd}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#000a);pointer-events:none}
+
 </style>
 <section id="photos">
   <div class="wrap head"><h2>Moments</h2><div class="gnav"><button id="gPrev" aria-label="Previous photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button id="gNext" aria-label="Next photos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
@@ -121,7 +122,7 @@ section{padding:clamp(70px,10vw,130px) 0}
 <style>
 .player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);background:var(--glass);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px)}
 @media(max-width:820px){.player{grid-template-columns:minmax(0,1fr)}}
-.cover{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#1a1013}
+.cover{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#ddd5cf;color:#fff}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#000c)}
 .cover b{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px;font-family:var(--brand);font-size:clamp(34px,4.4vw,54px);font-weight:400;letter-spacing:.04em}
@@ -132,26 +133,26 @@ section{padding:clamp(70px,10vw,130px) 0}
 .meta h3{font-size:clamp(36px,4vw,52px);margin-top:4px}
 .seek{display:grid;gap:6px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red2) var(--p,0%),#ffffff22 var(--p,0%))}
-input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red2) var(--p,0%),#ffffff22 var(--p,0%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ba0b2f55}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red2) var(--p,0%),#16121322 var(--p,0%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red2) var(--p,0%),#16121322 var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid var(--red)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid var(--red);border-radius:50%;background:#fff}
 .times{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .ctrl{display:flex;align-items:center;gap:10px}
 .ctrl button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
-.ctrl button:hover{background:#ffffff12}
-.ctrl .pp{width:64px;height:64px;background:var(--red);box-shadow:0 10px 40px -8px var(--red2)}
+.ctrl button:hover{background:#16121310}
+.ctrl .pp{width:64px;height:64px;background:var(--red)}
 .ctrl .pp:hover{background:var(--red2)}
 .vol{margin-left:auto;display:flex;align-items:center;gap:8px;width:150px}
 .list{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
 .list li button{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;transition:background .2s}
-.list li button:hover{background:#ffffff08}
+.list li button:hover{background:#16121308}
 .list .th{position:relative;width:44px;height:44px;border-radius:8px;overflow:hidden}
 .list .th img{width:100%;height:100%;object-fit:cover}
 .list .t{font-weight:500}
 .list .t small{display:block;color:var(--mute);font-weight:400;font-size:13px}
 .list .d{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
-.list .on .t{color:var(--red2)}
+.list .on .t{color:var(--red)}
 .eq{position:absolute;inset:0;display:none;gap:2px;align-items:end;justify-content:center;padding-bottom:10px;background:#000a}.on .eq{display:flex}
 .eq i{width:3px;background:var(--red2);animation:eq .8s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
 .paused .eq i{animation-play-state:paused}
@@ -179,14 +180,33 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 </div></section>
 
 <style>
-footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--mute);font-size:14px;background:#070606cc}
+footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--mute);font-size:14px;background:#ebe6e1cc}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+footer a,footer button{text-decoration:none;font-size:14px;color:var(--mute)}footer a:hover,footer button:hover{color:var(--ink)}
+footer nav{display:flex;gap:22px}
+.imp{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:#161213b3;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.imp.on{opacity:1;visibility:visible}
+.imp>div{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;background:#f7f4f1;color:var(--ink);border-radius:20px;padding:clamp(24px,4vw,40px)}
+.imp h2{font-size:clamp(34px,4vw,48px);margin-bottom:14px}.imp h3{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:15px;margin:20px 0 4px}
+.imp p{margin:0;color:#3a3236}.imp mark{background:#ba0b2f1f;color:var(--red);padding:0 4px;border-radius:4px}
+.imp .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;font-size:22px}.imp .x:hover{background:#16121310}
 </style>
 <footer><div class="wrap">
   <span>© 2026 Liv Haibara · lost youth. Liv is a virtual artist; vocals, visuals and video are created with AI.</span>
-  <a href="https://instagram.com/livtaibara">@livtaibara</a>
+  <nav><a href="https://instagram.com/livtaibara">@livtaibara</a><button id="impO">Impressum</button></nav>
 </div></footer>
+<div class="imp" id="imp" role="dialog" aria-modal="true" aria-labelledby="impT"><div>
+  <button class="x" id="impX" aria-label="Close">×</button>
+  <h2 id="impT">Impressum</h2>
+  <h3>Angaben gemäß § 5 DDG</h3>
+  <p><mark>Vorname Nachname</mark><br><mark>Straße Hausnummer</mark><br><mark>PLZ Ort</mark><br>Deutschland</p>
+  <h3>Kontakt</h3>
+  <p>E-Mail: <mark>name@beispiel.de</mark></p>
+  <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+  <p><mark>Vorname Nachname</mark>, Anschrift wie oben</p>
+  <h3>Hinweis</h3>
+  <p>Liv Haibara ist eine virtuelle Künstlerin. Gesang, Bilder und Videos auf dieser Seite sind mit KI erstellt.</p>
+</div></div>
 
 <script>
 {
@@ -307,6 +327,12 @@ function drawViz(){
 load(0,false);
 
 /* ===== Shader background: flowing smoke in black and brand red, reacts to music + pointer ===== */
+/* impressum */
+const imp=$("imp");$("impO").onclick=()=>imp.classList.add("on");$("impX").onclick=()=>imp.classList.remove("on");
+imp.onclick=e=>{if(e.target===imp)imp.classList.remove("on")};addEventListener("keydown",e=>{if(e.key==="Escape")imp.classList.remove("on")});
+/* header film: pauses while you are below it */
+const hv=$("hv");new IntersectionObserver(([e])=>{e.isIntersecting?hv.play().catch(()=>{}):hv.pause()}).observe(hv);
+
 const fx=$("fx"),gl=fx.getContext("webgl",{antialias:false,alpha:false});
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let mx=.7,my=.4,tmx=.7,tmy=.4,t0=performance.now();
@@ -326,12 +352,12 @@ if(gl){
     float f=fb(p*1.2+2.6*w+l*.8);
     float d=length(uv-m);
     float glow=exp(-d*d*6.)*.35;
-    vec3 c=mix(vec3(.02,.012,.014),vec3(.38,.02,.08),smoothstep(.25,.85,f));
-    c=mix(c,vec3(.73,.04,.18),smoothstep(.62,1.,f*(1.+l*.6))*.9);
-    c+=vec3(1.,.17,.33)*pow(smoothstep(.55,1.,f),4.)*(.5+l);
-    c+=vec3(.6,.03,.12)*glow*(1.+l);
-    c*=1.-.55*length(uv-.5);
-    c+=(h(gl_FragCoord.xy+t)-.5)*.035;
+    vec3 c=mix(vec3(.875,.85,.825),vec3(.945,.93,.915),smoothstep(.2,.85,f)); // warm studio grey, light haze drifting through
+    c=mix(c,vec3(.985,.975,.965),smoothstep(.62,1.,f*(1.+l*.5))*.7);
+    c=mix(c,vec3(.80,.55,.58),pow(smoothstep(.6,1.,f),4.)*(.10+l*.25)); // a faint red breath when the music plays
+    c+=vec3(.06,.05,.045)*glow*(1.+l);
+    c*=1.-.12*length(uv-.5);
+    c+=(h(gl_FragCoord.xy+t)-.5)*.02;
     gl_FragColor=vec4(c,1.);}`;
   const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
