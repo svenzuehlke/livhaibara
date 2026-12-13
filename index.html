@@ -23,6 +23,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;ba
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script>/* if a picture fails to load (e.g. while GitHub Pages is still deploying), try once more a moment later */
+addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"&&!t.dataset.retry){t.dataset.retry=1;setTimeout(()=>{t.src=t.src.split("?")[0]+"?r="+Date.now()},1500)}},true);</script>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
