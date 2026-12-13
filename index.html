@@ -207,7 +207,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid var(
 .links a:hover>span:last-child{background:#ffffff33}
 .links b{font-family:var(--brand);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1}
 .links small{color:#ffffffaa;font-size:14px;margin-left:10px}.links a:hover small{color:#fff}
-.big-mark{font-family:"Yuji Boku",serif;font-size:clamp(90px,22vw,340px);line-height:.9;margin:clamp(40px,7vw,90px) 0 0;color:#ffffff12;white-space:nowrap;user-select:none}
+.social .top{position:relative;padding:clamp(10px,3vw,40px) 0 clamp(50px,8vw,110px)}
+.social .top>*:not(.big-mark){position:relative;z-index:1}
+.big-mark{position:absolute;left:-.04em;top:50%;translate:0 -50%;z-index:0;font-family:"Yuji Boku",serif;font-size:clamp(60px,19vw,320px);line-height:1;color:#ffffff12;white-space:nowrap;user-select:none;pointer-events:none}
+.big-mark i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--red);vertical-align:.62em;margin-left:.06em}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 34px;border-top:1px solid #ffffff1f;font-size:14px;color:#ffffffa0}
 footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-underline-offset:3px;min-height:32px}footer button:hover{color:#fff}
 .imp{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:#161213b3;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
@@ -230,13 +233,15 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
 </div></section>
 
 <section class="social"><div class="wrap">
+  <div class="top">
+  <div class="big-mark" aria-hidden="true">ハイバラ<i></i></div>
   <h2>Follow Liv</h2>
   <div class="links">
     <a href="https://instagram.com/livhaibara"><span><b>Instagram</b><small>@livhaibara</small></span><span aria-hidden="true">↗</span></a>
     <a href="https://youtu.be/78hE5hhmigQ"><span><b>YouTube</b><small>Teasers and music videos</small></span><span aria-hidden="true">↗</span></a>
     <a href="https://youtube.com/shorts/6oSi7cTeggw"><span><b>beyond</b><small>Teaser · YouTube Short</small></span><span aria-hidden="true">↗</span></a>
   </div>
-  <div class="big-mark" aria-hidden="true">ハイバラ</div>
+  </div>
   <footer><span>© 2026 Liv Haibara. Liv is a virtual artist; vocals, visuals and video are created with AI.</span><button id="impO">Impressum</button></footer>
 </div></section>
 <div class="imp" id="imp" role="dialog" aria-modal="true" aria-labelledby="impT"><div>
