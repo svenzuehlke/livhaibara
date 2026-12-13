@@ -37,6 +37,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 .world{position:absolute;left:50%;top:50%;width:0;height:0}
 .o{position:absolute;left:0;top:0}
 .liv{width:var(--lw);height:var(--lh);margin-left:calc(var(--lw)/-2);margin-top:calc(var(--lh)*-1)}
+.liv canvas{position:absolute;inset:0;width:100%;height:100%}
 .liv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .9s;}
 .liv img.on{opacity:1}
 .liv img[data-p=shadow]{-webkit-mask-image:linear-gradient(to top,transparent,#000 24%);mask-image:linear-gradient(to top,transparent,#000 24%)}
@@ -232,7 +233,6 @@ const SONGS=[
   {t:"beyond",n:"11",d:"4:32",src:"../audio/beyond.mp3",liv:"dance"}
 ];
 const PANELS=["kintsugi","garden","social-104","reach","social-116","studio","social-100","shadow","social-108","dance"];
-const POSES=["studio","alley","dance","shadow"];
 const YT="78hE5hhmigQ";
 
 /* ===== Build the world ===== */
@@ -245,7 +245,7 @@ ${Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,l=i%18==0?30:i%2?8:16;r
 <text font-family="Kantor,sans-serif" font-size="30" fill="#161213" fill-opacity=".8" letter-spacing="6"><textPath href="#cp">${"LIV HAIBARA · ".repeat(6)}</textPath></text>
 ${SONGS.map((s,i)=>{const a=i*72*Math.PI/180;return`<circle cx="${Math.sin(a)*300}" cy="${-Math.cos(a)*300}" r="9" fill="#ba0b2f"/>`}).join("")}
 </svg></div>`;
-html+=`<div class="o" id="bb"><div class="o big" id="big"><span id="bigT"></span></div><div class="o liv" id="liv">${POSES.map(p=>`<img src="img/liv-${p}.webp" alt="" data-p="${p}">`).join("")}</div></div>`;
+html+=`<div class="o" id="bb"><div class="o big" id="big"><span id="bigT"></span></div><div class="o liv" id="liv"><canvas id="livC" width="791" height="877"></canvas></div></div>`;
 html+=PANELS.map((p,i)=>`<div class="o panel" data-a="${i*36+18}" data-y="${[-.15,.12,-.3,.05,-.2,.18,-.08,-.28,.1,-.12][i]}" data-r="${[-4,3,-2,5,-3,2,-5,3,-2,4][i]}"><img src="img/${p}.jpg" alt="" loading="lazy"></div>`).join("");
 html+=Array.from({length:240},(_,i)=>{const bk=i%8===0,z=bk?22+Math.random()*44:3+Math.pow(Math.random(),2)*9,o=bk?.28+Math.random()*.25:.75+Math.random()*.25;return`<div class="o dust${bk?" bk":""}"><i style="--z:${z.toFixed(1)}px;--o:${o.toFixed(2)};--d:${(3+Math.random()*6).toFixed(2)}s;--dl:${(-Math.random()*8).toFixed(2)}s"></i></div>`}).join("");
 W.innerHTML=html;
@@ -260,8 +260,8 @@ let U=1,R=1000,LH=600;
 function size(){
   U=Math.max(.5,Math.min(innerWidth/1280,innerHeight/820));
   const r=document.documentElement.style;
-  R=1050*U;LH=Math.min(innerHeight*.8,980*U);
-  r.setProperty("--u",U+"px");r.setProperty("--lh",LH+"px");r.setProperty("--lw",LH*.75+"px");
+  R=1050*U;LH=Math.min(innerHeight*.92,1120*U);
+  r.setProperty("--u",U+"px");r.setProperty("--lh",LH+"px");r.setProperty("--lw",LH*791/877+"px");
   r.setProperty("--fd",R*2.1+"px");r.setProperty("--pw",330*U+"px");r.setProperty("--persp",1100*U+"px");
   floor.style.transform="rotateX(90deg)";
   panels.forEach(p=>p.style.transform=`rotateY(${p.dataset.a}deg) translateZ(${-R}px) translateY(${p.dataset.y*LH-LH*.55}px)`);
@@ -299,6 +299,7 @@ function frame(){
   W.style.transform=`translateY(${lift}px) translateZ(${-dist}px) rotateX(${tilt}deg) rotateY(${yaw}deg)`;YAW=yaw;TILT=tilt;
   $("bb").style.transform=`rotateY(${-yaw}deg)`;liv.style.transform=`scale(${1+level*.05})`;
   liv.style.opacity=1-out*.8;
+  drawLiv(theta);
   const st=orb>0?Math.min(4,Math.floor((theta+36)/72)):-1; // beyond holds until the orbit ends, no wrap back to halfmoon
   $("big").style.opacity=intro>.9&&out<.25&&st>=0?1:0;
   panels.forEach(p=>{const d=Math.abs(((theta+180-p.dataset.a)%360+540)%360-180);p.style.opacity=lerp(1,.45,clamp(d/100));p.style.filter=`blur(${clamp((d-40)/80)*3}px)`});
@@ -312,11 +313,19 @@ function frame(){
   const aft=clamp((scrollY-span())/innerHeight);HZ=lerp(HZ,.3,aft);
 }
 
+/* ===== Liv's dance: 145 transparent frames, picked by the camera angle so she turns as you fly around her ===== */
+const NF=145,DIR=1;            // DIR=-1 if she should turn the other way
+const frames=new Array(NF),lc=$("livC"),lx=lc.getContext("2d");let shown=-1;
+function loadFrame(i){if(frames[i])return;const im=new Image();im.decoding="async";im.src=`seq/${String(i).padStart(3,"0")}.webp`;im.onload=()=>{frames[i]=im;shown=-1};}
+[16,8,4,2,1].forEach((st,k)=>setTimeout(()=>{for(let i=0;i<NF;i+=st)loadFrame(i)},k*400)); // coarse first, then fill in
+function drawLiv(theta){
+  let i=Math.round(((DIR>0?theta:360-theta)%360)/360*NF)%NF;
+  if(!frames[i]){let d=1;while(d<NF&&!frames[(i+d)%NF]&&!frames[(i-d+NF)%NF])d++;i=frames[(i+d)%NF]?(i+d)%NF:(i-d+NF)%NF}
+  if(i===shown||!frames[i])return;shown=i;lx.clearRect(0,0,lc.width,lc.height);lx.drawImage(frames[i],0,0,lc.width,lc.height)}
+
 /* ===== Stations ===== */
 function setStation(i){
   station=i;
-  const pose=i<0?"studio":SONGS[i].liv;
-  liv.querySelectorAll("img").forEach(m=>m.classList.toggle("on",m.dataset.p===pose));
   railB.forEach((b,k)=>b.classList.toggle("on",k===i));
   $("now").textContent=i<0?"Scroll to orbit Liv":SONGS[i].t;
   if(i>=0){const T=$("bigT");T.classList.add("sw");clearTimeout(T._t);T._t=setTimeout(()=>{T.textContent=SONGS[i].t;T.classList.remove("sw")},320)}
