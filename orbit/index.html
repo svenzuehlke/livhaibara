@@ -4,20 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liv Haibara – Orbit</title>
-<meta name="claude:search" content="Scrollytelling version of the Liv Haibara artist site. Scrolling flies a camera in a full 360 degree orbit around Liv standing in the middle of a red-lit dial, with her photos hanging in a ring around her; each song is a station and the music crossfades as you pass it. Ends with a top-down view of the dial. Dark, cinematic, experimental music microsite.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Scrollytelling version of the Liv Haibara artist site in a bright, misty studio look. Scrolling flies a camera in a full 360 degree orbit around Liv standing on a dial, with her photos hanging in a ring around her; each song is a station and the music crossfades as you pass it. Then the low battery video plays large, followed by a short bio, social links and an imprint.">
 <style>
 @font-face{font-family:Kantor;src:url(../fonts/Kantor.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--k:Kantor,"Inter Tight",sans-serif;--jp:"Yuji Boku",serif;--ink:#f3eeea;--mute:#b3a7ac;--red:#ba0b2f;--red2:#ff2b55}
+@font-face{font-family:"Yuji Boku";src:url(../fonts/YujiBoku-haibara.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light;--k:Kantor,"Inter Tight",sans-serif;--jp:"Yuji Boku",serif;--bg:#efebe7;--ink:#161213;--mute:#6f6569;--red:#ba0b2f;--red2:#d4153f;--line:#16121322}
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
-body{margin:0;background:#050404;color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:radial-gradient(60% 60% at 50% 45%,#5a0716,#050404)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:30;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:radial-gradient(70% 60% at 50% 20%,#fff,#e8e2dc)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:60;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
+.btn.g{border:1px solid #16121333;background:#ffffff80;backdrop-filter:blur(8px)}.btn.g:hover{border-color:var(--ink)}
+.seal{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--red);vertical-align:.6em;margin-left:.08em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -25,63 +32,62 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;z-
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <style>
-.stage{position:fixed;inset:0;z-index:1;perspective:var(--persp,1100px);perspective-origin:50% 46%;overflow:hidden}
+.stage{position:fixed;inset:0;z-index:1;perspective:var(--persp,1100px);perspective-origin:50% 46%;overflow:hidden;transition:opacity .4s}
 .world,.world *{transform-style:preserve-3d}
 .world{position:absolute;left:50%;top:50%;width:0;height:0}
 .o{position:absolute;left:0;top:0}
 .liv{width:var(--lw);height:var(--lh);margin-left:calc(var(--lw)/-2);margin-top:calc(var(--lh)*-1)}
-.liv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .9s;filter:drop-shadow(0 0 30px #ff2b5533)}
+.liv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .9s;filter:drop-shadow(0 24px 40px #4a2a3033)}
 .liv img.on{opacity:1}
 .liv img[data-p=shadow]{-webkit-mask-image:linear-gradient(to top,transparent,#000 24%);mask-image:linear-gradient(to top,transparent,#000 24%)}
 .floor{width:var(--fd);height:var(--fd);margin:calc(var(--fd)/-2) 0 0 calc(var(--fd)/-2)}
 .floor svg{width:100%;height:100%;overflow:visible}
-.panel{width:var(--pw);margin-left:calc(var(--pw)/-2);backface-visibility:hidden;transition:filter .5s}
-.panel img{display:block;width:100%;border-radius:6px;box-shadow:0 30px 80px -20px #000}
-.big{margin-left:-100vw;width:200vw;text-align:center;font-family:var(--k);font-size:calc(var(--u)*300);line-height:.8;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .5s;text-shadow:0 0 80px #ff2b5566}
+.panel{width:var(--pw);margin-left:calc(var(--pw)/-2);backface-visibility:hidden;transition:opacity .4s,filter .4s}
+.panel img{display:block;width:100%;border-radius:4px;box-shadow:0 30px 60px -24px #4a2a3066;background:#fff;padding:calc(var(--u)*8) calc(var(--u)*8) calc(var(--u)*30)}
+.big{margin-left:-100vw;width:200vw;text-align:center;font-family:var(--k);font-size:calc(var(--u)*300);line-height:.8;color:var(--ink);white-space:nowrap;pointer-events:none;transition:opacity .5s}
 .big span{display:block;transition:opacity .35s,transform .5s}
 .big span.sw{opacity:0;transform:translateY(30px)}
-.big small{display:block;font:500 calc(var(--u)*26) "Inter Tight",sans-serif;color:#ffd3dc;margin-top:calc(var(--u)*24)}
-.ash{width:6px;height:6px;margin:-3px;border-radius:50%;background:#ff2b55;box-shadow:0 0 12px #ff2b55}
+.big small{display:block;font:500 calc(var(--u)*26) "Inter Tight",sans-serif;color:var(--red);margin-top:calc(var(--u)*24)}
+.dust{width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px #fff}
+.dust.r{background:var(--red);box-shadow:0 0 8px #ba0b2f88}
 </style>
-<div class="stage" aria-hidden="true"><div class="world" id="world"></div></div>
+<div class="stage" id="stage" aria-hidden="true"><div class="world" id="world"></div></div>
 
 <style>
-.hud{position:fixed;z-index:20;pointer-events:none}
-.hud *{pointer-events:auto}
-.top{top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,32px)}
+.hud{position:fixed;z-index:20;transition:opacity .4s}
+.top{top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,32px);pointer-events:none}
+.top>*{pointer-events:auto}
 .mark{font-family:var(--jp);font-size:26px;line-height:1;text-decoration:none}
-.seal{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--red);vertical-align:.6em;margin-left:.08em}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #ffffff2e;border-radius:99px;font-size:13px;background:#0005;backdrop-filter:blur(8px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid #16121326;border-radius:99px;font-size:13px;background:#ffffffa6;backdrop-filter:blur(8px)}
 .snd{min-height:40px}
 .snd i{display:flex;gap:2px;align-items:end;height:12px}
-.snd i b{width:2px;background:var(--red2);height:3px;transition:height .2s}
+.snd i b{width:2px;background:var(--red);height:3px}
 .on-air .snd i b{animation:eq .7s ease-in-out infinite alternate}.on-air .snd i b:nth-child(2){animation-delay:.2s}.on-air .snd i b:nth-child(3){animation-delay:.35s}
 @keyframes eq{to{height:12px}}
-.bot{left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:16px;padding:0 clamp(16px,3vw,32px) clamp(16px,3vw,28px)}
+.bot{left:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,28px);display:flex;align-items:end;gap:16px;pointer-events:none}
 .deg{font-family:var(--k);font-size:clamp(44px,6vw,84px);line-height:.8;font-variant-numeric:tabular-nums}
 .deg small{display:block;font:500 13px "Inter Tight",sans-serif;color:var(--mute);margin-top:10px}
-.dial{width:64px;height:64px}
-.rail{position:fixed;right:clamp(10px,2vw,22px);top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:14px}
+.dial{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,28px);width:64px;height:64px;z-index:20;transition:opacity .4s}
+.rail{position:fixed;right:clamp(10px,2vw,22px);top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:14px;transition:opacity .4s}
 .rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:var(--mute);min-height:28px}
-.rail button i{width:8px;height:8px;border-radius:50%;border:1px solid #fff8;transition:background .3s,transform .3s}
-.rail button.on{color:#fff}.rail button.on i{background:var(--red2);border-color:var(--red2);transform:scale(1.4)}
+.rail button i{width:8px;height:8px;border-radius:50%;border:1px solid #16121388;transition:background .3s,transform .3s}
+.rail button.on{color:var(--ink)}.rail button.on i{background:var(--red);border-color:var(--red);transform:scale(1.4)}
 @media(max-width:700px){.rail span{display:none}}
+.away{opacity:0;pointer-events:none}
 </style>
-<div class="hud top"><a class="mark" href="#" id="home" aria-label="Haibara, back to start">ハイバラ<i class="seal"></i></a><button class="chip snd" id="snd" aria-label="Sound on or off"><i><b></b><b></b><b></b></i><span id="sndT">Sound off</span></button></div>
+<div class="hud top" id="top"><a class="mark" href="#" id="home" aria-label="Haibara, back to start">ハイバラ<i class="seal"></i></a><button class="chip snd" id="snd" aria-label="Sound on or off"><i><b></b><b></b><b></b></i><span id="sndT">Sound off</span></button></div>
 <nav class="rail" id="rail" aria-label="Songs"></nav>
-<div class="hud bot"><div class="deg"><span id="deg">000°</span><small id="now">Scroll to orbit Liv</small></div>
-<svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#ffffff22" stroke-width="2"/><circle id="arc" cx="32" cy="32" r="28" fill="none" stroke="#ff2b55" stroke-width="2" stroke-dasharray="176" stroke-dashoffset="176" transform="rotate(-90 32 32)"/></svg></div>
+<div class="hud bot" id="bot"><div class="deg"><span id="deg">000°</span><small id="now">Scroll to orbit Liv</small></div></div>
+<svg class="dial" id="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#16121322" stroke-width="2"/><circle id="arc" cx="32" cy="32" r="28" fill="none" stroke="#ba0b2f" stroke-width="2" stroke-dasharray="176" stroke-dashoffset="176" transform="rotate(-90 32 32)"/></svg>
 
 <style>
 .intro{position:fixed;inset:0;z-index:25;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .6s,visibility .6s}
+.intro::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 45% at 50% 50%,#f7f4f1e6,#f7f4f100)}
 .intro h1{font-family:var(--k);font-weight:400;font-size:clamp(72px,16vw,250px);line-height:.82;margin:0;letter-spacing:.01em}
 .intro h1 span{display:inline-block;animation:fly 1.6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes fly{from{opacity:0;transform:translateZ(0) translateY(40px) scale(1.6);filter:blur(12px)}}
-.intro p{max-width:460px;margin:18px auto 26px;color:#eadfe3}
+@keyframes fly{from{opacity:0;transform:translateY(40px) scale(1.5);filter:blur(12px)}}
+.intro p{max-width:460px;margin:18px auto 26px;color:#3b3235}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
-.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
-.btn.g{border:1px solid #ffffff44;background:#0005;backdrop-filter:blur(8px)}.btn.g:hover{border-color:#fff9}
 .hint{margin-top:22px;font-size:13px;color:var(--mute)}
 .gone{opacity:0;visibility:hidden}
 </style>
@@ -94,22 +100,106 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;z-
   </div>
 </div>
 
-<style>
-.outro{position:fixed;inset:0;z-index:22;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
-.outro.show{opacity:1;visibility:visible}
-.outro::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 40% at 50% 50%,#050404d9,#05040400)}
-.outro h2{font-family:var(--k);font-weight:400;font-size:clamp(56px,10vw,150px);line-height:.85;margin:0}
-.outro p{max-width:520px;margin:18px auto 26px;color:#f2e6ea;font-size:clamp(17px,1.6vw,20px)}
-.outro small{display:block;margin-top:26px;color:var(--mute);font-size:13px}
-</style>
-<div class="outro" id="outro"><div>
-  <h2>lost youth</h2>
-  <p>Behind every dark wall hides a bright garden. The debut album is on its way.</p>
-  <div class="btns"><a class="btn p" href="https://youtube.com/shorts/6oSi7cTeggw">beyond teaser ↗</a><a class="btn g" href="https://youtu.be/78hE5hhmigQ">low battery teaser ↗</a><a class="btn g" href="https://instagram.com/livtaibara">@livtaibara ↗</a></div>
-  <small>© 2026 Liv Haibara. Liv is a virtual artist; vocals, visuals and video are created with AI.</small>
-</div></div>
+<div id="track" style="height:1000vh"></div>
 
-<div id="track" style="height:1100vh"></div>
+<style>
+.after{position:relative;z-index:30;background:var(--bg)}
+.after::before{content:"";position:absolute;left:0;right:0;top:-40vh;height:40vh;background:linear-gradient(#efebe700,var(--bg));pointer-events:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.film{padding:clamp(40px,8vw,90px) 0 clamp(60px,9vw,120px)}
+.film .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.film h2{font-family:var(--k);font-weight:400;font-size:clamp(56px,10vw,150px);line-height:.82;margin:0}
+.film .head p{margin:0;color:var(--mute);max-width:360px}
+.screen{position:relative;aspect-ratio:16/9;border-radius:clamp(12px,2vw,24px);overflow:hidden;background:#111;box-shadow:0 60px 120px -50px #4a2a3088}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen a{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:#fff}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;transition:transform 1.2s}
+.screen a:hover img{transform:scale(1.03)}
+.screen a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a,#0000 50%)}
+.screen .pl{position:relative;z-index:1;width:clamp(76px,9vw,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--red);box-shadow:0 20px 60px -10px #ba0b2faa;transition:transform .25s}
+.screen a:hover .pl{transform:scale(1.08)}
+.screen .cap{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(14px,2.4vw,26px);z-index:1;font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<div class="after" id="after">
+<section class="film"><div class="wrap">
+  <div class="head"><h2>low battery</h2><p>Teaser. The full music video drops soon.</p></div>
+  <div class="screen" id="screen"><a href="https://youtu.be/78hE5hhmigQ" id="playV" aria-label="Play the low battery teaser"><img src="img/dance-lg.jpg" alt="Liv Haibara dancing in blue light"><span class="pl"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span class="cap">Liv Haibara · low battery (teaser)</span></a></div>
+  <p class="note">The video loads from YouTube only after you click play.</p>
+</div></section>
+
+<style>
+.bio{padding:clamp(40px,7vw,90px) 0;border-top:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px);align-items:center}
+@media(max-width:820px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bio figure{margin:0;position:relative}
+.bio figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;display:block;background:#fff;padding:10px 10px 44px;box-shadow:0 40px 80px -40px #4a2a3088;rotate:-2deg}
+.bio figure figcaption{position:absolute;left:22px;bottom:14px;font-family:var(--jp);font-size:22px;rotate:-2deg}
+.bio h2{font-family:var(--k);font-weight:400;font-size:clamp(44px,6.5vw,90px);line-height:.85;margin:0 0 22px}
+.bio p{font-size:clamp(17px,1.5vw,20px);line-height:1.6;margin:0 0 16px;max-width:620px;color:#2b2326}
+.bio p.k{color:var(--red);font-family:var(--k);font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin-top:26px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.facts span{padding:6px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:#fff8}
+</style>
+<section class="bio"><div class="wrap bgrid">
+  <figure><img src="img/garden.jpg" alt="Liv Haibara among wildflowers at dusk" loading="lazy"><figcaption>ハイバラ</figcaption></figure>
+  <div>
+    <h2>Who is Liv?</h2>
+    <p>Liv Haibara is a virtual artist. Her voice, her look and her videos are created with AI; the stories she sings are deeply human.</p>
+    <p>She sings about growing up and everything that comes with it: the first big love, moving out, standing on the outside and never quite belonging anywhere. Her sound floats and drives at the same time, dark, but always pulling forward.</p>
+    <p>Her debut album <em>lost youth</em> is on its way.</p>
+    <p class="k">Behind every dark wall hides a bright garden.</p>
+    <div class="facts"><span>Virtual artist</span><span>Created with AI</span><span>Debut album: lost youth</span></div>
+  </div>
+</div></section>
+
+<style>
+.social{padding:clamp(50px,8vw,100px) 0;background:var(--ink);color:#f3eeea}
+.social h2{font-family:var(--k);font-weight:400;font-size:clamp(44px,7vw,100px);line-height:.85;margin:0 0 28px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 24px;border:1px solid #ffffff26;border-radius:16px;text-decoration:none;transition:background .25s,border-color .25s}
+.links a:hover{background:var(--red);border-color:var(--red)}
+.links b{font-family:var(--k);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1}
+.links small{display:block;color:#ffffffaa;font-size:14px;margin-top:6px}
+.links a:hover small{color:#fff}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(40px,6vw,70px);padding-top:22px;border-top:1px solid #ffffff1f;font-size:14px;color:#ffffffa0}
+footer button{text-decoration:underline;text-underline-offset:3px;min-height:32px}
+footer button:hover{color:#fff}
+</style>
+<section class="social"><div class="wrap">
+  <h2>Follow Liv</h2>
+  <div class="links">
+    <a href="https://instagram.com/livtaibara"><span><b>Instagram</b><small>@livtaibara</small></span><span aria-hidden="true">↗</span></a>
+    <a href="https://youtu.be/78hE5hhmigQ"><span><b>YouTube</b><small>Teasers and music videos</small></span><span aria-hidden="true">↗</span></a>
+    <a href="https://youtube.com/shorts/6oSi7cTeggw"><span><b>beyond</b><small>Teaser · YouTube Short</small></span><span aria-hidden="true">↗</span></a>
+  </div>
+  <footer><span>© 2026 Liv Haibara. Liv is a virtual artist; vocals, visuals and video are created with AI.</span><button id="impBtn">Impressum</button></footer>
+</div></section>
+</div>
+
+<style>
+.imp{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:#161213b3;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.imp.open{opacity:1;visibility:visible}
+.imp>div{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;background:#f7f4f1;border-radius:20px;padding:clamp(24px,4vw,40px)}
+.imp h2{font-family:var(--k);font-weight:400;font-size:44px;line-height:1;margin:0 0 18px}
+.imp h3{font-size:15px;margin:20px 0 4px}
+.imp p{margin:0;color:#2b2326}
+.imp mark{background:#ba0b2f1f;color:var(--red);padding:0 4px;border-radius:4px}
+.imp .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;font-size:22px}
+.imp .x:hover{background:#16121312}
+</style>
+<div class="imp" id="imp" role="dialog" aria-modal="true" aria-labelledby="impT"><div>
+  <button class="x" id="impX" aria-label="Close">×</button>
+  <h2 id="impT">Impressum</h2>
+  <h3>Angaben gemäß § 5 DDG</h3>
+  <p><mark>Vorname Nachname</mark><br><mark>Straße Hausnummer</mark><br><mark>PLZ Ort</mark></p>
+  <h3>Kontakt</h3>
+  <p>E-Mail: <mark>name@beispiel.de</mark></p>
+  <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+  <p><mark>Vorname Nachname</mark>, Anschrift wie oben</p>
+  <h3>Hinweis zu KI-Inhalten</h3>
+  <p>Liv Haibara ist eine virtuelle Künstlerin. Stimme, Bilder und Videos werden mit Künstlicher Intelligenz erzeugt.</p>
+</div></div>
 
 <script>
 {
@@ -124,119 +214,129 @@ const SONGS=[
 ];
 const PANELS=["kintsugi","garden","social-104","reach","social-116","studio","social-100","shadow","social-108","dance"];
 const POSES=["studio","alley","dance","shadow"];
+const YT="78hE5hhmigQ";
 
 /* ===== Build the world ===== */
 const W=$("world");let html="";
 html+=`<div class="o floor" id="floor"><svg viewBox="-500 -500 1000 1000">
-<defs><radialGradient id="fg"><stop offset="0" stop-color="#ff2b55" stop-opacity=".35"/><stop offset=".55" stop-color="#ba0b2f" stop-opacity=".08"/><stop offset="1" stop-color="#ba0b2f" stop-opacity="0"/></radialGradient><path id="cp" d="M0,-300a300,300 0 1,1 -.1,0"/></defs>
+<defs><radialGradient id="fg"><stop offset="0" stop-color="#4a2a30" stop-opacity=".28"/><stop offset=".25" stop-color="#4a2a30" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><path id="cp" d="M0,-300a300,300 0 1,1 -.1,0"/></defs>
 <circle r="480" fill="url(#fg)"/>
-${[120,210,300,390].map((r,i)=>`<circle r="${r}" fill="none" stroke="${i==2?"#ff2b55":"#ffffff"}" stroke-opacity="${i==2?.9:.18}" stroke-width="${i==2?2:1}"/>`).join("")}
-${Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,l=i%18==0?30:i%2?8:16;return`<line x1="${Math.sin(a)*390}" y1="${-Math.cos(a)*390}" x2="${Math.sin(a)*(390-l)}" y2="${-Math.cos(a)*(390-l)}" stroke="#fff" stroke-opacity=".5"/>`}).join("")}
-<text font-family="Kantor,sans-serif" font-size="30" fill="#fff" fill-opacity=".85" letter-spacing="6"><textPath href="#cp">${"LIV HAIBARA · ハイバラ · LOST YOUTH · ".repeat(2)}</textPath></text>
-${SONGS.map((s,i)=>{const a=i*72*Math.PI/180;return`<circle cx="${Math.sin(a)*300}" cy="${-Math.cos(a)*300}" r="9" fill="#ff2b55"/>`}).join("")}
+${[120,210,300,390].map((r,i)=>`<circle r="${r}" fill="none" stroke="${i==2?"#ba0b2f":"#161213"}" stroke-opacity="${i==2?.9:.16}" stroke-width="${i==2?2:1}"/>`).join("")}
+${Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,l=i%18==0?30:i%2?8:16;return`<line x1="${Math.sin(a)*390}" y1="${-Math.cos(a)*390}" x2="${Math.sin(a)*(390-l)}" y2="${-Math.cos(a)*(390-l)}" stroke="#161213" stroke-opacity=".45"/>`}).join("")}
+<text font-family="Kantor,sans-serif" font-size="30" fill="#161213" fill-opacity=".8" letter-spacing="6"><textPath href="#cp">${"LIV HAIBARA · LOST YOUTH · ".repeat(3)}</textPath></text>
+${SONGS.map((s,i)=>{const a=i*72*Math.PI/180;return`<circle cx="${Math.sin(a)*300}" cy="${-Math.cos(a)*300}" r="9" fill="#ba0b2f"/>`}).join("")}
 </svg></div>`;
 html+=`<div class="o" id="bb"><div class="o big" id="big"><span id="bigT"></span><small id="bigS"></small></div><div class="o liv" id="liv">${POSES.map(p=>`<img src="img/liv-${p}.webp" alt="" data-p="${p}">`).join("")}</div></div>`;
-html+=PANELS.map((p,i)=>`<div class="o panel" data-a="${i*36+18}" data-y="${[-.15,.12,-.3,.05,-.2,.18,-.08,-.28,.1,-.12][i]}"><img src="img/${p}.jpg" alt="" loading="lazy"></div>`).join("");
-html+=Array.from({length:70},()=>`<div class="o ash" data-r="${200+Math.random()*900}" data-a="${Math.random()*360}" data-y="${-Math.random()*1.4+.1}" data-s="${.3+Math.random()}"></div>`).join("");
+html+=PANELS.map((p,i)=>`<div class="o panel" data-a="${i*36+18}" data-y="${[-.15,.12,-.3,.05,-.2,.18,-.08,-.28,.1,-.12][i]}" data-r="${[-4,3,-2,5,-3,2,-5,3,-2,4][i]}"><img src="img/${p}.jpg" alt="" loading="lazy"></div>`).join("");
+html+=Array.from({length:70},(_,i)=>`<div class="o dust${i%7?"":" r"}" data-r="${200+Math.random()*900}" data-a="${Math.random()*360}" data-y="${-Math.random()*1.4+.1}" data-s="${.3+Math.random()}"></div>`).join("");
 W.innerHTML=html;
-const liv=$("liv"),floor=$("floor"),panels=[...W.querySelectorAll(".panel")],ashes=[...W.querySelectorAll(".ash")];
-
-/* rail */
+const liv=$("liv"),floor=$("floor"),panels=[...W.querySelectorAll(".panel")],dust=[...W.querySelectorAll(".dust")];
 $("rail").innerHTML=SONGS.map((s,i)=>`<button data-i="${i}"><span>${s.t}</span><i></i></button>`).join("");
 const railB=[...$("rail").children];
 
-/* ===== Sizing: everything in units of the viewport ===== */
+/* ===== Sizing ===== */
 let U=1,R=1000,LH=600;
 function size(){
-  U=Math.min(innerWidth/1280,innerHeight/820);U=Math.max(U,.5);
+  U=Math.max(.5,Math.min(innerWidth/1280,innerHeight/820));
   const r=document.documentElement.style;
   R=1050*U;LH=Math.min(innerHeight*.8,980*U);
   r.setProperty("--u",U+"px");r.setProperty("--lh",LH+"px");r.setProperty("--lw",LH*.75+"px");
   r.setProperty("--fd",R*2.1+"px");r.setProperty("--pw",330*U+"px");r.setProperty("--persp",1100*U+"px");
-  floor.style.transform=`rotateX(90deg)`;
-  panels.forEach(p=>p.style.transform=`rotateY(${p.dataset.a}deg) translateZ(${-R}px) translateY(${p.dataset.y*LH-LH*.55}px)`);
+  floor.style.transform="rotateX(90deg)";
+  panels.forEach(p=>p.style.transform=`rotateY(${p.dataset.a}deg) translateZ(${-R}px) translateY(${p.dataset.y*LH-LH*.55}px) rotateZ(${p.dataset.r}deg)`);
   $("big").style.transform=`translateZ(${-R*.38}px) translateY(${-LH*.92}px)`;
-  ashes.forEach(a=>a.style.transform=`rotateY(${a.dataset.a}deg) translateZ(${a.dataset.r*U}px) translateY(${a.dataset.y*LH}px) scale(${a.dataset.s})`);
+  dust.forEach(a=>a.style.transform=`rotateY(${a.dataset.a}deg) translateZ(${a.dataset.r*U}px) translateY(${a.dataset.y*LH}px) scale(${a.dataset.s})`);
 }
 size();addEventListener("resize",size);
 
 /* ===== Scroll → camera ===== */
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-let P=0,SP=0,mx=0,my=0,smx=0,smy=0,station=-1,level=0;
-const ORB0=.12,ORB1=.86; // part of the scroll that is the 360° orbit
+let SP=0,mx=0,my=0,smx=0,smy=0,station=-1,level=0;
+const ORB0=.12,ORB1=.86;
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-const maxS=()=>document.documentElement.scrollHeight-innerHeight;
-function goTo(i){scrollTo({top:(ORB0+(ORB1-ORB0)*(i*72+2)/360)*maxS(),behavior:"smooth"})}
+const span=()=>$("track").offsetHeight-innerHeight; // the orbit ends where the track ends
+function goTo(i){scrollTo({top:(ORB0+(ORB1-ORB0)*(i*72+2)/360)*span(),behavior:"smooth"})}
 railB.forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
 $("home").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})};
 
 function frame(){
-  P=clamp(scrollY/maxS());SP+=(P-SP)*.08;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
+  const P=clamp(scrollY/span());SP+=(P-SP)*.08;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
   const intro=clamp(SP/ORB0),orb=clamp((SP-ORB0)/(ORB1-ORB0)),out=clamp((SP-ORB1)/(1-ORB1));
-  const theta=ease(orb)*360;                       // camera angle around Liv
+  const theta=ease(orb)*360;
   const dist=lerp(lerp(3.4,1.12,ease(intro)),2.5,ease(out))*R;
   const tilt=lerp(lerp(-38,-4,ease(intro)),-74,ease(out))+smy*6;
   const yaw=180-theta+smx*14+(1-intro)*40;
   const lift=lerp(LH*.5,LH*.1,ease(out));
   W.style.transform=`translateY(${lift}px) translateZ(${-dist}px) rotateX(${tilt}deg) rotateY(${yaw}deg)`;
   $("bb").style.transform=`rotateY(${-yaw}deg)`;liv.style.transform=`scale(${1+level*.05})`;
-  liv.style.opacity=1-out*.85;
-  /* station = song whose angle the camera is passing */
+  liv.style.opacity=1-out*.8;
   const st=orb>0&&orb<1?Math.round(theta/72)%5:(orb>=1?4:-1);
   $("big").style.opacity=intro>.9&&out<.25&&st>=0?1:0;
-  panels.forEach(p=>{const d=Math.abs(((theta+180-p.dataset.a)%360+540)%360-180);p.style.filter=`brightness(${lerp(1.05,.35,clamp(d/90))}) blur(${clamp((d-40)/80)*3}px)`});
+  panels.forEach(p=>{const d=Math.abs(((theta+180-p.dataset.a)%360+540)%360-180);p.style.opacity=lerp(1,.45,clamp(d/100));p.style.filter=`blur(${clamp((d-40)/80)*3}px)`});
   if(st!==station)setStation(st);
   $("deg").textContent=String(Math.round(theta)).padStart(3,"0")+"°";
   $("arc").style.strokeDashoffset=176-176*orb;
   $("intro").classList.toggle("gone",SP>.04);
-  $("outro").classList.toggle("show",out>.55);
+  const past=scrollY>span()+innerHeight*.15;
+  ["rail","bot","dial"].forEach(id=>$(id).classList.toggle("away",past));
+  $("stage").style.opacity=scrollY>span()+innerHeight*1.2?0:1;
 }
 
-/* ===== Stations: Liv's pose, the rail, the song ===== */
+/* ===== Stations ===== */
 function setStation(i){
   station=i;
   const pose=i<0?"studio":SONGS[i].liv;
   liv.querySelectorAll("img").forEach(m=>m.classList.toggle("on",m.dataset.p===pose));
   railB.forEach((b,k)=>b.classList.toggle("on",k===i));
-  if(i>=0){const T=$("bigT");T.classList.add("sw");clearTimeout(T._t);T._t=setTimeout(()=>{T.textContent=SONGS[i].t;$("bigS").textContent=`lost youth · ${SONGS[i].n} · ${SONGS[i].d}`;T.classList.remove("sw")},320)}
   $("now").textContent=i<0?"Scroll to orbit Liv":`${SONGS[i].t} · lost youth ${SONGS[i].n}`;
+  if(i>=0){const T=$("bigT");T.classList.add("sw");clearTimeout(T._t);T._t=setTimeout(()=>{T.textContent=SONGS[i].t;$("bigS").textContent=`lost youth · ${SONGS[i].n} · ${SONGS[i].d}`;T.classList.remove("sw")},320)}
   if(soundOn)playSong(i<0?0:i);
 }
 
-/* ===== Audio: crossfade between songs as you pass the stations ===== */
-let ctx,gain,an,data,soundOn=false,cur=-1;
+/* ===== Audio: crossfade between songs ===== */
+let ctx,gain,an,data,soundOn=false,cur=-1,fadeT;
 const A=new Audio();A.loop=true;A.preload="none";
 function setupAudio(){
   if(ctx)return;
   try{ctx=new (window.AudioContext||window.webkitAudioContext)();const s=ctx.createMediaElementSource(A);gain=ctx.createGain();an=ctx.createAnalyser();an.fftSize=64;
   s.connect(gain);gain.connect(an);an.connect(ctx.destination);gain.gain.value=0;data=new Uint8Array(an.frequencyBinCount)}catch(e){}
 }
-let fadeT;
+function fadeTo(v,s){if(!gain)return;const t=ctx.currentTime,g=gain.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(v,t+s)}
 function playSong(i){
   if(i===cur&&!A.paused)return;
-  clearTimeout(fadeT);
-  const g=gain&&gain.gain,now=ctx?ctx.currentTime:0;
-  if(g){g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(0,now+.45)}
+  clearTimeout(fadeT);fadeTo(0,.45);
   fadeT=setTimeout(()=>{
     cur=i;A.src=SONGS[i].src;
     A.onloadedmetadata=()=>{try{A.currentTime=A.duration*.28}catch(e){}};
-    A.play().then(()=>{if(g){const t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(0,t);g.linearRampToValueAtTime(.9,t+1.2)}}).catch(()=>{});
-  },g?460:0);
+    A.play().then(()=>{if(gain){const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.9,t+1.2)}}).catch(()=>{});
+  },gain?460:0);
 }
 function sound(on){
   soundOn=on;document.body.classList.toggle("on-air",on);$("sndT").textContent=on?"Sound on":"Sound off";
   if(on){setupAudio();ctx&&ctx.resume();playSong(station<0?0:station)}
-  else if(gain){const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+.4);setTimeout(()=>A.pause(),420)}
+  else{fadeTo(0,.4);setTimeout(()=>A.pause(),420)}
 }
 $("snd").onclick=()=>sound(!soundOn);
-const enter=s=>{sound(s);scrollTo({top:ORB0*maxS()+2,behavior:"smooth"})};
+const enter=s=>{sound(s);scrollTo({top:ORB0*span()+2,behavior:"smooth"})};
 $("go").onclick=()=>enter(true);$("quiet").onclick=()=>enter(false);
-
-/* intro letters */
 $("h1").innerHTML=[..."LIV HAIBARA"].map((c,i)=>c===" "?"<br>":`<span style="animation-delay:${i*.06}s">${c}</span>`).join("");
 
-/* ===== Shader background ===== */
+/* ===== Video: loads from YouTube only on click; the preview frame here blocks embeds, so it links out ===== */
+const EMBED=!/claude\.ai|claudeusercontent/.test(location.hostname+document.referrer);
+$("playV").onclick=e=>{if(!EMBED)return;e.preventDefault();if(soundOn)sound(false);
+  $("screen").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${YT}?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title="low battery teaser"></iframe>`};
+
+/* ===== Impressum ===== */
+const imp=$("imp");let lastF;
+const openImp=()=>{lastF=document.activeElement;imp.classList.add("open");$("impX").focus()};
+const closeImp=()=>{imp.classList.remove("open");lastF&&lastF.focus()};
+$("impBtn").onclick=openImp;$("impX").onclick=closeImp;
+imp.onclick=e=>{if(e.target===imp)closeImp()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&imp.classList.contains("open"))closeImp()});
+if(location.hash==="#impressum")openImp();
+
+/* ===== Shader: bright studio haze with light falling from above ===== */
 const fx=$("fx"),gl=fx.getContext("webgl",{antialias:false,alpha:false});
 let draw=()=>{};
 if(gl){
@@ -244,18 +344,20 @@ if(gl){
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
   float fb(vec2 p){float v=0.,w=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int k=0;k<5;k++){v+=w*n(p);p=R*p*2.02;w*=.5;}return v;}
-  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);float T=t*.06;p.x+=a*2.;
-    vec2 q=vec2(fb(p*1.3+T),fb(p*1.3-T+5.2));vec2 w=vec2(fb(p*1.5+2.*q+vec2(1.7,9.2)+T),fb(p*1.5+2.*q+vec2(8.3,2.8)-T));
-    float f=fb(p*1.1+2.7*w+l*.7);
-    vec3 c=mix(vec3(.02,.01,.012),vec3(.34,.02,.07),smoothstep(.25,.85,f));
-    c=mix(c,vec3(.72,.04,.17),smoothstep(.64,1.,f*(1.+l*.5))*.85);c+=vec3(1.,.2,.35)*pow(smoothstep(.6,1.,f),5.)*(.5+l);
-    c*=1.-.6*length(uv-vec2(.5,.45));c+=(h(gl_FragCoord.xy+t)-.5)*.035;gl_FragColor=vec4(c,1.);}`;
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);float T=t*.04;p.x+=a*1.5;
+    vec2 q=vec2(fb(p*1.2+T),fb(p*1.2-T+5.2));float f=fb(p*1.1+2.2*q+vec2(T*.5,-T));
+    vec3 base=mix(vec3(.86,.83,.80),vec3(.97,.96,.95),smoothstep(.2,.9,f));
+    float beam=exp(-pow((uv.x-.5)/(.18+.25*(1.-uv.y)),2.))*smoothstep(.0,1.,uv.y);
+    base+=vec3(.06,.05,.045)*beam*(1.2+l);
+    base=mix(base,vec3(.93,.80,.82),smoothstep(.72,1.,f)*.18*(1.+l*2.));
+    base*=1.-.18*length(uv-vec2(.5,.6));base+=(h(gl_FragCoord.xy+t)-.5)*.025;
+    gl_FragColor=vec4(base,1.);}`;
   const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
   if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
     gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    const U2=k=>gl.getUniformLocation(pr,k),ur=U2("r"),ut=U2("t"),ul=U2("l"),ua=U2("a");
+    const G=k=>gl.getUniformLocation(pr,k),ur=G("r"),ut=G("t"),ul=G("l"),ua=G("a");
     const fsz=()=>{const d=Math.min(devicePixelRatio,1.5)*.5;fx.width=innerWidth*d|0;fx.height=innerHeight*d|0;gl.viewport(0,0,fx.width,fx.height)};
     fsz();addEventListener("resize",fsz);
     const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -266,7 +368,7 @@ if(gl){
 (function loop(now){
   requestAnimationFrame(loop);
   if(an&&soundOn&&!A.paused){an.getByteFrequencyData(data);let s=0;for(let i=0;i<data.length;i++)s+=data[i];level+=(s/data.length/255*1.6-level)*.15}else level*=.95;
-  frame();draw(now);
+  frame();if(scrollY<span()+innerHeight*1.3)draw(now);
 })(performance.now());
 }
 </script>
