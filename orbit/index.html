@@ -20,7 +20,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:linear-gradient(#fff,#f3f1ee 55%,#e9e6e2)}
-#pt{position:fixed;inset:0;width:100%;height:100%;z-index:35;pointer-events:none}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:60;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
 .btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
@@ -31,7 +30,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
-<canvas id="pt" aria-hidden="true"></canvas>
 
 <style>
 .stage{position:fixed;inset:0;z-index:1;perspective:var(--persp,1100px);perspective-origin:50% 46%;overflow:hidden;transition:opacity .4s}
@@ -50,8 +48,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 .big span{display:block;transition:opacity .35s,transform .5s}
 .big span.sw{opacity:0;transform:translateY(30px)}
 .big small{display:block;font:500 calc(var(--u)*26) "Inter Tight",sans-serif;color:var(--red);margin-top:calc(var(--u)*24)}
-.dust{width:4px;height:4px;margin:-2px;border-radius:50%;background:#16121326}
-.dust.r{background:var(--red)}
+.dust{width:0;height:0}
+.dust i{position:absolute;display:block;animation:tw var(--d) ease-in-out var(--dl) infinite}
+.orb i{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,#ffffffd0 22%,#ffffff55 40%,#fff0 62%),radial-gradient(circle,#0000 18%,#6a414a3c 30%,#6a414a14 44%,#0000 64%)}
+.star i{width:44px;height:44px;left:-22px;top:-22px;background:linear-gradient(90deg,#fff0,#fff 50%,#fff0) center/100% 2px no-repeat,linear-gradient(#fff0,#fff 50%,#fff0) center/2px 100% no-repeat,linear-gradient(90deg,#6a414a00,#6a414a30 50%,#6a414a00) center/70% 5px no-repeat,linear-gradient(#6a414a00,#6a414a30 50%,#6a414a00) center/5px 70% no-repeat,radial-gradient(circle,#fff 0 7%,#ffffffb0 13%,#fff0 30%),radial-gradient(circle,#0000 8%,#6a414a34 15%,#0000 34%)}
+.dot i{width:4px;height:4px;left:-2px;top:-2px;border-radius:50%;background:#16121333}
+.dot.r i{background:var(--red)}
+@keyframes tw{50%{opacity:.3;transform:scale(.55) rotate(25deg)}}
 </style>
 <div class="stage" id="stage" aria-hidden="true"><div class="world" id="world"></div></div>
 
@@ -247,10 +250,10 @@ ${SONGS.map((s,i)=>{const a=i*72*Math.PI/180;return`<circle cx="${Math.sin(a)*30
 </svg></div>`;
 html+=`<div class="o" id="bb"><div class="o big" id="big"><span id="bigT"></span></div><div class="o liv" id="liv">${POSES.map(p=>`<img src="img/liv-${p}.webp" alt="" data-p="${p}">`).join("")}</div></div>`;
 html+=PANELS.map((p,i)=>`<div class="o panel" data-a="${i*36+18}" data-y="${[-.15,.12,-.3,.05,-.2,.18,-.08,-.28,.1,-.12][i]}" data-r="${[-4,3,-2,5,-3,2,-5,3,-2,4][i]}"><img src="img/${p}.jpg" alt="" loading="lazy"></div>`).join("");
-html+=Array.from({length:150},(_,i)=>`<div class="o dust${i%8?"":" r"}"></div>`).join("");
+html+=Array.from({length:150},(_,i)=>{const k=i%20<9?"orb":i%20<17?"star":i%20<19?"dot":"dot r";return`<div class="o dust ${k}"><i style="--d:${(2.5+Math.random()*4).toFixed(2)}s;--dl:${(-Math.random()*6).toFixed(2)}s"></i></div>`}).join("");
 W.innerHTML=html;
 const liv=$("liv"),floor=$("floor"),panels=[...W.querySelectorAll(".panel")],dust=[...W.querySelectorAll(".dust")];
-const DP=dust.map(()=>({a:Math.random()*360,r:180+Math.random()*950,y:-Math.random()*1.5+.12,s:.3+Math.random(),v:(Math.random()*.6+.2)*(Math.random()<.5?-1:1),ph:Math.random()*6.28}));
+const DP=dust.map(()=>({a:Math.random()*360,r:110+Math.pow(Math.random(),1.4)*700,y:-Math.random()*1.25+.05,s:.3+Math.random(),v:(Math.random()*.6+.2)*(Math.random()<.5?-1:1),ph:Math.random()*6.28}));
 $("rail").innerHTML=SONGS.map((s,i)=>`<button data-i="${i}"><span>${s.t}</span><i></i></button>`).join("");
 const railB=[...$("rail").children];
 
@@ -284,7 +287,7 @@ function frame(){
   const nowT=performance.now(),dt=Math.min(.05,(nowT-lastT)/1000);lastT=nowT;
   VEL+=((scrollY-lastY)-VEL)*.2;lastY=scrollY;
   if(!calm&&scrollY<span()+innerHeight){const tt=nowT/1000;
-    DP.forEach((p,i)=>{p.a+=(p.v*6+VEL*.35*p.s)*dt;p.y-=VEL*.0004*p.s;if(p.y<-1.7)p.y+=1.9;if(p.y>.25)p.y-=1.9;
+    DP.forEach((p,i)=>{p.a+=(p.v*6+VEL*.35*p.s)*dt;p.y-=VEL*.0004*p.s;if(p.y<-1.3)p.y+=1.4;if(p.y>.1)p.y-=1.4;
       dust[i].style.transform=`rotateY(${p.a}deg) translateZ(${p.r*U}px) translateY(${(p.y+Math.sin(tt*.6+p.ph)*.03)*LH}px) scale(${p.s})`})}
   const P=clamp(scrollY/span());SP+=(P-SP)*.08;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
   const intro=clamp(SP/ORB0),orb=clamp((SP-ORB0)/(ORB1-ORB0)),out=clamp((SP-ORB1)/(1-ORB1));
@@ -364,25 +367,6 @@ function logoTick(){if(!L0)return;const target=clamp(scrollY/(ORB0*span()*.55));
   const e=ease(LK),x=lerp(L0.x,L1.x,e),y=lerp(L0.y,L1.y,e),k=lerp(1,L1.k,e);
   flogo.style.transform=`translate(${x}px,${y}px) scale(${k})`;const done=LK>.995;flogo.style.opacity=done?0:1;mark.classList.toggle("hide",!done)}
 
-/* ===== Particles across the whole page: drifting dust that streaks when you scroll ===== */
-const pt=$("pt"),pc=pt.getContext("2d");let PW=0,PH=0;
-const DOTS=Array.from({length:110},(_,i)=>({x:Math.random(),y:Math.random(),z:.3+Math.random()*.9,ph:Math.random()*6.28,red:i%9===0}));
-function ptSize(){const d=Math.min(devicePixelRatio,2);PW=pt.width=innerWidth*d;PH=pt.height=innerHeight*d;pc.setTransform(d,0,0,d,0,0)}
-ptSize();addEventListener("resize",ptSize);
-function ptTick(now){
-  const w=innerWidth,h=innerHeight,t=now/1000;pc.clearRect(0,0,w,h);
-  const dark=document.querySelector(".social").getBoundingClientRect();
-  DOTS.forEach(d=>{
-    if(!calm){d.y+=(-.00012-VEL*.0009)*d.z;d.x+=Math.sin(t*.4+d.ph)*.00025*d.z;
-      if(d.y<-.05)d.y+=1.1;if(d.y>1.05)d.y-=1.1;if(d.x<-.02)d.x+=1.04;if(d.x>1.02)d.x-=1.04}
-    const x=d.x*w,y=d.y*h,r=d.z*1.8,onDark=y>dark.top&&y<dark.bottom;
-    pc.globalAlpha=(d.red?.7:.26)*d.z;pc.fillStyle=pc.strokeStyle=d.red?"#ba0b2f":onDark?"#f3eeea":"#161213";
-    const st=Math.min(24,Math.abs(VEL)*d.z*.5);
-    if(st>2){pc.lineWidth=r*1.3;pc.lineCap="round";pc.beginPath();pc.moveTo(x,y);pc.lineTo(x,y+(VEL>0?st:-st));pc.stroke()}
-    else{pc.beginPath();pc.arc(x,y,r,0,6.283);pc.fill()}
-  });pc.globalAlpha=1;
-}
-
 /* ===== Bio image library: two columns drifting at different speeds ===== */
 const LIB=["kintsugi","alley","garden","social-104","reach","studio","social-116","shadow","social-100","dance","social-108"];
 const fig=p=>`<figure><img src="img/${p}.jpg" alt="Liv Haibara" loading="lazy"></figure>`;
@@ -446,7 +430,7 @@ if(gl){
 (function loop(now){
   requestAnimationFrame(loop);
   if(an&&soundOn&&!A.paused){an.getByteFrequencyData(data);let s=0;for(let i=0;i<data.length;i++)s+=data[i];level+=(s/data.length/255*1.6-level)*.15}else level*=.95;
-  frame();logoTick();libTick();ptTick(now);draw(now);
+  frame();logoTick();libTick();draw(now);
 })(performance.now());
 }
 </script>
