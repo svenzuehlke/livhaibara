@@ -27,20 +27,34 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;ba
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <canvas id="dust" aria-hidden="true"></canvas>
+<div class="np" id="np" aria-live="polite"><span class="dot"></span><a href="#songs"><small>Now playing</small><b id="npT">halfmoon</b></a><button id="npB" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" id="npI"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button></div>
+<div class="toast" id="toast" role="status"></div>
 
 <style>
 .hero{position:relative;min-height:100svh;color:#f7f3f0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(16px,4vw,48px) clamp(28px,4vw,52px);isolation:isolate}
 .hero .bg{position:absolute;inset:0;z-index:-1;background:#000}
 .hero .bg video,.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;will-change:transform}
 .name,.strip{will-change:transform}
-.cover{will-change:transform;transform-style:preserve-3d}
 .big-mark{will-change:transform}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0003 55%,#0000),linear-gradient(0deg,#000a,#0000 45%),linear-gradient(180deg,#0006,#0000 25%)}
 .hero nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .mark{font-family:"Yuji Boku",serif;font-size:28px;line-height:1}
 .hero .mark{font-size:clamp(36px,4vw,60px)}
 .seal{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--red);vertical-align:.6em;margin-left:.08em}
-.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #ffffff33;border-radius:99px;font-size:13px;color:#fffd;background:#0004;backdrop-filter:blur(8px)}
+.np{position:fixed;top:clamp(14px,2.4vw,26px);right:clamp(14px,2.4vw,26px);z-index:45;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:99px;background:#161213e0;color:#f3eeea;backdrop-filter:blur(10px);font-size:13px;opacity:0;translate:0 -12px;pointer-events:none;transition:opacity .4s,translate .4s}
+.np.on{opacity:1;translate:0 0;pointer-events:auto}
+.np .dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.np.playing .dot{animation:npPulse 1.2s ease-in-out infinite}
+@keyframes npPulse{50%{box-shadow:0 0 0 6px #ba0b2f00;transform:scale(1.25)}0%,100%{box-shadow:0 0 0 0 #ba0b2f88}}
+.np a{text-decoration:none;display:flex;gap:8px;align-items:baseline;white-space:nowrap}.np a small{color:#ffffff99;font-size:12px}
+.np a b{font-family:var(--brand);font-weight:400;font-size:19px;line-height:1}
+.np button{width:32px;height:32px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center}.np button:hover{background:var(--red)}
+.np svg{width:14px;height:14px;fill:#fff}
+body.np-on .hero .tag{opacity:0}
+.share{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--ink);background:#fff6;transition:background .2s,border-color .2s}
+.share:hover{border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 20px;z-index:80;padding:10px 18px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;opacity:0;transition:opacity .3s,translate .3s;pointer-events:none}.toast.on{opacity:1;translate:-50% 0}
+.tag{transition:opacity .3s;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #ffffff33;border-radius:99px;font-size:13px;color:#fffd;background:#0004;backdrop-filter:blur(8px)}
 .line{height:2px;background:var(--red);width:clamp(60px,12vw,160px);margin-bottom:18px}
 .name{font-size:clamp(64px,15vw,230px);line-height:.85;letter-spacing:.01em}
 .hrow{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:24px}
@@ -130,6 +144,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .ctrl button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
 .ctrl button:hover{background:#16121310}
 .ctrl .pp{width:64px;height:64px;background:var(--red)}
+.ctrl .pp.cue{animation:cue 1.4s ease-in-out infinite}@keyframes cue{50%{transform:scale(1.12)}}
 .ctrl .pp:hover{background:var(--red2)}
 .vol{margin-left:auto;display:flex;align-items:center;gap:8px;width:150px}
 .list{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -151,7 +166,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
   <div class="player">
     <div class="cover"><video id="pv" src="video/player.mp4" poster="video/player.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><canvas id="viz"></canvas><em>ハイバラ</em><b id="cTitle">halfmoon</b></div>
     <div class="now">
-      <div class="meta"><small>Liv Haibara</small><h3 id="title">halfmoon</h3></div>
+      <div class="meta"><small>Liv Haibara</small><h3 id="title">halfmoon</h3><button class="share" id="share" type="button">Share this song <span aria-hidden="true">↗</span></button></div>
       <div class="seek">
         <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
         <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
@@ -280,6 +295,10 @@ $("strip").innerHTML=[3,0,1].map(n=>`<button data-play="${n}" aria-label="Play $
 document.addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;load(+b.dataset.play,true);$("songs").scrollIntoView({behavior:"smooth"})});
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* colour mood per song: multiplies the light haze, a little stronger while the song plays */
+const MOODS=[[.92,.95,1.05],[.97,.965,.97],[.93,1.0,1.0],[1.035,1.0,.91],[.92,.98,1.04]]; // halfmoon night blue, ashes ash grey, low battery teal, kintsugi gold, beyond sea
+const MC=[1,1,1],MOOD=MC;
+
 /* player */
 const audio=new Audio();audio.preload="metadata";
 let i=0,ctx,an,data,demo={},level=0;
@@ -296,10 +315,13 @@ function demoWav(k){
 }
 const srcOf=n=>tracks[n].src||(demo[n]??=demoWav(tracks[n].k));
 $("list").innerHTML=tracks.map((x,n)=>`<li><button data-n="${n}"><span class="th"><i></i><span class="eq"><i></i><i></i><i></i></span></span><span class="t">${x.t}</span><span class="d" id="d${n}">${x.d||"–"}</span></button></li>`).join("");
+const slug=t=>t.toLowerCase().replace(/\s+/g,"-");let linked=false,started=false;
 function load(n,play){
   i=(n+tracks.length)%tracks.length;const x=tracks[i];
   audio.src=srcOf(i);$("title").textContent=x.t;$("cTitle").textContent=x.t;
   document.querySelectorAll("#list button").forEach(b=>b.parentElement.classList.toggle("on",+b.dataset.n===i));
+  $("npT").textContent=x.t;
+  if(linked)history.replaceState(null,"","#"+slug(x.t)); // every song has its own link, e.g. …/livhaibara/#kintsugi
   if(play)go();
 }
 function setup(){
@@ -312,8 +334,16 @@ function ui(){
   const p=!audio.paused;$("pp").setAttribute("aria-label",p?"Pause":"Play");
   $("ppI").innerHTML=p?'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
   $("list").classList.toggle("paused",!p);
+  if(p){started=true;linked=true;history.replaceState(null,"","#"+slug(tracks[i].t))}
+  $("np").classList.toggle("on",started);$("np").classList.toggle("playing",p);document.body.classList.toggle("np-on",started);
+  $("npB").setAttribute("aria-label",p?"Pause":"Play");$("npI").innerHTML=$("ppI").innerHTML;
 }
-$("pp").onclick=()=>audio.paused?go():audio.pause();
+$("npB").onclick=()=>audio.paused?go():audio.pause();
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)};
+$("share").onclick=async()=>{const x=tracks[i],url=location.origin+location.pathname+"#"+slug(x.t);
+  try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({title:x.t+" · Liv Haibara",url});return}
+    await navigator.clipboard.writeText(url);toast("Link to "+x.t+" copied")}catch(e){prompt("Copy this link:",url)}};
+$("pp").onclick=()=>{$("pp").classList.remove("cue");audio.paused?go():audio.pause()};
 $("prev").onclick=()=>audio.currentTime>3?audio.currentTime=0:load(i-1,true);
 $("next").onclick=()=>load(i+1,true);
 $("list").onclick=e=>{const b=e.target.closest("button");if(!b)return;+b.dataset.n===i?(audio.paused?go():audio.pause()):load(+b.dataset.n,true)};
@@ -340,7 +370,10 @@ function drawViz(){
   }
   level+=((on?sum/N:0)-level)*.1;
 }
-load(0,false);
+/* a song link (…/#kintsugi) opens the player on that song; browsers only allow the sound after a tap, so the play button pulses */
+{const h=decodeURIComponent(location.hash.slice(1)),n=tracks.findIndex(x=>slug(x.t)===h);
+ if(n>=0){load(n,false);linked=true;addEventListener("load",()=>$("songs").scrollIntoView({behavior:reduce?"auto":"smooth"}));$("pp").classList.add("cue");go()}else load(0,false)}
+addEventListener("hashchange",()=>{const n=tracks.findIndex(x=>slug(x.t)===location.hash.slice(1));if(n>=0&&n!==i){linked=true;load(n,true)}});
 
 /* ===== Shader background: flowing smoke in black and brand red, reacts to music + pointer ===== */
 /* who is liv: two columns of photos and short films, drifting at different speeds */
@@ -373,20 +406,18 @@ function dustTick(now){
     dx.fillStyle=gr;dx.beginPath();dx.arc(X,Y,r*3,0,6.283);dx.fill()});
 }
 
-/* depth: header layers, dust, player film and the footer mark move a touch with the mouse and the scroll.
+/* depth: header layers, dust, and the footer mark move a touch with the mouse and the scroll.
    Text and controls stay still; nothing moves with "reduce motion"; touch screens only get the scroll part */
-const fine=matchMedia("(pointer:fine)").matches;let MX=0,MY=0,SMX=0,SMY=0,CX=0,CY=0,SCX=0,SCY=0,overCover=false;
+const fine=matchMedia("(pointer:fine)").matches;let MX=0,MY=0,SMX=0,SMY=0;
 if(fine&&!reduce)addEventListener("pointermove",e=>{MX=e.clientX/innerWidth*2-1;MY=e.clientY/innerHeight*2-1},{passive:true});
-const cov=document.querySelector(".cover"),hero=$("top"),nameEl=document.querySelector(".name"),stripEl=$("strip"),bigM=document.querySelector(".big-mark");
-if(fine&&!reduce){cov.addEventListener("pointermove",e=>{const r=cov.getBoundingClientRect();CX=(e.clientX-r.left)/r.width*2-1;CY=(e.clientY-r.top)/r.height*2-1;overCover=true});cov.addEventListener("pointerleave",()=>{CX=CY=0;overCover=false})}
+const hero=$("top"),nameEl=document.querySelector(".name"),stripEl=$("strip"),bigM=document.querySelector(".big-mark");
 function parTick(){
   if(reduce)return;
-  SMX+=(MX-SMX)*.06;SMY+=(MY-SMY)*.06;SCX+=(CX-SCX)*.08;SCY+=(CY-SCY)*.08;
+  SMX+=(MX-SMX)*.06;SMY+=(MY-SMY)*.06;
   if(scrollY<innerHeight*1.1){const k=scrollY/innerHeight; // header: the film sits deepest, the name in the middle, the song pictures closest
     hv.style.transform=`translate3d(${(-SMX*14).toFixed(2)}px,${(-SMY*10+k*60).toFixed(2)}px,0) scale(1.06)`;
     nameEl.style.transform=`translate3d(${(SMX*8).toFixed(2)}px,${(SMY*5-k*30).toFixed(2)}px,0)`;
     stripEl.style.transform=`translate3d(${(SMX*18).toFixed(2)}px,${(SMY*12-k*50).toFixed(2)}px,0)`}
-  if(overCover||Math.abs(SCX)+Math.abs(SCY)>.002)cov.style.transform=`perspective(900px) rotateY(${(SCX*4).toFixed(2)}deg) rotateX(${(-SCY*4).toFixed(2)}deg)`;
   const sr=bigM.parentElement.getBoundingClientRect();if(sr.top<innerHeight&&sr.bottom>0){const k=(innerHeight-sr.top)/(innerHeight+sr.height);bigM.style.transform=`translate3d(${(SMX*10).toFixed(2)}px,${((.5-k)*70).toFixed(2)}px,0)`}
 }
 
@@ -403,7 +434,7 @@ addEventListener("pointermove",e=>{tmx=e.clientX/innerWidth;tmy=1-e.clientY/inne
 let draw=()=>{};
 if(gl){
   const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
-  const fs=`precision highp float;uniform vec2 r;uniform float t,l,s;uniform vec2 m;
+  const fs=`precision highp float;uniform vec2 r;uniform float t,l,s;uniform vec2 m;uniform vec3 k;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
   float fb(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int k=0;k<5;k++){v+=a*n(p);p=R*p*2.02;a*=.5;}return v;}
@@ -419,6 +450,7 @@ if(gl){
     c=mix(c,vec3(.985,.975,.965),smoothstep(.62,1.,f*(1.+l*.5))*.7);
     c=mix(c,vec3(.80,.55,.58),pow(smoothstep(.6,1.,f),4.)*(.10+l*.25)); // a faint red breath when the music plays
     c+=vec3(.06,.05,.045)*glow*(1.+l);
+    c*=mix(vec3(1.),k,.9-.35*smoothstep(.6,1.,f)); // the haze takes on the mood of the current song
     c*=1.-.12*length(uv-.5);
     c+=(h(gl_FragCoord.xy+t)-.5)*.02;
     gl_FragColor=vec4(c,1.);}`;
@@ -428,12 +460,12 @@ if(gl){
     gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    const U=k=>gl.getUniformLocation(pr,k),ur=U("r"),ut=U("t"),ul=U("l"),us=U("s"),um=U("m");
+    const U=k=>gl.getUniformLocation(pr,k),ur=U("r"),ut=U("t"),ul=U("l"),us=U("s"),um=U("m"),uk=U("k");
     const size=()=>{const d=Math.min(devicePixelRatio,1.5)*.6;fx.width=innerWidth*d|0;fx.height=innerHeight*d|0;gl.viewport(0,0,fx.width,fx.height)};
     size();addEventListener("resize",size);
     draw=now=>{mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
       gl.uniform2f(ur,fx.width,fx.height);gl.uniform1f(ut,(still?40000:now-t0)/1000);gl.uniform1f(ul,level);
-      gl.uniform1f(us,scrollY/innerHeight);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)};
+      gl.uniform1f(us,scrollY/innerHeight);MOOD.forEach((v,j)=>MC[j]+=(((started?MOODS[i][j]:1)-1)*(audio.paused?.55:1)+1-v)*.02);gl.uniform3f(uk,MC[0],MC[1],MC[2]);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)};
   }
 }
 (function loop(now){requestAnimationFrame(loop);drawViz();libTick();parTick();dustTick(now);draw(now)})(performance.now());
