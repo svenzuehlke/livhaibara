@@ -20,9 +20,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:linear-gradient(#e8e3de,#ddd8d2 55%,#d2ccc6)}
-.pl{transform-origin:0 0;backface-visibility:hidden;pointer-events:none;visibility:hidden}
-.pl img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
-.pl.mid img{-webkit-mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
+#scn{position:absolute;inset:0;pointer-events:none}
+#scn .pl{position:absolute;left:0;top:0;visibility:hidden;will-change:transform,opacity}
+#scn .pl img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px}
 .spr{position:absolute;left:0;top:0;transform-origin:50% 50%;pointer-events:none;visibility:hidden}
 .spr img,.spr b{display:block;width:100%;height:100%}
 .spr.str img{filter:brightness(.35) contrast(1.6)}
@@ -61,7 +61,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 .dust.bk i{background:radial-gradient(circle,#fffaf3 0,#fff8f0b0 35%,#fff6ee30 62%,#fff4ea00 76%)}
 @keyframes tw{50%{opacity:calc(var(--o)*.35)}}
 </style>
-<div class="stage" id="stage" aria-hidden="true"><div class="world" id="world"></div></div>
+<div class="stage" id="stage" aria-hidden="true"><div id="scn"></div><div class="world" id="world"></div></div>
 
 <style>
 .hud{position:fixed;z-index:20;transition:opacity .4s}
@@ -260,11 +260,11 @@ html+=Array.from({length:240},(_,i)=>{const bk=i%8===0,z=bk?22+Math.random()*44:
 const SPR={"ashes": [["ashes-00.webp", 281, 219], ["ashes-01.webp", 179, 203], ["ashes-02.webp", 169, 197], ["ashes-03.webp", 110, 112], ["ashes-04.webp", 96, 105], ["ashes-05.webp", 79, 78], ["ashes-06.webp", 87, 87], ["ashes-07.webp", 96, 67], ["ashes-08.webp", 82, 80], ["ashes-09.webp", 73, 68], ["ashes-10.webp", 76, 66], ["ashes-11.webp", 83, 61], ["ashes-12.webp", 68, 73], ["ashes-13.webp", 60, 61], ["ashes-14.webp", 52, 60], ["ashes-15.webp", 53, 58], ["ashes-16.webp", 56, 53], ["ashes-17.webp", 57, 47], ["ashes-18.webp", 48, 65], ["ashes-19.webp", 53, 43], ["ashes-20.webp", 46, 53], ["ashes-21.webp", 52, 43]], "low-battery": [["low-battery-00.webp", 166, 360], ["low-battery-01.webp", 125, 360], ["low-battery-02.webp", 116, 360], ["low-battery-03.webp", 144, 360], ["low-battery-04.webp", 123, 360]], "kintsugi": [["kintsugi-00.webp", 359, 360], ["kintsugi-01.webp", 360, 338], ["kintsugi-02.webp", 336, 360], ["kintsugi-03.webp", 346, 360], ["kintsugi-04.webp", 360, 314], ["kintsugi-05.webp", 360, 328], ["kintsugi-06.webp", 298, 307], ["kintsugi-07.webp", 360, 313], ["kintsugi-11.webp", 230, 154]], "beyond": [["beyond-00.webp", 226, 291], ["beyond-01.webp", 215, 307], ["beyond-02.webp", 156, 178], ["beyond-03.webp", 162, 147], ["beyond-04.webp", 142, 142], ["beyond-05.webp", 124, 136], ["beyond-06.webp", 146, 124], ["beyond-07.webp", 118, 126], ["beyond-08.webp", 106, 128], ["beyond-09.webp", 111, 113], ["beyond-10.webp", 105, 111], ["beyond-11.webp", 101, 154], ["beyond-12.webp", 113, 102], ["beyond-13.webp", 98, 125], ["beyond-14.webp", 90, 85], ["beyond-15.webp", 87, 91], ["beyond-16.webp", 86, 90], ["beyond-17.webp", 82, 85], ["beyond-18.webp", 82, 60], ["beyond-19.webp", 74, 79], ["beyond-20.webp", 75, 82], ["beyond-21.webp", 75, 77]]};
 const KEYS=["halfmoon","ashes","low-battery","kintsugi","beyond"];
 const MIDS={halfmoon:1,ashes:1,"low-battery":1,kintsugi:0,beyond:1}; // kintsugi's middle layer is the shards, they fly
-KEYS.forEach((k,g)=>{html+=`<div class="o pl bg" data-g="${g}"><img src="dio/${k}-bg.webp" alt="" decoding="async"></div>`;
-  if(MIDS[k])html+=`<div class="o pl mid" data-g="${g}"><img src="dio/${k}-mid.webp" alt="" decoding="async"></div>`});
-const SP_CFG={halfmoon:{n:28,sz:[10,22],spin:0,r:[120,620],y:[-1.05,-.05],fly:1},ashes:{n:30,sz:[26,80],spin:40,r:[110,640],y:[-1.2,0],fly:-1},
- "low-battery":{n:9,sz:[70,110],spin:0,r:[160,520],y:[-1.25,-1.25],hang:1},kintsugi:{n:11,sz:[90,230],spin:14,r:[200,600],y:[-1.05,-.15]},
- beyond:{n:30,sz:[30,110],spin:0,r:[110,620],y:[-1.0,-.05],fly:.6}};
+/* song scenes: flat 4:5 cards behind her on screen, not part of the 3D orbit; they slide in from the left, hold, and leave to the right */
+$("scn").innerHTML=KEYS.map((k,g)=>`<div class="pl bg" data-g="${g}"><img src="dio/${k}-bg.webp" alt="" decoding="async"></div>`+(MIDS[k]?`<div class="pl mid" data-g="${g}"><img src="dio/${k}-mid.webp" alt="" decoding="async"></div>`:"")).join("");
+const SP_CFG={halfmoon:{n:34,sz:[10,22],spin:0,r:[160,950],y:[-1.05,-.05],fly:1},ashes:{n:34,sz:[26,80],spin:40,r:[160,980],y:[-1.2,0],fly:-1},
+ "low-battery":{n:13,sz:[70,110],spin:0,r:[220,900],y:[-1.25,-1.25],hang:1},kintsugi:{n:14,sz:[90,230],spin:14,r:[260,950],y:[-1.05,-.15]},
+ beyond:{n:34,sz:[30,110],spin:0,r:[160,980],y:[-1.0,-.05],fly:.6}};
 const rnd=(a,b)=>a+Math.random()*(b-a),SPRS=[];
 KEYS.forEach((k,g)=>{const c=SP_CFG[k],L=SPR[k]||[];for(let j=0;j<c.n;j++){
   const src=L.length?L[j%L.length]:null,w=rnd(c.sz[0],c.sz[1]),asp=src?src[2]/src[1]:1;
@@ -278,13 +278,14 @@ const DP=dust.map(()=>({a:Math.random()*360,r:90+Math.pow(Math.random(),.8)*880,
 $("rail").innerHTML=SONGS.map((s,i)=>`<button data-i="${i}"><span>${s.t}</span><i></i></button>`).join("");
 const railB=[...$("rail").children];
 const sprEl=[...W.querySelectorAll(".spr")],GV=[0,0,0,0,0];
-const PL=[...W.querySelectorAll(".pl")];
+const PL=[...$("scn").querySelectorAll(".pl")];
 function sprTick(dt,g){
   const t=performance.now()/1000;
   for(let k=0;k<5;k++)GV[k]+=((k===g?1:0)-GV[k])*Math.min(1,dt*2.2);
   SPRS.forEach((p,i)=>{const e=sprEl[i],v=GV[p.g];
     if(v<.01){if(e.style.visibility!=="hidden")e.style.visibility="hidden";return}
-    e.style.visibility="visible";e.style.opacity=(v*p.o).toFixed(3);
+    const near=p.r*U*Math.cos((p.a+YAW)*Math.PI/180),nf=clamp(1-(near-.45*R)/(.25*R)); // fade out what passes right in front of the camera
+    if(v*nf<.01){if(e.style.visibility!=="hidden")e.style.visibility="hidden"}else e.style.visibility="visible";e.style.opacity=(v*p.o*nf).toFixed(3);
     if(!calm){p.a+=(p.v+VEL*.15)*dt;p.rot+=p.spin*dt;
       if(p.fly){p.y-=p.fly*dt*.03;if(p.y<-1.3)p.y+=1.35;if(p.y>.05)p.y-=1.35}}
     const W2=p.w*U,H2=p.hang?LH*1.1:p.h*U,bob=p.hang?0:Math.sin(t*.7+p.ph)*.03*LH,sway=p.hang?Math.sin(t*.9+p.ph)*4:0;
@@ -303,11 +304,6 @@ function size(){
   floor.style.transform="rotateX(90deg)";
   panels.forEach(p=>p.style.transform=`rotateY(${p.dataset.a}deg) translateZ(${-R}px) translateY(${p.dataset.y*LH-LH*.55}px)`);
   $("big").style.transform=`translateZ(${-R*.75}px) translateY(${-LH*1.2}px)`;
-  /* background plane about twice her height, standing on the floor behind her; the middle plane sits closer, sized so both line up from the station */
-  const ZB=.95*R,ZM=.6*R,HB=LH*1.9,HM=HB*(1.12*R+ZM)/(1.12*R+ZB);
-  [...W.querySelectorAll(".pl")].forEach(p=>{const m=p.classList.contains("mid"),z=m?ZM:ZB,h=m?HM:HB,w=h*4/3;
-    p.style.width=w+"px";p.style.height=h+"px";
-    p.style.transform=`rotateY(${p.dataset.g*72+36}deg) translateZ(${z}px) rotateY(180deg) translate(${-w/2}px,${-h*.92}px)`});
 }
 size();addEventListener("resize",size);
 
@@ -344,16 +340,21 @@ function frame(){
   drawLiv();
   const st=orb>0?Math.min(4,Math.floor(theta/72)):-1; // beyond holds until the orbit ends, no wrap back to halfmoon
   $("big").style.opacity=intro>.9&&out<.25&&st>=0?1:0;
-  /* song backdrop: anchored behind her for the whole song, drifting only a little as the camera moves */
-  /* song scenery: two standing planes behind her (background, then middle), they swing in from the side as the camera orbits */
-  const angTo=a=>Math.abs(((theta-a)%360+540)%360-180),live=intro>.6&&out<.4;
-  PL.forEach(p=>{const v=live?clamp(1-(angTo(p.dataset.g*72+36)-16)/20):0; /* one scene at a time: it swings in from the side and out again */p.style.opacity=v.toFixed(3);p.style.visibility=v>0?"visible":"hidden"});
+  /* song scene: a flat 4:5 card behind her, about 1.25x her canvas height, standing where her feet are.
+     Per song it slides in from the left, holds while the song plays, and slides out to the right; the middle layer moves a bit more (parallax) */
+  const live=intro>.6&&out<.35,lr=$("livC").getBoundingClientRect(),cx=lr.left+lr.width/2,feet=lr.bottom-lr.height*.03,ch=lr.height*1.25,cw=ch*.8;
+  PL.forEach(p=>{const g=+p.dataset.g,m=p.classList.contains("mid"),u=(theta-g*72)/72; // 0..1 across this song's part of the orbit
+    const inn=ease(clamp(u/.3)),outt=ease(clamp((u-.7)/.3)),x=(1-inn)*-1+outt*1,v=live&&u>-.02&&u<1.02?Math.min(inn,1-outt):0;
+    if(v<.005){if(p.style.visibility!=="hidden")p.style.visibility="hidden";return}
+    const k=1,w=cw*k,h=ch*k,px=cx-w/2+x*(innerWidth*.6+cw)*(m?1.25:1);
+    p.style.visibility="visible";p.style.opacity=v.toFixed(3);p.style.width=w+"px";p.style.height=h+"px";
+    p.style.transform=`translate3d(${px.toFixed(1)}px,${(feet-h).toFixed(1)}px,0)`});
   sprTick(dt,intro>.85&&out<.3?st:-1);
   if(st!==station)setStation(st);
   $("deg").textContent=String(Math.round(theta)).padStart(3,"0")+"°";
   $("arc").style.strokeDashoffset=176-176*orb;
   $("intro").classList.toggle("gone",SP>.04);
-  const bl=(1-clamp(SP/.06))*16; /* start screen: the orbit behind is just a soft blur, it sharpens as you scroll in */
+  const bl=Math.max((1-clamp(SP/.06))*16,ease(clamp(out*1.4))*18); /* soft blur on the start screen, and again as the orbit ends and the camera lifts away */
   $("stage").style.filter=bl>.2?`blur(${bl.toFixed(1)}px)`:"none";
   const past=scrollY>span()+innerHeight*.15;
   ["rail","bot","dial"].forEach(id=>$(id).classList.toggle("away",past));
