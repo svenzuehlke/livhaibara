@@ -31,7 +31,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;ba
 <style>
 .hero{position:relative;min-height:100svh;color:#f7f3f0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(16px,4vw,48px) clamp(28px,4vw,52px);isolation:isolate}
 .hero .bg{position:absolute;inset:0;z-index:-1;background:#000}
-.hero .bg video,.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero .bg video,.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;will-change:transform}
+.name,.strip{will-change:transform}
+.cover{will-change:transform;transform-style:preserve-3d}
+.big-mark{will-change:transform}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0003 55%,#0000),linear-gradient(0deg,#000a,#0000 45%),linear-gradient(180deg,#0006,#0000 25%)}
 .hero nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .mark{font-family:"Yuji Boku",serif;font-size:28px;line-height:1}
@@ -364,10 +367,27 @@ function dustTick(now){
   dx.save();dx.beginPath();dx.moveTo(bx-DW*.08,0);dx.lineTo(bx+DW*.14,0);dx.lineTo(bx-DW*.12,DH);dx.lineTo(bx-DW*.52,DH);dx.closePath();dx.filter="blur(40px)";dx.fillStyle=g;dx.fill();dx.restore();
   MOTES.forEach(m=>{
     if(!reduce){m.y-=(.004+svel*.0006)*m.z*.25;m.x+=Math.sin(t*.25*m.s+m.ph)*.00025;if(m.y<-.05)m.y+=1.1;if(m.y>1.05)m.y-=1.1}
-    const X=m.x*DW,Y=m.y*DH,beam=Math.max(0,1-Math.abs(X-(bx+DW*.03-DW*.35*m.y))/(DW*.22)); // brighter inside the shaft
+    const X=m.x*DW+SMX*m.z*22,Y=m.y*DH+SMY*m.z*14,beam=Math.max(0,1-Math.abs(X-(bx+DW*.03-DW*.35*m.y))/(DW*.22)); // brighter inside the shaft
     const a=(.18+.55*beam)*(.6+.4*Math.sin(t*m.s+m.ph))*m.z,r=1+m.z*2.6;
     const gr=dx.createRadialGradient(X,Y,0,X,Y,r*3);gr.addColorStop(0,`rgba(255,253,247,${a})`);gr.addColorStop(.35,`rgba(255,248,236,${a*.45})`);gr.addColorStop(1,"rgba(255,248,236,0)");
     dx.fillStyle=gr;dx.beginPath();dx.arc(X,Y,r*3,0,6.283);dx.fill()});
+}
+
+/* depth: header layers, dust, player film and the footer mark move a touch with the mouse and the scroll.
+   Text and controls stay still; nothing moves with "reduce motion"; touch screens only get the scroll part */
+const fine=matchMedia("(pointer:fine)").matches;let MX=0,MY=0,SMX=0,SMY=0,CX=0,CY=0,SCX=0,SCY=0,overCover=false;
+if(fine&&!reduce)addEventListener("pointermove",e=>{MX=e.clientX/innerWidth*2-1;MY=e.clientY/innerHeight*2-1},{passive:true});
+const cov=document.querySelector(".cover"),hero=$("top"),nameEl=document.querySelector(".name"),stripEl=$("strip"),bigM=document.querySelector(".big-mark");
+if(fine&&!reduce){cov.addEventListener("pointermove",e=>{const r=cov.getBoundingClientRect();CX=(e.clientX-r.left)/r.width*2-1;CY=(e.clientY-r.top)/r.height*2-1;overCover=true});cov.addEventListener("pointerleave",()=>{CX=CY=0;overCover=false})}
+function parTick(){
+  if(reduce)return;
+  SMX+=(MX-SMX)*.06;SMY+=(MY-SMY)*.06;SCX+=(CX-SCX)*.08;SCY+=(CY-SCY)*.08;
+  if(scrollY<innerHeight*1.1){const k=scrollY/innerHeight; // header: the film sits deepest, the name in the middle, the song pictures closest
+    hv.style.transform=`translate3d(${(-SMX*14).toFixed(2)}px,${(-SMY*10+k*60).toFixed(2)}px,0) scale(1.06)`;
+    nameEl.style.transform=`translate3d(${(SMX*8).toFixed(2)}px,${(SMY*5-k*30).toFixed(2)}px,0)`;
+    stripEl.style.transform=`translate3d(${(SMX*18).toFixed(2)}px,${(SMY*12-k*50).toFixed(2)}px,0)`}
+  if(overCover||Math.abs(SCX)+Math.abs(SCY)>.002)cov.style.transform=`perspective(900px) rotateY(${(SCX*4).toFixed(2)}deg) rotateX(${(-SCY*4).toFixed(2)}deg)`;
+  const sr=bigM.parentElement.getBoundingClientRect();if(sr.top<innerHeight&&sr.bottom>0){const k=(innerHeight-sr.top)/(innerHeight+sr.height);bigM.style.transform=`translate3d(${(SMX*10).toFixed(2)}px,${((.5-k)*70).toFixed(2)}px,0)`}
 }
 
 /* impressum */
@@ -416,7 +436,7 @@ if(gl){
       gl.uniform1f(us,scrollY/innerHeight);gl.uniform2f(um,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)};
   }
 }
-(function loop(now){requestAnimationFrame(loop);drawViz();libTick();dustTick(now);draw(now)})(performance.now());
+(function loop(now){requestAnimationFrame(loop);drawViz();libTick();parTick();dustTick(now);draw(now)})(performance.now());
 }
 </script>
 </body>
