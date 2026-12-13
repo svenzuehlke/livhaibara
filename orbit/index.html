@@ -307,6 +307,8 @@ function frame(){
   $("deg").textContent=String(Math.round(theta)).padStart(3,"0")+"°";
   $("arc").style.strokeDashoffset=176-176*orb;
   $("intro").classList.toggle("gone",SP>.04);
+  const bl=(1-clamp(SP/.06))*16; /* start screen: the orbit behind is just a soft blur, it sharpens as you scroll in */
+  $("stage").style.filter=bl>.2?`blur(${bl.toFixed(1)}px)`:"none";
   const past=scrollY>span()+innerHeight*.15;
   ["rail","bot","dial"].forEach(id=>$(id).classList.toggle("away",past));
   $("stage").style.opacity=scrollY>span()+innerHeight*.6?0:1;
