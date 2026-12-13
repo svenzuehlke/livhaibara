@@ -319,7 +319,7 @@ const frames=new Array(NF),lc=$("livC"),lx=lc.getContext("2d");let shown=-1;
 function loadFrame(i){if(frames[i])return;const im=new Image();im.decoding="async";im.src=`seq/${String(i).padStart(3,"0")}.webp`;im.onload=()=>{frames[i]=im;shown=-1};}
 [16,8,4,2,1].forEach((st,k)=>setTimeout(()=>{for(let i=0;i<NF;i+=st)loadFrame(i)},k*400)); // coarse first, then fill in
 function drawLiv(theta){
-  let i=Math.round(((DIR>0?theta:360-theta)%360)/360*NF)%NF;
+  let i=Math.round(Math.min(1,Math.max(0,(DIR>0?theta:360-theta)/360))*(NF-1)); // 0…last frame, no wrap back to the first
   if(!frames[i]){let d=1;while(d<NF&&!frames[(i+d)%NF]&&!frames[(i-d+NF)%NF])d++;i=frames[(i+d)%NF]?(i+d)%NF:(i-d+NF)%NF}
   if(i===shown||!frames[i])return;shown=i;lx.clearRect(0,0,lc.width,lc.height);lx.drawImage(frames[i],0,0,lc.width,lc.height)}
 
