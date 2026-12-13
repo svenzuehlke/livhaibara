@@ -52,7 +52,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 .floor svg{width:100%;height:100%;overflow:visible}
 .panel{width:var(--pw);margin-left:calc(var(--pw)/-2);backface-visibility:hidden;transition:opacity .4s,filter .4s}
 .panel img{display:block;width:100%;border-radius:2px}
-.big{margin-left:-150vw;width:300vw;text-align:center;font-family:var(--k);font-size:calc(var(--u)*380);line-height:.8;color:var(--ink);white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.big{margin-left:-150vw;width:300vw;text-align:center;font-family:var(--k);font-size:calc(var(--u)*310);line-height:.8;color:var(--ink);white-space:nowrap;pointer-events:none;transition:opacity .5s}
 .big span{display:block;transition:opacity .35s,transform .5s}
 .big span.sw{opacity:0;transform:translateY(30px)}
 .big small{display:block;font:500 calc(var(--u)*26) "Inter Tight",sans-serif;color:var(--red);margin-top:calc(var(--u)*24)}
@@ -79,7 +79,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 .deg small{display:block;font:500 13px "Inter Tight",sans-serif;color:var(--mute);margin-top:10px}
 .dial{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,28px);width:64px;height:64px;z-index:20;transition:opacity .4s}
 .rail{position:fixed;right:clamp(10px,2vw,22px);top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:14px;transition:opacity .4s}
-.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:var(--mute);min-height:28px}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:var(--mute);min-height:28px;padding:2px 0 2px 16px;cursor:pointer}
+.rail button:hover{color:var(--ink)}.rail button:hover i{border-color:var(--red);transform:scale(1.25)}
 .rail button i{width:8px;height:8px;border-radius:50%;border:1px solid #16121388;transition:background .3s,transform .3s}
 .rail button.on{color:var(--ink)}.rail button.on i{background:var(--red);border-color:var(--red);transform:scale(1.4)}
 @media(max-width:700px){.rail span{display:none}}
@@ -315,7 +316,12 @@ const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ORB0=.12,ORB1=.86;
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const span=()=>$("track").offsetHeight-innerHeight; // the orbit ends where the track ends
-function goTo(i){const tgt=(i*72+36)/360;let lo=0,hi=1;for(let k=0;k<30;k++){const m=(lo+hi)/2;ease(m)<tgt?lo=m:hi=m}scrollTo({top:(ORB0+(ORB1-ORB0)*lo)*span(),behavior:"smooth"})}
+let jumpRAF=0;
+function goTo(i){const tgt=(i*72+36)/360;let lo=0,hi=1;for(let k=0;k<30;k++){const m=(lo+hi)/2;ease(m)<tgt?lo=m:hi=m}
+  /* own scroll animation: works the same in every browser and inside embeds, where smooth scrollTo is sometimes ignored */
+  const y0=scrollY,y1=(ORB0+(ORB1-ORB0)*lo)*span(),d=Math.min(2200,600+Math.abs(y1-y0)*.25),t0=performance.now();cancelAnimationFrame(jumpRAF);
+  const step=n=>{const k=clamp((n-t0)/d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;window.scrollTo(0,y0+(y1-y0)*e);if(k<1)jumpRAF=requestAnimationFrame(step)};jumpRAF=requestAnimationFrame(step)}
+addEventListener("wheel",()=>cancelAnimationFrame(jumpRAF),{passive:true});addEventListener("touchstart",()=>cancelAnimationFrame(jumpRAF),{passive:true});
 railB.forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
 $("home").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})};
 
@@ -346,9 +352,10 @@ function frame(){
   PL.forEach(p=>{const g=+p.dataset.g,m=p.classList.contains("mid"),u=(theta-g*72)/72; // 0..1 across this song's part of the orbit
     const inn=ease(clamp(u/.3)),outt=ease(clamp((u-.7)/.3)),x=(1-inn)*-1+outt*1,v=live&&u>-.02&&u<1.02?Math.min(inn,1-outt):0;
     if(v<.005){if(p.style.visibility!=="hidden")p.style.visibility="hidden";return}
-    const k=1,w=cw*k,h=ch*k,px=cx-w/2+x*(innerWidth*.6+cw)*(m?1.25:1);
+    /* diorama: the middle layer is wider and a little taller than the card and sits a touch lower, so it breaks out over the card's edges like a cut-out set piece in front of the backdrop */
+    const w=cw*(m?1.42:1),h=ch*(m?1.1:1),px=cx-w/2+x*(innerWidth*.6+cw)*(m?1.3:1),py=feet-h+(m?ch*.035:0);
     p.style.visibility="visible";p.style.opacity=v.toFixed(3);p.style.width=w+"px";p.style.height=h+"px";
-    p.style.transform=`translate3d(${px.toFixed(1)}px,${(feet-h).toFixed(1)}px,0)`});
+    p.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0)`});
   sprTick(dt,intro>.85&&out<.3?st:-1);
   if(st!==station)setStation(st);
   $("deg").textContent=String(Math.round(theta)).padStart(3,"0")+"°";
