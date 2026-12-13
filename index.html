@@ -163,7 +163,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:2px solid var(
   <div class="player">
     <div class="cover"><img id="cImg" src="img/garden.jpg" alt=""><canvas id="viz"></canvas><em>ハイバラ</em><b id="cTitle">halfmoon</b></div>
     <div class="now">
-      <div class="meta"><small>Liv Haibara · lost youth</small><h3 id="title">halfmoon</h3></div>
+      <div class="meta"><small>Liv Haibara</small><h3 id="title">halfmoon</h3></div>
       <div class="seek">
         <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
         <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
@@ -279,7 +279,7 @@ function demoWav(k){
   return URL.createObjectURL(new Blob([b],{type:"audio/wav"}));
 }
 const srcOf=n=>tracks[n].src||(demo[n]??=demoWav(tracks[n].k));
-$("list").innerHTML=tracks.map((x,n)=>`<li><button data-n="${n}"><span class="th"><img src="${x.img}" alt=""><span class="eq"><i></i><i></i><i></i></span></span><span class="t">${x.t}<small>${x.s}</small></span><span class="d" id="d${n}">${x.d||"–"}</span></button></li>`).join("");
+$("list").innerHTML=tracks.map((x,n)=>`<li><button data-n="${n}"><span class="th"><img src="${x.img}" alt=""><span class="eq"><i></i><i></i><i></i></span></span><span class="t">${x.t}</span><span class="d" id="d${n}">${x.d||"–"}</span></button></li>`).join("");
 function load(n,play){
   i=(n+tracks.length)%tracks.length;const x=tracks[i];
   audio.src=srcOf(i);$("title").textContent=x.t;$("cTitle").textContent=x.t;$("cImg").src=x.img;
