@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liv Haibara – Orbit</title>
+<meta name="claude:search" content="Scrollytelling version of the Liv Haibara artist site. Scrolling flies a camera in a full 360 degree orbit around Liv standing in the middle of a red-lit dial, with her photos hanging in a ring around her; each song is a station and the music crossfades as you pass it. Ends with a top-down view of the dial. Dark, cinematic, experimental music microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Kantor;src:url(../fonts/Kantor.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--k:Kantor,"Inter Tight",sans-serif;--jp:"Yuji Boku",serif;--ink:#f3eeea;--mute:#b3a7ac;--red:#ba0b2f;--red2:#ff2b55}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+body{margin:0;background:#050404;color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:radial-gradient(60% 60% at 50% 45%,#5a0716,#050404)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:30;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+.stage{position:fixed;inset:0;z-index:1;perspective:var(--persp,1100px);perspective-origin:50% 46%;overflow:hidden}
+.world,.world *{transform-style:preserve-3d}
+.world{position:absolute;left:50%;top:50%;width:0;height:0}
+.o{position:absolute;left:0;top:0}
+.liv{width:var(--lw);height:var(--lh);margin-left:calc(var(--lw)/-2);margin-top:calc(var(--lh)*-1)}
+.liv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .9s;filter:drop-shadow(0 0 30px #ff2b5533)}
+.liv img.on{opacity:1}
+.liv img[data-p=shadow]{-webkit-mask-image:linear-gradient(to top,transparent,#000 24%);mask-image:linear-gradient(to top,transparent,#000 24%)}
+.floor{width:var(--fd);height:var(--fd);margin:calc(var(--fd)/-2) 0 0 calc(var(--fd)/-2)}
+.floor svg{width:100%;height:100%;overflow:visible}
+.panel{width:var(--pw);margin-left:calc(var(--pw)/-2);backface-visibility:hidden;transition:filter .5s}
+.panel img{display:block;width:100%;border-radius:6px;box-shadow:0 30px 80px -20px #000}
+.big{margin-left:-100vw;width:200vw;text-align:center;font-family:var(--k);font-size:calc(var(--u)*300);line-height:.8;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .5s;text-shadow:0 0 80px #ff2b5566}
+.big span{display:block;transition:opacity .35s,transform .5s}
+.big span.sw{opacity:0;transform:translateY(30px)}
+.big small{display:block;font:500 calc(var(--u)*26) "Inter Tight",sans-serif;color:#ffd3dc;margin-top:calc(var(--u)*24)}
+.ash{width:6px;height:6px;margin:-3px;border-radius:50%;background:#ff2b55;box-shadow:0 0 12px #ff2b55}
+</style>
+<div class="stage" aria-hidden="true"><div class="world" id="world"></div></div>
+
+<style>
+.hud{position:fixed;z-index:20;pointer-events:none}
+.hud *{pointer-events:auto}
+.top{top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,32px)}
+.mark{font-family:var(--jp);font-size:26px;line-height:1;text-decoration:none}
+.seal{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:var(--red);vertical-align:.6em;margin-left:.08em}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #ffffff2e;border-radius:99px;font-size:13px;background:#0005;backdrop-filter:blur(8px)}
+.snd{min-height:40px}
+.snd i{display:flex;gap:2px;align-items:end;height:12px}
+.snd i b{width:2px;background:var(--red2);height:3px;transition:height .2s}
+.on-air .snd i b{animation:eq .7s ease-in-out infinite alternate}.on-air .snd i b:nth-child(2){animation-delay:.2s}.on-air .snd i b:nth-child(3){animation-delay:.35s}
+@keyframes eq{to{height:12px}}
+.bot{left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:16px;padding:0 clamp(16px,3vw,32px) clamp(16px,3vw,28px)}
+.deg{font-family:var(--k);font-size:clamp(44px,6vw,84px);line-height:.8;font-variant-numeric:tabular-nums}
+.deg small{display:block;font:500 13px "Inter Tight",sans-serif;color:var(--mute);margin-top:10px}
+.dial{width:64px;height:64px}
+.rail{position:fixed;right:clamp(10px,2vw,22px);top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;gap:14px}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:var(--mute);min-height:28px}
+.rail button i{width:8px;height:8px;border-radius:50%;border:1px solid #fff8;transition:background .3s,transform .3s}
+.rail button.on{color:#fff}.rail button.on i{background:var(--red2);border-color:var(--red2);transform:scale(1.4)}
+@media(max-width:700px){.rail span{display:none}}
+</style>
+<div class="hud top"><a class="mark" href="#" id="home" aria-label="Haibara, back to start">ハイバラ<i class="seal"></i></a><button class="chip snd" id="snd" aria-label="Sound on or off"><i><b></b><b></b><b></b></i><span id="sndT">Sound off</span></button></div>
+<nav class="rail" id="rail" aria-label="Songs"></nav>
+<div class="hud bot"><div class="deg"><span id="deg">000°</span><small id="now">Scroll to orbit Liv</small></div>
+<svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#ffffff22" stroke-width="2"/><circle id="arc" cx="32" cy="32" r="28" fill="none" stroke="#ff2b55" stroke-width="2" stroke-dasharray="176" stroke-dashoffset="176" transform="rotate(-90 32 32)"/></svg></div>
+
+<style>
+.intro{position:fixed;inset:0;z-index:25;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .6s,visibility .6s}
+.intro h1{font-family:var(--k);font-weight:400;font-size:clamp(72px,16vw,250px);line-height:.82;margin:0;letter-spacing:.01em}
+.intro h1 span{display:inline-block;animation:fly 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fly{from{opacity:0;transform:translateZ(0) translateY(40px) scale(1.6);filter:blur(12px)}}
+.intro p{max-width:460px;margin:18px auto 26px;color:#eadfe3}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
+.btn.g{border:1px solid #ffffff44;background:#0005;backdrop-filter:blur(8px)}.btn.g:hover{border-color:#fff9}
+.hint{margin-top:22px;font-size:13px;color:var(--mute)}
+.gone{opacity:0;visibility:hidden}
+</style>
+<div class="intro" id="intro">
+  <div>
+    <h1 id="h1">LIV HAIBARA</h1>
+    <p>An AI-generated artist, five songs and one full circle. Scroll to fly around her; every song is a station on the orbit.</p>
+    <div class="btns"><button class="btn p" id="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Enter with sound</button><button class="btn g" id="quiet">Enter silent</button></div>
+    <div class="hint">Virtual artist · created with AI</div>
+  </div>
+</div>
+
+<style>
+.outro{position:fixed;inset:0;z-index:22;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.outro.show{opacity:1;visibility:visible}
+.outro::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 40% at 50% 50%,#050404d9,#05040400)}
+.outro h2{font-family:var(--k);font-weight:400;font-size:clamp(56px,10vw,150px);line-height:.85;margin:0}
+.outro p{max-width:520px;margin:18px auto 26px;color:#f2e6ea;font-size:clamp(17px,1.6vw,20px)}
+.outro small{display:block;margin-top:26px;color:var(--mute);font-size:13px}
+</style>
+<div class="outro" id="outro"><div>
+  <h2>lost youth</h2>
+  <p>Behind every dark wall hides a bright garden. The debut album is on its way.</p>
+  <div class="btns"><a class="btn p" href="https://youtube.com/shorts/6oSi7cTeggw">beyond teaser ↗</a><a class="btn g" href="https://youtu.be/78hE5hhmigQ">low battery teaser ↗</a><a class="btn g" href="https://instagram.com/livtaibara">@livtaibara ↗</a></div>
+  <small>© 2026 Liv Haibara. Liv is a virtual artist; vocals, visuals and video are created with AI.</small>
+</div></div>
+
+<div id="track" style="height:1100vh"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ===== Content ===== */
+const SONGS=[
+  {t:"halfmoon",n:"02",d:"3:09",src:"../audio/halfmoon.mp3",liv:"alley"},
+  {t:"ashes",n:"04",d:"3:41",src:"../audio/ashes.mp3",liv:"studio"},
+  {t:"low battery",n:"08",d:"1:25",src:"../audio/low_battery.mp3",liv:"dance"},
+  {t:"kintsugi",n:"09",d:"3:01",src:"../audio/kintsugi.mp3",liv:"shadow"},
+  {t:"beyond",n:"11",d:"4:32",src:"../audio/beyond.mp3",liv:"dance"}
+];
+const PANELS=["kintsugi","garden","social-104","reach","social-116","studio","social-100","shadow","social-108","dance"];
+const POSES=["studio","alley","dance","shadow"];
+
+/* ===== Build the world ===== */
+const W=$("world");let html="";
+html+=`<div class="o floor" id="floor"><svg viewBox="-500 -500 1000 1000">
+<defs><radialGradient id="fg"><stop offset="0" stop-color="#ff2b55" stop-opacity=".35"/><stop offset=".55" stop-color="#ba0b2f" stop-opacity=".08"/><stop offset="1" stop-color="#ba0b2f" stop-opacity="0"/></radialGradient><path id="cp" d="M0,-300a300,300 0 1,1 -.1,0"/></defs>
+<circle r="480" fill="url(#fg)"/>
+${[120,210,300,390].map((r,i)=>`<circle r="${r}" fill="none" stroke="${i==2?"#ff2b55":"#ffffff"}" stroke-opacity="${i==2?.9:.18}" stroke-width="${i==2?2:1}"/>`).join("")}
+${Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,l=i%18==0?30:i%2?8:16;return`<line x1="${Math.sin(a)*390}" y1="${-Math.cos(a)*390}" x2="${Math.sin(a)*(390-l)}" y2="${-Math.cos(a)*(390-l)}" stroke="#fff" stroke-opacity=".5"/>`}).join("")}
+<text font-family="Kantor,sans-serif" font-size="30" fill="#fff" fill-opacity=".85" letter-spacing="6"><textPath href="#cp">${"LIV HAIBARA · ハイバラ · LOST YOUTH · ".repeat(2)}</textPath></text>
+${SONGS.map((s,i)=>{const a=i*72*Math.PI/180;return`<circle cx="${Math.sin(a)*300}" cy="${-Math.cos(a)*300}" r="9" fill="#ff2b55"/>`}).join("")}
+</svg></div>`;
+html+=`<div class="o" id="bb"><div class="o big" id="big"><span id="bigT"></span><small id="bigS"></small></div><div class="o liv" id="liv">${POSES.map(p=>`<img src="img/liv-${p}.webp" alt="" data-p="${p}">`).join("")}</div></div>`;
+html+=PANELS.map((p,i)=>`<div class="o panel" data-a="${i*36+18}" data-y="${[-.15,.12,-.3,.05,-.2,.18,-.08,-.28,.1,-.12][i]}"><img src="img/${p}.jpg" alt="" loading="lazy"></div>`).join("");
+html+=Array.from({length:70},()=>`<div class="o ash" data-r="${200+Math.random()*900}" data-a="${Math.random()*360}" data-y="${-Math.random()*1.4+.1}" data-s="${.3+Math.random()}"></div>`).join("");
+W.innerHTML=html;
+const liv=$("liv"),floor=$("floor"),panels=[...W.querySelectorAll(".panel")],ashes=[...W.querySelectorAll(".ash")];
+
+/* rail */
+$("rail").innerHTML=SONGS.map((s,i)=>`<button data-i="${i}"><span>${s.t}</span><i></i></button>`).join("");
+const railB=[...$("rail").children];
+
+/* ===== Sizing: everything in units of the viewport ===== */
+let U=1,R=1000,LH=600;
+function size(){
+  U=Math.min(innerWidth/1280,innerHeight/820);U=Math.max(U,.5);
+  const r=document.documentElement.style;
+  R=1050*U;LH=Math.min(innerHeight*.8,980*U);
+  r.setProperty("--u",U+"px");r.setProperty("--lh",LH+"px");r.setProperty("--lw",LH*.75+"px");
+  r.setProperty("--fd",R*2.1+"px");r.setProperty("--pw",330*U+"px");r.setProperty("--persp",1100*U+"px");
+  floor.style.transform=`rotateX(90deg)`;
+  panels.forEach(p=>p.style.transform=`rotateY(${p.dataset.a}deg) translateZ(${-R}px) translateY(${p.dataset.y*LH-LH*.55}px)`);
+  $("big").style.transform=`translateZ(${-R*.38}px) translateY(${-LH*.92}px)`;
+  ashes.forEach(a=>a.style.transform=`rotateY(${a.dataset.a}deg) translateZ(${a.dataset.r*U}px) translateY(${a.dataset.y*LH}px) scale(${a.dataset.s})`);
+}
+size();addEventListener("resize",size);
+
+/* ===== Scroll → camera ===== */
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+let P=0,SP=0,mx=0,my=0,smx=0,smy=0,station=-1,level=0;
+const ORB0=.12,ORB1=.86; // part of the scroll that is the 360° orbit
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const maxS=()=>document.documentElement.scrollHeight-innerHeight;
+function goTo(i){scrollTo({top:(ORB0+(ORB1-ORB0)*(i*72+2)/360)*maxS(),behavior:"smooth"})}
+railB.forEach(b=>b.onclick=()=>goTo(+b.dataset.i));
+$("home").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})};
+
+function frame(){
+  P=clamp(scrollY/maxS());SP+=(P-SP)*.08;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
+  const intro=clamp(SP/ORB0),orb=clamp((SP-ORB0)/(ORB1-ORB0)),out=clamp((SP-ORB1)/(1-ORB1));
+  const theta=ease(orb)*360;                       // camera angle around Liv
+  const dist=lerp(lerp(3.4,1.12,ease(intro)),2.5,ease(out))*R;
+  const tilt=lerp(lerp(-38,-4,ease(intro)),-74,ease(out))+smy*6;
+  const yaw=180-theta+smx*14+(1-intro)*40;
+  const lift=lerp(LH*.5,LH*.1,ease(out));
+  W.style.transform=`translateY(${lift}px) translateZ(${-dist}px) rotateX(${tilt}deg) rotateY(${yaw}deg)`;
+  $("bb").style.transform=`rotateY(${-yaw}deg)`;liv.style.transform=`scale(${1+level*.05})`;
+  liv.style.opacity=1-out*.85;
+  /* station = song whose angle the camera is passing */
+  const st=orb>0&&orb<1?Math.round(theta/72)%5:(orb>=1?4:-1);
+  $("big").style.opacity=intro>.9&&out<.25&&st>=0?1:0;
+  panels.forEach(p=>{const d=Math.abs(((theta+180-p.dataset.a)%360+540)%360-180);p.style.filter=`brightness(${lerp(1.05,.35,clamp(d/90))}) blur(${clamp((d-40)/80)*3}px)`});
+  if(st!==station)setStation(st);
+  $("deg").textContent=String(Math.round(theta)).padStart(3,"0")+"°";
+  $("arc").style.strokeDashoffset=176-176*orb;
+  $("intro").classList.toggle("gone",SP>.04);
+  $("outro").classList.toggle("show",out>.55);
+}
+
+/* ===== Stations: Liv's pose, the rail, the song ===== */
+function setStation(i){
+  station=i;
+  const pose=i<0?"studio":SONGS[i].liv;
+  liv.querySelectorAll("img").forEach(m=>m.classList.toggle("on",m.dataset.p===pose));
+  railB.forEach((b,k)=>b.classList.toggle("on",k===i));
+  if(i>=0){const T=$("bigT");T.classList.add("sw");clearTimeout(T._t);T._t=setTimeout(()=>{T.textContent=SONGS[i].t;$("bigS").textContent=`lost youth · ${SONGS[i].n} · ${SONGS[i].d}`;T.classList.remove("sw")},320)}
+  $("now").textContent=i<0?"Scroll to orbit Liv":`${SONGS[i].t} · lost youth ${SONGS[i].n}`;
+  if(soundOn)playSong(i<0?0:i);
+}
+
+/* ===== Audio: crossfade between songs as you pass the stations ===== */
+let ctx,gain,an,data,soundOn=false,cur=-1;
+const A=new Audio();A.loop=true;A.preload="none";
+function setupAudio(){
+  if(ctx)return;
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)();const s=ctx.createMediaElementSource(A);gain=ctx.createGain();an=ctx.createAnalyser();an.fftSize=64;
+  s.connect(gain);gain.connect(an);an.connect(ctx.destination);gain.gain.value=0;data=new Uint8Array(an.frequencyBinCount)}catch(e){}
+}
+let fadeT;
+function playSong(i){
+  if(i===cur&&!A.paused)return;
+  clearTimeout(fadeT);
+  const g=gain&&gain.gain,now=ctx?ctx.currentTime:0;
+  if(g){g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(0,now+.45)}
+  fadeT=setTimeout(()=>{
+    cur=i;A.src=SONGS[i].src;
+    A.onloadedmetadata=()=>{try{A.currentTime=A.duration*.28}catch(e){}};
+    A.play().then(()=>{if(g){const t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(0,t);g.linearRampToValueAtTime(.9,t+1.2)}}).catch(()=>{});
+  },g?460:0);
+}
+function sound(on){
+  soundOn=on;document.body.classList.toggle("on-air",on);$("sndT").textContent=on?"Sound on":"Sound off";
+  if(on){setupAudio();ctx&&ctx.resume();playSong(station<0?0:station)}
+  else if(gain){const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+.4);setTimeout(()=>A.pause(),420)}
+}
+$("snd").onclick=()=>sound(!soundOn);
+const enter=s=>{sound(s);scrollTo({top:ORB0*maxS()+2,behavior:"smooth"})};
+$("go").onclick=()=>enter(true);$("quiet").onclick=()=>enter(false);
+
+/* intro letters */
+$("h1").innerHTML=[..."LIV HAIBARA"].map((c,i)=>c===" "?"<br>":`<span style="animation-delay:${i*.06}s">${c}</span>`).join("");
+
+/* ===== Shader background ===== */
+const fx=$("fx"),gl=fx.getContext("webgl",{antialias:false,alpha:false});
+let draw=()=>{};
+if(gl){
+  const fs=`precision highp float;uniform vec2 r;uniform float t,l,a;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fb(vec2 p){float v=0.,w=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int k=0;k<5;k++){v+=w*n(p);p=R*p*2.02;w*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);float T=t*.06;p.x+=a*2.;
+    vec2 q=vec2(fb(p*1.3+T),fb(p*1.3-T+5.2));vec2 w=vec2(fb(p*1.5+2.*q+vec2(1.7,9.2)+T),fb(p*1.5+2.*q+vec2(8.3,2.8)-T));
+    float f=fb(p*1.1+2.7*w+l*.7);
+    vec3 c=mix(vec3(.02,.01,.012),vec3(.34,.02,.07),smoothstep(.25,.85,f));
+    c=mix(c,vec3(.72,.04,.17),smoothstep(.64,1.,f*(1.+l*.5))*.85);c+=vec3(1.,.2,.35)*pow(smoothstep(.6,1.,f),5.)*(.5+l);
+    c*=1.-.6*length(uv-vec2(.5,.45));c+=(h(gl_FragCoord.xy+t)-.5)*.035;gl_FragColor=vec4(c,1.);}`;
+  const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+    gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const U2=k=>gl.getUniformLocation(pr,k),ur=U2("r"),ut=U2("t"),ul=U2("l"),ua=U2("a");
+    const fsz=()=>{const d=Math.min(devicePixelRatio,1.5)*.5;fx.width=innerWidth*d|0;fx.height=innerHeight*d|0;gl.viewport(0,0,fx.width,fx.height)};
+    fsz();addEventListener("resize",fsz);
+    const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    draw=now=>{gl.uniform2f(ur,fx.width,fx.height);gl.uniform1f(ut,still?40:now/1000);gl.uniform1f(ul,level);gl.uniform1f(ua,SP);gl.drawArrays(gl.TRIANGLES,0,3)};
+  }
+}
+
+(function loop(now){
+  requestAnimationFrame(loop);
+  if(an&&soundOn&&!A.paused){an.getByteFrequencyData(data);let s=0;for(let i=0;i<data.length;i++)s+=data[i];level+=(s/data.length/255*1.6-level)*.15}else level*=.95;
+  frame();draw(now);
+})(performance.now());
+}
+</script>
+</body>
+</html>
