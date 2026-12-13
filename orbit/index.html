@@ -12,14 +12,14 @@
 @font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{color-scheme:light;--k:Kantor,"Inter Tight",sans-serif;--jp:"Yuji Boku",serif;--bg:#efebe7;--ink:#161213;--mute:#6f6569;--red:#ba0b2f;--red2:#d4153f;--line:#16121322}
+:root{color-scheme:light;--k:Kantor,"Inter Tight",sans-serif;--jp:"Yuji Boku",serif;--bg:#f7f5f2;--ink:#161213;--mute:#6f6569;--red:#ba0b2f;--red2:#d4153f;--line:#16121322}
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:radial-gradient(70% 60% at 50% 20%,#fff,#e8e2dc)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:linear-gradient(#fff,#f3f1ee 55%,#e9e6e2)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:60;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
 .btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2);transform:translateY(-2px)}
@@ -37,19 +37,19 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 .world{position:absolute;left:50%;top:50%;width:0;height:0}
 .o{position:absolute;left:0;top:0}
 .liv{width:var(--lw);height:var(--lh);margin-left:calc(var(--lw)/-2);margin-top:calc(var(--lh)*-1)}
-.liv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .9s;filter:drop-shadow(0 24px 40px #4a2a3033)}
+.liv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .9s;}
 .liv img.on{opacity:1}
 .liv img[data-p=shadow]{-webkit-mask-image:linear-gradient(to top,transparent,#000 24%);mask-image:linear-gradient(to top,transparent,#000 24%)}
 .floor{width:var(--fd);height:var(--fd);margin:calc(var(--fd)/-2) 0 0 calc(var(--fd)/-2)}
 .floor svg{width:100%;height:100%;overflow:visible}
 .panel{width:var(--pw);margin-left:calc(var(--pw)/-2);backface-visibility:hidden;transition:opacity .4s,filter .4s}
-.panel img{display:block;width:100%;border-radius:2px;box-shadow:0 40px 70px -40px #4a2a3080}
+.panel img{display:block;width:100%;border-radius:2px}
 .big{margin-left:-100vw;width:200vw;text-align:center;font-family:var(--k);font-size:calc(var(--u)*300);line-height:.8;color:var(--ink);white-space:nowrap;pointer-events:none;transition:opacity .5s}
 .big span{display:block;transition:opacity .35s,transform .5s}
 .big span.sw{opacity:0;transform:translateY(30px)}
 .big small{display:block;font:500 calc(var(--u)*26) "Inter Tight",sans-serif;color:var(--red);margin-top:calc(var(--u)*24)}
-.dust{width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px #fff}
-.dust.r{background:var(--red);box-shadow:0 0 8px #ba0b2f88}
+.dust{width:4px;height:4px;margin:-2px;border-radius:50%;background:#16121326}
+.dust.r{background:var(--red)}
 </style>
 <div class="stage" id="stage" aria-hidden="true"><div class="world" id="world"></div></div>
 
@@ -110,19 +110,19 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 
 <style>
 .after{position:relative;z-index:30;background:var(--bg)}
-.after::before{content:"";position:absolute;left:0;right:0;top:-40vh;height:40vh;background:linear-gradient(#efebe700,var(--bg));pointer-events:none}
+.after::before{content:"";position:absolute;left:0;right:0;top:-40vh;height:40vh;background:linear-gradient(#f7f5f200,var(--bg));pointer-events:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .film{padding:clamp(40px,8vw,90px) 0 clamp(60px,9vw,120px)}
 .film .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 .film h2{font-family:var(--k);font-weight:400;font-size:clamp(56px,10vw,150px);line-height:.82;margin:0}
 .film .head p{margin:0;color:var(--mute);max-width:360px}
-.screen{position:relative;aspect-ratio:16/9;border-radius:clamp(12px,2vw,24px);overflow:hidden;background:#111;box-shadow:0 60px 120px -50px #4a2a3088}
+.screen{position:relative;aspect-ratio:16/9;border-radius:clamp(12px,2vw,24px);overflow:hidden;background:#111}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .screen a{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:#fff}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;transition:transform 1.2s}
 .screen a:hover img{transform:scale(1.03)}
 .screen a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a,#0000 50%)}
-.screen .pl{position:relative;z-index:1;width:clamp(76px,9vw,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--red);box-shadow:0 20px 60px -10px #ba0b2faa;transition:transform .25s}
+.screen .pl{position:relative;z-index:1;width:clamp(76px,9vw,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--red);transition:transform .25s}
 .screen a:hover .pl{transform:scale(1.08)}
 .screen .cap{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(14px,2.4vw,26px);z-index:1;font-size:14px}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
@@ -267,7 +267,7 @@ size();addEventListener("resize",size);
 /* ===== Scroll → camera ===== */
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-let SP=0,mx=0,my=0,smx=0,smy=0,station=-1,level=0;
+let SP=0,mx=0,my=0,smx=0,smy=0,station=-1,level=0,HZ=.4;
 const ORB0=.12,ORB1=.86;
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const span=()=>$("track").offsetHeight-innerHeight; // the orbit ends where the track ends
@@ -283,6 +283,7 @@ function frame(){
   const tilt=lerp(lerp(-38,-4,ease(intro)),-74,ease(out))+smy*6;
   const yaw=180-theta+smx*14+(1-intro)*40;
   const lift=lerp(LH*.5,LH*.1,ease(out));
+  HZ=lerp(lerp(.18,.42,ease(intro)),1.25,ease(out))+smy*.03; // horizon of the studio cove follows the camera tilt
   W.style.transform=`translateY(${lift}px) translateZ(${-dist}px) rotateX(${tilt}deg) rotateY(${yaw}deg)`;
   $("bb").style.transform=`rotateY(${-yaw}deg)`;liv.style.transform=`scale(${1+level*.05})`;
   liv.style.opacity=1-out*.8;
@@ -366,28 +367,38 @@ if(location.hash==="#impressum")openImp();
 const fx=$("fx"),gl=fx.getContext("webgl",{antialias:false,alpha:false});
 let draw=()=>{};
 if(gl){
-  const fs=`precision highp float;uniform vec2 r;uniform float t,l,a;
+  const fs=`precision highp float;uniform vec2 r;uniform float t,l,a,hz;
   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-  float fb(vec2 p){float v=0.,w=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int k=0;k<5;k++){v+=w*n(p);p=R*p*2.02;w*=.5;}return v;}
-  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);float T=t*.04;p.x+=a*1.5;
-    vec2 q=vec2(fb(p*1.2+T),fb(p*1.2-T+5.2));float f=fb(p*1.1+2.2*q+vec2(T*.5,-T));
-    vec3 base=mix(vec3(.86,.83,.80),vec3(.97,.96,.95),smoothstep(.2,.9,f));
-    float beam=exp(-pow((uv.x-.5)/(.18+.25*(1.-uv.y)),2.))*smoothstep(.0,1.,uv.y);
-    base+=vec3(.06,.05,.045)*beam*(1.2+l);
-    base=mix(base,vec3(.93,.80,.82),smoothstep(.72,1.,f)*.18*(1.+l*2.));
-    base*=1.-.18*length(uv-vec2(.5,.6));base+=(h(gl_FragCoord.xy+t)-.5)*.025;
-    gl_FragColor=vec4(base,1.);}`;
+  float fb(vec2 p){float v=0.,w=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int k=0;k<4;k++){v+=w*n(p);p=R*p*2.02;w*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r;float y=uv.y,asp=r.x/r.y;
+    /* infinity cove: wall above the horizon, floor below, soft curve between */
+    float wall=smoothstep(hz-.10,hz+.16,y);
+    vec3 wallC=mix(vec3(.955,.950,.942),vec3(1.,.998,.995),smoothstep(hz,1.,y));
+    vec3 floorC=mix(vec3(.895,.885,.874),vec3(.952,.946,.938),smoothstep(-.2,hz,y));
+    vec3 c=mix(floorC,wallC,wall);
+    /* key light from above, and the pool it throws on the floor */
+    vec2 d=(uv-vec2(.5,1.05))*vec2(asp*.55,1.);
+    c+=vec3(.045,.04,.035)*exp(-dot(d,d)*2.2)*(1.+l*1.5);
+    vec2 f2=(uv-vec2(.5,hz*.55))*vec2(asp*.7,2.4);
+    c+=vec3(.03,.028,.025)*exp(-dot(f2,f2)*3.)*(1.+l);
+    /* slow haze drifting through the light */
+    float T=t*.03;vec2 p=uv*vec2(asp,1.)*1.6+vec2(a*1.2,0.);
+    float f=fb(p+vec2(T,-T*.6)+fb(p*1.3-T));
+    c+=(f-.5)*.035*(.6+wall*.4);
+    c*=1.-.10*length((uv-vec2(.5,.55))*vec2(1.,.8));
+    c+=(h(gl_FragCoord.xy+fract(t))-.5)*.018;
+    gl_FragColor=vec4(c,1.);}`;
   const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
   if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
     gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    const G=k=>gl.getUniformLocation(pr,k),ur=G("r"),ut=G("t"),ul=G("l"),ua=G("a");
+    const G=k=>gl.getUniformLocation(pr,k),ur=G("r"),ut=G("t"),ul=G("l"),ua=G("a"),uh=G("hz");
     const fsz=()=>{const d=Math.min(devicePixelRatio,1.5)*.5;fx.width=innerWidth*d|0;fx.height=innerHeight*d|0;gl.viewport(0,0,fx.width,fx.height)};
     fsz();addEventListener("resize",fsz);
     const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-    draw=now=>{gl.uniform2f(ur,fx.width,fx.height);gl.uniform1f(ut,still?40:now/1000);gl.uniform1f(ul,level);gl.uniform1f(ua,SP);gl.drawArrays(gl.TRIANGLES,0,3)};
+    draw=now=>{gl.uniform2f(ur,fx.width,fx.height);gl.uniform1f(ut,still?40:now/1000);gl.uniform1f(ul,level);gl.uniform1f(ua,SP);gl.uniform1f(uh,HZ);gl.drawArrays(gl.TRIANGLES,0,3)};
   }
 }
 
