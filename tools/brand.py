@@ -19,8 +19,8 @@ S = 512
 # ---- favicon A: just the red seal dot
 a = Image.new("RGBA", (S, S), (0, 0, 0, 0)); ImageDraw.Draw(a).ellipse([40, 40, S - 40, S - 40], fill=RED + (255,))
 # ---- favicon B: ハ on warm light, red dot top right (the logo, reduced to its first sign)
-b = rounded(S, 112, BG); d = ImageDraw.Draw(b)
-centered(d, (S * .47, S * .55), "ハ", font(YUJI, 380), INK); d.ellipse([S * .74, S * .14, S * .88, S * .28], fill=RED)
+b = rounded(S, 112, INK); d = ImageDraw.Draw(b)  # white sign on black, drawn bigger and with a stroke so it holds up at 16 px
+d.text((S * .46, S * .50), "ハ", font=font(YUJI, 470), fill=WHITE, anchor="mm", stroke_width=14, stroke_fill=WHITE); d.ellipse([S * .75, S * .12, S * .90, S * .27], fill=RED)
 # ---- favicon C: L in Kantor, white on ink, red dot
 c = rounded(S, 112, INK); d = ImageDraw.Draw(c)
 centered(d, (S * .46, S * .54), "L", font(KANTOR, 400), WHITE); d.ellipse([S * .66, S * .62, S * .80, S * .76], fill=RED)
