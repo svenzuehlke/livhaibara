@@ -299,7 +299,7 @@ function frame(){
   W.style.transform=`translateY(${lift}px) translateZ(${-dist}px) rotateX(${tilt}deg) rotateY(${yaw}deg)`;YAW=yaw;TILT=tilt;
   $("bb").style.transform=`rotateY(${-yaw}deg)`;liv.style.transform=`scale(${1+level*.05})`;
   liv.style.opacity=1-out*.8;
-  const st=orb>0&&orb<1?Math.round(theta/72)%5:(orb>=1?4:-1);
+  const st=orb>0?Math.min(4,Math.floor((theta+36)/72)):-1; // beyond holds until the orbit ends, no wrap back to halfmoon
   $("big").style.opacity=intro>.9&&out<.25&&st>=0?1:0;
   panels.forEach(p=>{const d=Math.abs(((theta+180-p.dataset.a)%360+540)%360-180);p.style.opacity=lerp(1,.45,clamp(d/100));p.style.filter=`blur(${clamp((d-40)/80)*3}px)`});
   if(st!==station)setStation(st);
