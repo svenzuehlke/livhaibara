@@ -340,9 +340,9 @@ function frame(){
   drawLiv();
   const st=orb>0?Math.min(4,Math.floor(theta/72)):-1; // beyond holds until the orbit ends, no wrap back to halfmoon
   $("big").style.opacity=intro>.9&&out<.25&&st>=0?1:0;
-  /* song scene: a flat 4:5 card behind her, about 1.25x her canvas height, standing where her feet are.
+  /* song scene: a flat 4:5 card behind her, about 1.25x her canvas height, standing behind the floor ring.
      Per song it slides in from the left, holds while the song plays, and slides out to the right; the middle layer moves a bit more (parallax) */
-  const live=intro>.6&&out<.35,lr=$("livC").getBoundingClientRect(),cx=lr.left+lr.width/2,feet=lr.bottom-lr.height*.03,ch=lr.height*1.25,cw=ch*.8;
+  const live=intro>.6&&out<.35,lr=$("livC").getBoundingClientRect(),fr=floor.getBoundingClientRect(),cx=lr.left+lr.width/2,feet=fr.top+(fr.height*.04),ch=lr.height*1.05,cw=ch*.8; // the card stands behind the ring: its bottom edge sits on the far edge of the floor orbit, so her feet stay in the ring
   PL.forEach(p=>{const g=+p.dataset.g,m=p.classList.contains("mid"),u=(theta-g*72)/72; // 0..1 across this song's part of the orbit
     const inn=ease(clamp(u/.3)),outt=ease(clamp((u-.7)/.3)),x=(1-inn)*-1+outt*1,v=live&&u>-.02&&u<1.02?Math.min(inn,1-outt):0;
     if(v<.005){if(p.style.visibility!=="hidden")p.style.visibility="hidden";return}
