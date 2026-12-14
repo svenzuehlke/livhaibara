@@ -23,10 +23,14 @@
 <meta name="twitter:image" content="https://svenzuehlke.github.io/livhaibara/brand/og-a.jpg">
 <meta name="theme-color" content="#161213">
 <meta name="claude:search" content="One-page artist website for Liv Haibara, an AI-generated singer. A full-screen looping music-video cutdown opens the page, then a light, hazy studio shader behind video teasers, a custom audio player beside a looping film, a who-is-she section with a drifting photo and film library, and social links. Light, cinematic musician landing page or EPK.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:Kantor;src:url(fonts/Kantor.woff2) format("woff2");font-weight:400;font-display:swap}
+/* all fonts are served from this site, nothing is loaded from Google */
+@font-face{font-family:"Yuji Boku";src:url(fonts/YujiBoku-haibara.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:light;--brand:Kantor,"Inter Tight",sans-serif;--bg:#ebe6e1;--ink:#161213;--mute:#6f6569;--red:#ba0b2f;--red2:#e0153f;--line:#1612131f;--glass:#ffffff8c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -241,7 +245,7 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
 .imp.on{opacity:1;visibility:visible}
 .imp>div{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;background:#f7f4f1;color:var(--ink);border-radius:20px;padding:clamp(24px,4vw,40px)}
 .imp h2{font-size:clamp(34px,4vw,48px);margin-bottom:14px}.imp h3{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:15px;margin:20px 0 4px}
-.imp p{margin:0;color:#3a3236}.imp mark{background:#ba0b2f1f;color:var(--red);padding:0 4px;border-radius:4px}
+.imp p{margin:0 0 6px;color:#3a3236}.imp p.small{font-size:13px;color:var(--mute);margin-top:10px}.imp a{color:inherit}.imp mark{background:#ba0b2f1f;color:var(--red);padding:0 4px;border-radius:4px}
 .imp .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;font-size:22px}.imp .x:hover{background:#16121310}
 </style>
 <section class="bio" id="bio"><div class="wrap bgrid">
@@ -266,19 +270,32 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
     <a href="https://youtube.com/shorts/6oSi7cTeggw"><span><b>beyond</b><small>Teaser · YouTube Short</small></span><span aria-hidden="true">↗</span></a>
   </div>
   </div>
-  <footer><span>© 2026 Liv Haibara. Liv is a virtual artist; vocals, visuals and video are created with AI.</span><button id="impO">Impressum</button></footer>
+  <footer><span>© 2026 Liv Haibara. Liv is a virtual artist; vocals, visuals and video are created with AI.</span><button id="impO">Impressum &amp; Datenschutz</button></footer>
 </div></section>
 <div class="imp" id="imp" role="dialog" aria-modal="true" aria-labelledby="impT"><div>
   <button class="x" id="impX" aria-label="Close">×</button>
   <h2 id="impT">Impressum</h2>
-  <h3>Angaben gemäß § 5 DDG</h3>
-  <p><mark>Vorname Nachname</mark><br><mark>Straße Hausnummer</mark><br><mark>PLZ Ort</mark><br>Deutschland</p>
+  <h3>Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV</h3>
+  <p><mark>Vorname Nachname</mark><br>C/O www.impressum-ohne-adresse.de<br>Wernher-von-Braun-Str. 5-7<br>69214 Eppelheim<br>Deutschland</p>
   <h3>Kontakt</h3>
-  <p>E-Mail: <mark>name@beispiel.de</mark></p>
-  <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
-  <p><mark>Vorname Nachname</mark>, Anschrift wie oben</p>
+  <p>E-Mail: <a href="mailto:hello@livhaibara.com">hello@livhaibara.com</a></p>
+  <p class="small"><a href="https://www.impressum-ohne-adresse.de">Impressum ohne Adresse</a> wird zur Verfügung gestellt von <a href="https://www.antavi.de">Antavi IT Solutions GmbH</a></p>
   <h3>Hinweis</h3>
   <p>Liv Haibara ist eine virtuelle Künstlerin. Gesang, Bilder und Videos auf dieser Seite sind mit KI erstellt.</p>
+
+  <h2 style="margin-top:34px">Datenschutz</h2>
+  <h3>Verantwortlich</h3>
+  <p>Die oben im Impressum genannte Person.</p>
+  <h3>Hosting</h3>
+  <p>Diese Seite wird über Cloudflare ausgeliefert (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Datei, um die Seite auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <h3>Keine Cookies, kein Tracking</h3>
+  <p>Diese Seite setzt keine Cookies und nutzt keine Analyse- oder Werbedienste. Schriften, Bilder, Videos und Songs werden direkt von dieser Seite geladen.</p>
+  <h3>YouTube</h3>
+  <p>Das Musikvideo wird erst geladen, wenn du auf Play klickst. Erst dann wird eine Verbindung zu YouTube (Google Ireland Ltd.) im erweiterten Datenschutzmodus (youtube-nocookie.com) hergestellt; dafür gelten die Datenschutzbestimmungen von Google.</p>
+  <h3>Links</h3>
+  <p>Links zu Instagram und YouTube führen auf deren Seiten; dort gelten deren Datenschutzbestimmungen.</p>
+  <h3>Deine Rechte</h3>
+  <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Schreib dafür einfach an die oben genannte E-Mail-Adresse.</p>
 </div></div>
 
 <script>
