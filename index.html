@@ -423,48 +423,40 @@ document.addEventListener("keydown",e=>{if(e.code==="Space"&&!/INPUT|BUTTON|TEXT
 
 const cv=$("viz"),g=cv.getContext("2d");
 const vro=new ResizeObserver(()=>{cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio});vro.observe(cv);
-/* ---- lyrics ---- */
-const LYR={"halfmoon":[{"gap":2},{"t":"Left side says I'm too much","a":"ハーフ"},{"t":"Right side says not enough","a":"ハーフ"},{"t":"Born on a hyphen, raised on a seam"},{"t":"Fluent in silence on both sides of the screen"},{"t":"I'm a halfmoon, halfmoon"},{"t":"Showing you just what you want to see"},{"t":"Halfmoon, halfmoon"},{"t":"The dark side's still me","a":"the dark side's still me"},{"t":"Hāfu, hāfu, half of a whole"},{"t":"Hāfu, hāfu, nobody knows"},{"t":"\"Where are you from?\""},{"t":"\"No, like, from-from?\"","a":"Here we go again"},{"t":"Smile for the photo, they crop out half"},{"t":"But the drum in my chest doesn't beat in halves"},{"t":"I'm a halfmoon, halfmoon"},{"t":"Showing you just what you want to see"},{"t":"Halfmoon, halfmoon"},{"t":"The dark side's still me","a":"the dark side's still me"},{"t":"Hāfu, hāfu, half of a whole"},{"t":"Hāfu, hāfu, nobody knows"},{"gap":4},{"t":"","a":"ソーレ！ソーレ！ハッ"},{"t":"Half in the light"},{"t":"Half in the dark"},{"t":"Count me whole"},{"t":"Or don't count me at all"},{"t":"I'm a halfmoon, halfmoon"},{"t":"Showing you just what you want to see"},{"t":"Halfmoon, halfmoon"},{"t":"The dark side's still me","a":"the dark side's still me"},{"gap":1},{"t":"","a":"ハーフ"}],"ashes":[{"gap":2},{"t":"","a":"灰から"},{"t":"Three dots, then nothing, you left me on read"},{"t":"Your hoodie still smells like a Sunday in bed"},{"t":"I kept all your voice notes like matches in a drawer"},{"t":"Lowkey lit them one by one, couldn't hold them anymore"},{"t":"Everything I was is smoke now"},{"t":"Spelling out your name"},{"t":"And it's giving final chapter"},{"t":"But I'm not the same"},{"t":"Out of the ashes, feathers of fire"},{"t":"Burnt to the bone but I'm built to be lighter"},{"t":"Every spark you left me"},{"t":"Taught me how to rise"},{"t":"Call it a glow-up"},{"t":"Call it goodbye","a":"灰から 灰から"},{"t":"Keys on the counter, one box says \"handle with care\""},{"t":"Mom held the umbrella, now there's only open air"},{"t":"Rain in a city that doesn't know my name"},{"t":"Jumped in at the cold end, no cap, I'd do it again"},{"t":"Everything I was is smoke now"},{"t":"Spelling out your name"},{"t":"And it's giving final chapter"},{"t":"But I'm not the same"},{"t":"Out of the ashes, feathers of fire"},{"t":"Burnt to the bone but I'm built to be lighter"},{"t":"Every spark you left me"},{"t":"Taught me how to rise"},{"t":"Call it a glow-up"},{"t":"Call it goodbye","a":"灰から 灰から"},{"t":"I had to be nothing"},{"t":"To learn what I am","a":"灰から"},{"t":"A spark in the snowfall"},{"t":"A match in my hand"},{"t":"Ash becomes the field again","a":"灰から 灰から"},{"t":"Out of the ashes, feathers of fire"},{"t":"Burnt to the bone and now I'm so much lighter"},{"t":"Every scar you left me"},{"t":"Turned into a sky"},{"t":"Call it a glow-up"},{"t":"Watch me fly","a":"灰から"},{"gap":1},{"t":"Feathers of fire","a":"灰から"}],"low battery":[{"gap":2},{"t":"I'm on one percent, still smiling on the lockscreen"},{"t":"Low power mode, low power mode","a":"大丈夫"},{"t":"3:07, the ceiling's my horizon"},{"t":"Even my own heart is leaving me on read"},{"t":"I'm on one percent, still smiling on the lockscreen","a":"大丈夫 大丈夫"},{"t":"Calendar says \"touch grass\", the rain says \"not today\""},{"t":"Seventeen voice notes I leave unplayed"},{"t":"Everyone says \"you got this\", nobody asks what \"this\" is"},{"t":"I'm on one per- one per- one percent","a":"dai- daijō-"},{"gap":2},{"gap":0.6},{"t":"Maybe I'm not broken, maybe I just need a charge"},{"t":"Maybe \"I'm fine\" is a lie I can unlearn"},{"t":"Press play on the voice notes, let somebody in"},{"t":"One percent is still a place to begin"},{"t":"I'm on one percent","a":"大丈夫?"},{"t":"I'm on one per-"}],"kintsugi":[{"gap":2},{"t":"I kept the pieces in a shoebox by the bed"},{"t":"Every crack a word that somebody once said"},{"t":"I tried to hide the lines, I tried to make them small"},{"t":"Didn't know that broken isn't ending after all"},{"t":"Kintsugi heart","a":"金"},{"t":"Glass teeth, paper walls, a phone on one percent"},{"t":"Kowareta kakera, zenbu watashi"},{"t":"Now I lay them on the table and I don't sand them down"},{"t":"Mou kakusanai, kin de tsunagu"},{"t":"Kintsugi heart","a":"金"},{"t":"What broke me","a":"watashi wo kowashita mono"},{"t":"Is what holds me","a":"watashi wo sasaeru"},{"t":"Every scar a river shining","a":"kizu wa kin no kawa"},{"t":"Every seam a work of art","a":"tsugime mo utsukushii"},{"t":"Kintsugi heart","a":"金"},{"t":"Fill me with gold where I fell apart"},{"t":"Kin de umete, kowareta tokoro"},{"t":"Every crack is where I start"},{"t":"Kore mo watashi, zenbu watashi"},{"t":"Kintsugi heart, kintsugi heart"},{"gap":1},{"t":"","a":"金"}],"beyond":[{"gap":2},{"t":"Oil on my father's hands, fire in my mother's hair"},{"t":"Two words for every welcome, and none of them were mine"},{"t":"Maine pines in the winter, I was the color in the snow"},{"t":"Always at the doorway, never sure if I could stay"},{"t":"So I built my walls from silence"},{"t":"Called it safe, called it strong"},{"t":"But the cracks were letting light in"},{"t":"All along"},{"t":"Beyond the wall, there's a garden growing"},{"t":"Hands in the dark that I couldn't see"},{"t":"Beyond the fear of never belonging"},{"t":"Somebody saved a place for me"},{"t":"Beyond, beyond"},{"t":"You laughed about my jacket, said it made the evening bright"},{"t":"Sat with me on the tailgate till the morning broke the night"},{"t":"Never asked me where I'm from, only where I want to go"},{"t":"Funny how a stranger turns to home"},{"t":"So I built my walls from silence"},{"t":"Called it safe, called it strong"},{"t":"But the cracks were letting light in"},{"t":"All along"},{"t":"Beyond the wall, there's a garden growing"},{"t":"Hands in the dark that I couldn't see"},{"t":"Beyond the fear of never belonging"},{"t":"Somebody saved a place for me"},{"t":"Beyond, beyond","a":"ここにいる"},{"t":"I was half of everything","a":"ここにいる"},{"t":"Now I'm whole in someone's eyes"},{"t":"Ash becomes the field"},{"t":"Where the wildflowers rise","a":"ここにいる ここにいる"},{"t":"Beyond the wall, we are the garden"},{"t":"Hands in the dark, now I can see"},{"t":"Beyond the fear of never belonging"},{"t":"There was always a place for me"},{"t":"Beyond, beyond"},{"gap":1},{"t":"Beyond","a":"ここにいる"}]};
-/* exact start time (s) of every sung line per song; filled in with the sync tool (?sync), until then the lines are spread over the song */
-const LYR_T={};
-const START={halfmoon:14,ashes:9,"low battery":4,kintsugi:16,beyond:11};
-let lyrOn=true,lyrIdx=-2,lyrKey="",lyrTimes=[],lyrLines=[];
+/* ---- lyrics ----
+   Timings come from the LRC files exported from Suno: [seconds, line] or [seconds, "", ad-lib] or [seconds, line, ad-lib].
+   Songs without an LRC show no lyrics (the button is hidden). */
+const LRC={"ashes":[[18.81,"","灰から"],[18.81,"Three dots, then nothing, you left me on read"],[31.77,"Your hoodie still smells like a Sunday in bed"],[37.82,"I kept all your voice notes like matches in a drawer"],[42.36,"Lowkey lit them one by one, couldn't hold them anymore"],[46.68,"Everything I was is smoke now"],[48.49,"Spelling out your name"],[50.02,"And it's giving final chapter"],[52.21,"But I'm not the same"],[54.42,"Out of the ashes, feathers of fire"],[58.15,"Burnt to the bone but I'm built to be lighter"],[62.03,"Every spark you left me"],[63.89,"Taught me how to rise"],[65.81,"Call it a glow-up"],[67.67,"Call it goodbye"],[84.98,"","灰から 灰から"],[84.98,"Keys on the counter, one box says \"handle with care\""],[88.77,"Mom held the umbrella, now there's only open air"],[92.62,"Rain in a city that doesn't know my name"],[96.0,"Jumped in at the cold end, no cap, I'd do it again"],[100.29,"Everything I was is smoke now"],[102.08,"Spelling out your name"],[103.62,"And it's giving final chapter"],[105.82,"But I'm not the same"],[107.93,"Out of the ashes, feathers of fire"],[111.75,"Burnt to the bone but I'm built to be lighter"],[115.63,"Every spark you left me"],[117.43,"Taught me how to rise"],[119.45,"Call it a glow-up"],[121.26,"Call it goodbye"],[137.66,"","灰から 灰から"],[137.66,"I had to be nothing"],[141.09,"To learn what I am"],[144.93,"","灰から"],[144.93,"A spark in the snowfall"],[148.74,"A match in my hand"],[151.78,"Ash becomes the field again"],[168.91,"","灰から 灰から"],[168.91,"Out of the ashes, feathers of fire"],[172.63,"Burnt to the bone and now I'm so much lighter"],[176.45,"Every scar you left me"],[178.28,"Turned into a sky"],[180.14,"Call it a glow-up"],[182.89,"Watch me fly"],[199.02,"","灰から"],[199.02,"Feathers of fire"],[201.78,"","灰から"]]};
+let lyrOn=true,lyrKey=null,lyrEv=[],lyrLine=-2,lyrAd=-1;
 function lyrPrepare(){
-  const key=tracks[i].t;lyrKey=key;lyrLines=(LYR[key]||[]).filter(x=>"t" in x);
-  if(LYR_T[key]&&LYR_T[key].length===lyrLines.length){lyrTimes=LYR_T[key].slice()}
-  else{const items=LYR[key]||[],d=audio.duration||parseFloat(tracks[i].d)*60||180,t0=START[key]||10,t1=d-8;
-    const w=items.map(x=>"gap" in x?x.gap:1+(x.t||"").length/45),tot=w.reduce((a,b)=>a+b,0)||1;let acc=t0;lyrTimes=[];
-    items.forEach((x,k)=>{if("t" in x)lyrTimes.push(acc);acc+=w[k]/tot*(t1-t0)})}
-  lyrIdx=-2;$("lyr").innerHTML="";$("adl").classList.remove("on");
+  lyrKey=tracks[i].t;lyrEv=LRC[lyrKey]||[];lyrLine=-2;lyrAd=-1;
+  $("lyr").innerHTML="";$("adl").classList.remove("on");
+  $("lyrT").hidden=!lyrEv.length;$("lyr").classList.toggle("off",!lyrOn||!lyrEv.length);
 }
-function lyrRender(n){
-  const box=$("lyr"),mk=(t,c)=>{const p=document.createElement("p");p.className=c;p.textContent=t;return p};
-  box.querySelectorAll("p").forEach(p=>{p.className="gone";setTimeout(()=>p.remove(),700)});
-  const cu=lyrLines[n];
-  if(cu&&cu.t){const p=mk(cu.t,"in");box.appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.className="cu"))}
-  const a=cu&&cu.a,ad=$("adl");ad.classList.remove("on");
-  if(a&&lyrOn){clearTimeout(lyrRender.h);setTimeout(()=>{ad.textContent=a;ad.className="adl "+(/[\u3040-\u9fff]/.test(a)?"jp":"lat");requestAnimationFrame(()=>ad.classList.add("on"))},cu.t?900:0);
-    lyrRender.h=setTimeout(()=>ad.classList.remove("on"),cu.t?3200:2400)}
+function lyrShow(text){
+  const box=$("lyr");box.querySelectorAll("p").forEach(p=>{p.className="gone";setTimeout(()=>p.remove(),600)});
+  if(!text)return;const p=document.createElement("p");p.className="in";p.textContent=text;box.appendChild(p);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>p.className="cu"));
+}
+function lyrAdlib(text){
+  const ad=$("adl");clearTimeout(lyrAdlib.h);ad.classList.remove("on");
+  setTimeout(()=>{ad.textContent=text;ad.className="adl "+(/[\u3040-\u9fff]/.test(text)?"jp":"lat");requestAnimationFrame(()=>ad.classList.add("on"))},250);
+  lyrAdlib.h=setTimeout(()=>ad.classList.remove("on"),2800);
 }
 function lyrTick(){
-  if(lyrKey!==tracks[i].t||(!lyrTimes.length&&audio.duration))lyrPrepare();
-  if(!lyrOn||!lyrTimes.length)return;
-  const t=audio.currentTime;let n=-1;for(let k=0;k<lyrTimes.length;k++){if(lyrTimes[k]<=t)n=k;else break}
-  if(n!==lyrIdx){lyrIdx=n;lyrRender(n)}
+  if(lyrKey!==tracks[i].t)lyrPrepare();
+  if(!lyrOn||!lyrEv.length)return;
+  const t=audio.currentTime;
+  /* current sung line: the last line that has started; it fades out on its own before a long instrumental gap */
+  let n=-1;for(let k=0;k<lyrEv.length;k++){if(lyrEv[k][0]>t)break;if(lyrEv[k][1])n=k}
+  if(n>=0){const nx=lyrEv.slice(n+1).find(e=>e[1]),hold=Math.min(7,1.6+lyrEv[n][1].length*.09);if(t>lyrEv[n][0]+hold&&(!nx||nx[0]-lyrEv[n][0]>hold))n=-1}
+  if(n!==lyrLine){lyrLine=n;lyrShow(n>=0?lyrEv[n][1]:"")}
+  /* ad-libs: fire once when their moment passes (not when jumping far ahead) */
+  let m=-1;for(let k=0;k<lyrEv.length;k++){if(lyrEv[k][0]>t)break;if(lyrEv[k][2])m=k}
+  if(m!==lyrAd){if(m>=0&&t-lyrEv[m][0]<2)lyrAdlib(lyrEv[m][2]);lyrAd=m}
 }
-$("lyrT").onclick=()=>{lyrOn=!lyrOn;$("lyrT").setAttribute("aria-pressed",lyrOn);$("lyr").classList.toggle("off",!lyrOn);if(!lyrOn)$("adl").classList.remove("on");lyrIdx=-2};
-audio.addEventListener("loadedmetadata",()=>{lyrKey=""});audio.addEventListener("seeked",()=>{lyrIdx=-2});
-/* sync tool: open the page with ?sync, play a song and press L exactly when each line starts; the times appear below to copy */
-if(new URLSearchParams(location.search).has("sync")){
-  const bar=document.createElement("div");bar.className="sync";document.body.appendChild(bar);let rec=[],recKey="";
-  const show=()=>{const nx=lyrLines[rec.length];bar.innerHTML=`Sync <b>${tracks[i].t}</b> · ${rec.length}/${lyrLines.length} · L at: <i>${nx?(nx.t||"("+nx.a+")"):"done"}</i> · Backspace = undo · R = restart<textarea readonly>${JSON.stringify({[recKey||tracks[i].t]:rec.map(x=>+x.toFixed(2))})}</textarea>`};
-  addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;
-    if(recKey!==tracks[i].t){recKey=tracks[i].t;rec=[]}
-    if(e.code==="KeyL"){e.preventDefault();if(rec.length<lyrLines.length)rec.push(audio.currentTime);LYR_T[recKey]=rec.length===lyrLines.length?rec.slice():undefined;show()}
-    if(e.code==="Backspace"){rec.pop();show()}
-    if(e.key==="r"){rec=[];audio.currentTime=0;show()}});
-  setInterval(()=>{if(recKey!==tracks[i].t){recKey=tracks[i].t;rec=[];show()}},1000);show();
-}
+$("lyrT").onclick=()=>{lyrOn=!lyrOn;$("lyrT").setAttribute("aria-pressed",lyrOn);$("lyr").classList.toggle("off",!lyrOn);if(!lyrOn){$("adl").classList.remove("on")}lyrLine=-2};
+audio.addEventListener("seeked",()=>{lyrLine=-2});
 
 function drawViz(){
   g.clearRect(0,0,cv.width,cv.height);
