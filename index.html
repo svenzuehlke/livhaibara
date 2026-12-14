@@ -281,10 +281,10 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
   <div class="big-mark" aria-hidden="true">ハイバラ<i></i></div>
   <h2>Follow Liv</h2>
   <div class="links">
-    <a href="https://instagram.com/livhaibara"><span><b>Instagram</b><small>@livhaibara</small></span><span aria-hidden="true">↗</span></a>
-    <a href="https://youtu.be/78hE5hhmigQ"><span><b>YouTube</b><small>Teasers and music videos</small></span><span aria-hidden="true">↗</span></a>
-    <a href="https://youtube.com/shorts/6oSi7cTeggw"><span><b>beyond</b><small>Teaser · YouTube Short</small></span><span aria-hidden="true">↗</span></a>
-    <a href="https://youtu.be/qOzOyX-GEdI"><span><b>new video</b><small>Watch on YouTube</small></span><span aria-hidden="true">↗</span></a>
+    <a href="https://instagram.com/livhaibara" target="_blank" rel="noopener"><span><b>Instagram</b><small>@livhaibara</small></span><span aria-hidden="true">↗</span></a>
+    <a href="https://youtu.be/78hE5hhmigQ" target="_blank" rel="noopener"><span><b>YouTube</b><small>Teasers and music videos</small></span><span aria-hidden="true">↗</span></a>
+    <a href="https://youtube.com/shorts/6oSi7cTeggw" target="_blank" rel="noopener"><span><b>beyond</b><small>Teaser · YouTube Short</small></span><span aria-hidden="true">↗</span></a>
+    <a href="https://youtu.be/qOzOyX-GEdI" target="_blank" rel="noopener"><span><b>new video</b><small>Watch on YouTube</small></span><span aria-hidden="true">↗</span></a>
   </div>
   </div>
   <footer><span>© 2026 Liv Haibara. Liv is a virtual artist; vocals, visuals and video are created with AI.</span><button id="impO">Impressum &amp; Datenschutz</button></footer>
@@ -296,7 +296,7 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
   <p>Sven Zuehlke<br>C/O www.impressum-ohne-adresse.de<br>Wernher-von-Braun-Str. 5-7<br>69214 Eppelheim<br>Deutschland</p>
   <h3>Kontakt</h3>
   <p>E-Mail: <a href="mailto:hello@livhaibara.com">hello@livhaibara.com</a></p>
-  <p class="small"><a href="https://www.impressum-ohne-adresse.de">Impressum ohne Adresse</a> wird zur Verfügung gestellt von <a href="https://www.antavi.de">Antavi IT Solutions GmbH</a></p>
+  <p class="small"><a href="https://www.impressum-ohne-adresse.de" target="_blank" rel="noopener">Impressum ohne Adresse</a> wird zur Verfügung gestellt von <a href="https://www.antavi.de" target="_blank" rel="noopener">Antavi IT Solutions GmbH</a></p>
   <h3>Hinweis</h3>
   <p>Liv Haibara ist eine virtuelle Künstlerin. Gesang, Bilder und Videos auf dieser Seite sind mit KI erstellt.</p>
 
@@ -338,7 +338,7 @@ const row=WORDS.map(w=>`${w}<b>ハイバラ</b>`).join("");
 $("mq").innerHTML=`<span>${row}${row}</span><span>${row}${row}</span>`;
 
 /* videos */
-$("vids").innerHTML=VIDEOS.map((v,n)=>`<figure class="v ${v.cls}"><div class="clip" style="--ar:${v.ar}"><a class="poster" data-n="${n}" href="${v.url}" aria-label="Play the ${v.t} teaser"><img src="${v.img}" alt="" loading="lazy" style="object-position:${v.pos||"50% 50%"}"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a></div><figcaption><b>${v.t}</b><a href="${v.url}">Teaser · YouTube ↗</a></figcaption></figure>`).join("");
+$("vids").innerHTML=VIDEOS.map((v,n)=>`<figure class="v ${v.cls}"><div class="clip" style="--ar:${v.ar}"><a class="poster" data-n="${n}" href="${v.url}" aria-label="Play the ${v.t} teaser"><img src="${v.img}" alt="" loading="lazy" style="object-position:${v.pos||"50% 50%"}"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a></div><figcaption><b>${v.t}</b><a href="${v.url}" target="_blank" rel="noopener">Teaser · YouTube ↗</a></figcaption></figure>`).join("");
 $("vids").onclick=e=>{
   const a=e.target.closest(".poster");if(!a||!EMBED)return;
   e.preventDefault();audio.pause();const v=VIDEOS[+a.dataset.n];
