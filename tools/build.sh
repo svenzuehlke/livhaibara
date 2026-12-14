@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build the Kino page for Cloudflare Pages into dist/.
+# Build the Kino page for Cloudflare (Workers static assets or Pages) into dist/.
 # Only the files the page needs go live; orbit/, dioramas/, props/ and tools/ stay in the repo.
-# Cloudflare Pages settings: Build command "bash tools/build.sh", Build output directory "dist".
+# wrangler.jsonc runs this automatically before every deploy.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SITE="https://livhaibara.com"
@@ -14,7 +14,7 @@ rm -f dist/brand/overview.png dist/brand/favicon-a* dist/brand/favicon-c* dist/b
 sed -i "s#https://svenzuehlke.github.io/livhaibara/#${SITE}/#g" dist/index.html
 
 # staging (any branch other than main) must not show up in search engines
-BRANCH="${CF_PAGES_BRANCH:-main}"
+BRANCH="${CF_PAGES_BRANCH:-${WORKERS_CI_BRANCH:-main}}"
 {
   echo "/*"
   if [ "$BRANCH" != "main" ]; then echo "  X-Robots-Tag: noindex, nofollow"; fi

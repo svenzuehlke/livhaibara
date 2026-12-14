@@ -1,0 +1,17 @@
+// Cloudflare Worker that serves the Kino page as static files.
+// Two Workers use this file, like the portfolio setup:
+//   livhaibara          (branch main)    -> livhaibara.com          deploy command: npx wrangler deploy
+//   livhaibara-staging  (branch staging) -> staging.livhaibara.com  deploy command: npx wrangler deploy --env staging
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "livhaibara",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "bash tools/build.sh" },
+  "assets": { "directory": "./dist" },
+  "env": {
+    "staging": {
+      "name": "livhaibara-staging",
+      "assets": { "directory": "./dist" }
+    }
+  }
+}
