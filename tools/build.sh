@@ -27,6 +27,11 @@ BRANCH="${CF_PAGES_BRANCH:-${WORKERS_CI_BRANCH:-main}}"
   echo "/audio/*"
   echo "  Cache-Control: public, max-age=604800"
 } > dist/_headers
-if [ "$BRANCH" != "main" ]; then printf "User-agent: *\nDisallow: /\n" > dist/robots.txt; fi
+if [ "$BRANCH" != "main" ]; then
+  printf "User-agent: *\nDisallow: /\n" > dist/robots.txt
+  sed -i 's#<meta name="description"#<meta name="robots" content="noindex, nofollow">\n<meta name="description"#' dist/index.html
+else
+  printf "User-agent: *\nAllow: /\n" > dist/robots.txt
+fi
 echo "built dist/ for branch ${BRANCH}"
 du -sh dist
