@@ -491,7 +491,7 @@ addEventListener("hashchange",()=>{const n=tracks.findIndex(x=>slug(x.t)===locat
 
 /* ===== Shader background: flowing smoke in black and brand red, reacts to music + pointer ===== */
 /* who is liv: two columns of photos and short films, drifting at different speeds */
-const LIB=["v:hair","m-window","m-chain","v:portrait","m-ferry-apple","m-dj","m-konbini","m-mirror","v:feet","m-taxi","m-ramen","m-parking","m-clapper"];
+const LIB=["v:gold","m-window","m-chain","v:portrait","m-ferry-apple","m-dj","m-konbini","m-mirror","v:coat","m-taxi","m-ramen","m-parking","m-clapper"];
 const fig=p=>p.startsWith("v:")?`<figure><video src="video/${p.slice(2)}.mp4" poster="video/${p.slice(2)}.jpg" muted loop playsinline autoplay preload="none" aria-hidden="true"></video></figure>`:`<figure><img src="img/${p}.jpg" alt="Liv Haibara" loading="lazy"></figure>`;
 $("colA").innerHTML=LIB.filter((_,i)=>i%2==0).map(fig).join("");$("colB").innerHTML=LIB.filter((_,i)=>i%2).map(fig).join("");
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(e.isIntersecting){e.target.classList.add("in");v&&v.play().catch(()=>{})}else v&&v.pause()}),{rootMargin:"0px 0px -10% 0px"});
