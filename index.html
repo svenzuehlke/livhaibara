@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liv Haibara</title>
-<meta name="description" content="Liv Haibara is an AI-generated artist. Songs about growing up and falling apart. Debut album lost youth is on its way.">
+<meta name="description" content="Liv Haibara is a virtual artist created with AI. Songs about growing up, falling apart and getting back up.">
 <link rel="icon" href="brand/favicon-b.ico" sizes="any">
 <link rel="icon" type="image/png" href="brand/favicon-b.png">
 <link rel="apple-touch-icon" href="brand/favicon-b-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Liv Haibara">
 <meta property="og:title" content="Liv Haibara">
-<meta property="og:description" content="AI-generated artist. Debut album lost youth is on its way.">
+<meta property="og:description" content="Virtual artist created with AI. Songs about growing up, falling apart and getting back up.">
 <meta property="og:url" content="https://svenzuehlke.github.io/livhaibara/">
 <meta property="og:image" content="https://svenzuehlke.github.io/livhaibara/brand/og-a.jpg">
 <meta property="og:image:secure_url" content="https://svenzuehlke.github.io/livhaibara/brand/og-a.jpg">
@@ -102,7 +102,7 @@ body.np-on .hero .tag{opacity:0}
     <div class="line"></div>
     <h1 class="name">LIV<br>HAIBARA</h1>
     <div class="hrow">
-      <div><p class="intro">Songs about growing up, falling apart and getting back up. Debut album <em>lost youth</em> is on its way.</p>
+      <div><p class="intro">Songs about growing up, falling apart and getting back up.</p>
       <div class="cta"><button class="btn p" data-play="4"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Play beyond</button><a class="btn g" href="#videos">Watch the video</a></div></div>
       <div class="strip" id="strip"></div>
     </div>
@@ -138,7 +138,7 @@ section{padding:clamp(70px,10vw,130px) 0}
 .poster:hover .play{transform:scale(1.08);background:var(--red)}
 </style>
 <section id="videos"><div class="wrap">
-  <div class="head"><h2>Videos</h2><p>Short films from the world of <em>lost youth</em>. More are on the way.</p></div>
+  <div class="head"><h2>Videos</h2><p>Short films from Liv's world. More are on the way.</p></div>
   <div class="vids" id="vids"></div>
 </div></section>
 
@@ -203,7 +203,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 @keyframes eq{from{height:3px}to{height:16px}}
 </style>
 <section id="songs"><div class="wrap">
-  <div class="head"><h2>Songs</h2><p>Five songs from <em>lost youth</em>. Press play and read along. The dark parts are where the light gets in.</p></div>
+  <div class="head"><h2>Songs</h2><p>Five songs to start with. Press play and read along. The dark parts are where the light gets in.</p></div>
   <div class="player">
     <div class="cover"><video id="pv" src="video/dance.mp4" poster="video/dance.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><canvas id="viz"></canvas><em>ハイバラ</em><b id="cTitle">halfmoon</b></div>
     <div class="now">
@@ -273,9 +273,9 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
     <h2>Who is Liv?</h2>
     <p>Liv Haibara has always been a little too loud for the room she was standing in. Too much for some, not enough for others. The girl in the doorway, never sure if she could stay. Music became the one place where she didn't have to choose a side.</p>
     <p>She writes about the years nobody prepares you for: the first heartbreak, the first empty apartment, the nights running on one percent. Her songs don't pretend it gets easy. They float and drive at the same time, dark at the edges, always pulling toward the light.</p>
-    <p>Her debut album <em>lost youth</em> is about growing up and finding out you were whole all along. Liv is a virtual artist: her voice, her face and her films are made with AI. What she sings about is real.</p>
+    <p>In the end, it's all about growing up and finding out you were whole all along. Liv is a virtual artist: her voice, her face and her films are made with AI. What she sings about is real.</p>
     <p class="k">Behind every dark wall hides a bright garden.</p>
-    <div class="facts"><span>Virtual artist</span><span>Created with AI</span><span>Debut album: lost youth</span></div>
+    <div class="facts"><span>Virtual artist</span><span>Created with AI</span><span>Songs about growing up</span></div>
   </div>
   <div class="lib" id="lib"><div class="col" id="colA"></div><div class="col" id="colB"></div></div>
 </div></section>
@@ -322,17 +322,17 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
 <script>
 {
 /* ===== Content ===== */
-const tracks=[ // order of the album; empty src = demo sound
-  {t:"halfmoon",d:"3:09",s:"lost youth · 02",src:"audio/halfmoon.mp3",img:"img/garden.jpg",k:[220,277.2,329.6,415.3]},
-  {t:"ashes",d:"3:41",s:"lost youth · 04",src:"audio/ashes.mp3",img:"img/reach.jpg",k:[196,246.9,293.7,370]},
-  {t:"low battery",d:"1:25",s:"lost youth · 08",src:"audio/low_battery.mp3",img:"img/dance.jpg",k:[174.6,220,261.6,349.2]},
-  {t:"kintsugi",d:"3:01",s:"lost youth · 09",src:"audio/kintsugi.mp3",img:"img/kintsugi-2.jpg",k:[164.8,207.7,246.9,329.6]},
-  {t:"beyond",d:"4:32",s:"lost youth · 11",src:"audio/beyond.mp3",img:"img/studio.jpg",k:[220,277.2,329.6,415.3]}
+const tracks=[ // empty src = demo sound
+  {t:"halfmoon",d:"3:09",src:"audio/halfmoon.mp3",img:"img/garden.jpg",k:[220,277.2,329.6,415.3]},
+  {t:"ashes",d:"3:41",src:"audio/ashes.mp3",img:"img/reach.jpg",k:[196,246.9,293.7,370]},
+  {t:"low battery",d:"1:25",src:"audio/low_battery.mp3",img:"img/dance.jpg",k:[174.6,220,261.6,349.2]},
+  {t:"kintsugi",d:"3:01",src:"audio/kintsugi.mp3",img:"img/kintsugi-2.jpg",k:[164.8,207.7,246.9,329.6]},
+  {t:"beyond",d:"4:32",src:"audio/beyond.mp3",img:"img/studio.jpg",k:[220,277.2,329.6,415.3]}
 ];
 const VIDEOS=[
   {t:"low battery",yt:"roPny9lefkg",url:"https://www.youtube.com/watch?v=roPny9lefkg",ar:"16/9",cls:"wide",img:"img/dance.jpg",pos:"50% 12%"}
 ];
-const WORDS=["halfmoon","ashes","low battery","kintsugi","beyond","lost youth"];
+const WORDS=["halfmoon","ashes","low battery","kintsugi","beyond"];
 
 const $=id=>document.getElementById(id);
 const EMBED=!/claude\.ai|claudeusercontent/.test(location.hostname+document.referrer);
