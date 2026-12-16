@@ -509,14 +509,23 @@ const pv=$("pv");new IntersectionObserver(([e])=>{e.isIntersecting?pv.play().cat
 
 /* a few dust motes drifting through a soft beam of light, over the whole page */
 const dc=$("dust"),dx=dc.getContext("2d");let DW=0,DH=0,lastSY=scrollY,svel=0;
-const sizeDust=()=>{const r=Math.min(devicePixelRatio,2);DW=innerWidth;DH=innerHeight;dc.width=DW*r;dc.height=DH*r;dx.setTransform(r,0,0,r,0,0)};sizeDust();addEventListener("resize",sizeDust);
+/* the beam: a wide, very faint shaft falling from the top right. Its edges are soft through gradients only
+   (canvas blur filters don't exist in Safari/iOS, where they left a hard-edged band) */
+const beamC=document.createElement("canvas");
+function drawBeam(){
+  const b=beamC.getContext("2d");beamC.width=Math.ceil(DW/2);beamC.height=Math.ceil(DH/2);b.scale(.5,.5);
+  const x0=DW*.75,x1=x0-DW*.35,L=Math.hypot(x1-x0,DH),W=DW*.34;
+  b.save();b.translate(x0,0);b.rotate(Math.atan2(x0-x1,DH));
+  const g=b.createLinearGradient(-W/2,0,W/2,0);g.addColorStop(0,"rgba(255,250,240,0)");g.addColorStop(.5,"rgba(255,250,240,.10)");g.addColorStop(1,"rgba(255,250,240,0)");
+  b.fillStyle=g;b.fillRect(-W/2,-40,W,L+80);
+  b.globalCompositeOperation="destination-in";const f=b.createLinearGradient(0,0,0,L);f.addColorStop(0,"#000");f.addColorStop(1,"rgba(0,0,0,0)");b.fillStyle=f;b.fillRect(-W,-40,W*2,L+80);b.restore();
+}
+const sizeDust=()=>{const r=Math.min(devicePixelRatio,2);DW=innerWidth;DH=innerHeight;dc.width=DW*r;dc.height=DH*r;dx.setTransform(r,0,0,r,0,0);drawBeam()};sizeDust();addEventListener("resize",sizeDust);
 const MOTES=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7,ph:Math.random()*6.28,s:.4+Math.random()*.8}));
 function dustTick(now){
   const t=now/1000;svel+=((scrollY-lastSY)-svel)*.1;lastSY=scrollY;
   dx.clearRect(0,0,DW,DH);
-  /* the beam: a wide, very faint shaft falling from the top right */
-  const bx=DW*.72,g=dx.createLinearGradient(bx,0,bx-DW*.35,DH);g.addColorStop(0,"rgba(255,250,240,.10)");g.addColorStop(1,"rgba(255,250,240,0)");
-  dx.save();dx.beginPath();dx.moveTo(bx-DW*.08,0);dx.lineTo(bx+DW*.14,0);dx.lineTo(bx-DW*.12,DH);dx.lineTo(bx-DW*.52,DH);dx.closePath();dx.filter="blur(40px)";dx.fillStyle=g;dx.fill();dx.restore();
+  const bx=DW*.72;dx.drawImage(beamC,0,0,DW,DH);
   MOTES.forEach(m=>{
     if(!reduce){m.y-=(.004+svel*.0006)*m.z*.25;m.x+=Math.sin(t*.25*m.s+m.ph)*.00025;if(m.y<-.05)m.y+=1.1;if(m.y>1.05)m.y-=1.1}
     const X=m.x*DW+SMX*m.z*22,Y=m.y*DH+SMY*m.z*14,beam=Math.max(0,1-Math.abs(X-(bx+DW*.03-DW*.35*m.y))/(DW*.22)); // brighter inside the shaft
