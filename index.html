@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Liv Haibara</title>
-<meta name="description" content="Liv Haibara is a virtual artist created with AI. Songs about growing up, falling apart and getting back up.">
+<title>Liv Haibara – Virtual Artist · Songs, Lyrics & Music Videos</title>
+<meta name="description" content="Liv Haibara is a virtual singer-songwriter made with AI. Listen to lighthouse, first snow, low battery, beyond and halfmoon, read along and watch her videos.">
+<link rel="canonical" href="https://livhaibara.com/">
 <link rel="icon" href="brand/favicon-b.ico" sizes="any">
 <link rel="icon" type="image/png" href="brand/favicon-b.png">
 <link rel="apple-touch-icon" href="brand/favicon-b-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Liv Haibara">
-<meta property="og:title" content="Liv Haibara">
+<meta property="og:title" content="Liv Haibara – Virtual Artist">
 <meta property="og:description" content="Virtual artist created with AI. Songs about growing up, falling apart and getting back up.">
 <meta property="og:url" content="https://svenzuehlke.github.io/livhaibara/">
 <meta property="og:image" content="https://svenzuehlke.github.io/livhaibara/brand/og-a.jpg">
@@ -22,7 +23,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://svenzuehlke.github.io/livhaibara/brand/og-a.jpg">
 <meta name="theme-color" content="#161213">
-<meta name="claude:search" content="One-page artist website for Liv Haibara, an AI-generated singer. A full-screen looping music-video cutdown opens the page, then a light, hazy studio shader behind video teasers, a custom audio player beside a looping film, a who-is-she section with a drifting photo and film library, and social links. Light, cinematic musician landing page or EPK.">
+<!--seo:ld-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://livhaibara.com/#website","url":"https://livhaibara.com/","name":"Liv Haibara","inLanguage":"en","publisher":{"@id":"https://livhaibara.com/#liv"}},{"@type":"MusicGroup","@id":"https://livhaibara.com/#liv","name":"Liv Haibara","alternateName":"ハイバラ","url":"https://livhaibara.com/","description":"Liv Haibara is a virtual singer-songwriter whose voice, look and music videos are created with AI. Her songs are about growing up, falling apart and getting back up.","image":"https://livhaibara.com/brand/og-a.jpg","sameAs":["https://www.youtube.com/@LivHaibara","https://instagram.com/livhaibara"],"track":{"@type":"ItemList","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MusicRecording","name":"lighthouse","duration":"PT3M43S","url":"https://livhaibara.com/#lighthouse","byArtist":{"@id":"https://livhaibara.com/#liv"}}},{"@type":"ListItem","position":2,"item":{"@type":"MusicRecording","name":"first snow","duration":"PT3M43S","url":"https://livhaibara.com/#first-snow","byArtist":{"@id":"https://livhaibara.com/#liv"}}},{"@type":"ListItem","position":3,"item":{"@type":"MusicRecording","name":"low battery","duration":"PT1M28S","url":"https://livhaibara.com/#low-battery","byArtist":{"@id":"https://livhaibara.com/#liv"}}},{"@type":"ListItem","position":4,"item":{"@type":"MusicRecording","name":"beyond","duration":"PT4M35S","url":"https://livhaibara.com/#beyond","byArtist":{"@id":"https://livhaibara.com/#liv"}}},{"@type":"ListItem","position":5,"item":{"@type":"MusicRecording","name":"halfmoon","duration":"PT3M12S","url":"https://livhaibara.com/#halfmoon","byArtist":{"@id":"https://livhaibara.com/#liv"}}}]}},{"@type":"VideoObject","name":"Liv Haibara – low battery","description":"Video for low battery by Liv Haibara.","thumbnailUrl":"https://livhaibara.com/img/dance.jpg","uploadDate":"2026-12-16","embedUrl":"https://www.youtube-nocookie.com/embed/roPny9lefkg","url":"https://www.youtube.com/watch?v=roPny9lefkg","creator":{"@id":"https://livhaibara.com/#liv"}},{"@type":"VideoObject","name":"Liv Haibara – first snow","description":"Music video for first snow by Liv Haibara.","thumbnailUrl":"https://i.ytimg.com/vi/mlbh4p1RkFc/maxresdefault.jpg","uploadDate":"2026-12-16","embedUrl":"https://www.youtube-nocookie.com/embed/mlbh4p1RkFc","url":"https://www.youtube.com/watch?v=mlbh4p1RkFc","creator":{"@id":"https://livhaibara.com/#liv"}}]}</script>
+<!--/seo:ld-->
 <style>
 @font-face{font-family:Kantor;src:url(fonts/Kantor.woff2) format("woff2");font-weight:400;font-display:swap}
 /* all fonts are served from this site, nothing is loaded from Google */
@@ -31,6 +34,8 @@
 @font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+/* visually hidden, still read by screen readers and crawlers */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 :root{color-scheme:light;--brand:Kantor,"Inter Tight",sans-serif;--bg:#ebe6e1;--ink:#161213;--mute:#6f6569;--red:#ba0b2f;--red2:#e0153f;--line:#1612131f;--glass:#ffffff8c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -218,7 +223,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
         <button id="next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6zm10-12h2v12h-2z"/></svg></button>
         <div class="vol"><button class="mute" id="mute" type="button" aria-label="Mute" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="muteI"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume" style="--p:80%"></div>
       </div>
-      <ul class="list" id="list"></ul>
+      <ul class="list" id="list"><!--seo:list--><li><button data-n="0"><span class="th"><i></i><span class="eq"><i></i><i></i><i></i></span></span><span class="t">lighthouse</span><span class="d" id="d0">3:43</span></button></li><li><button data-n="1"><span class="th"><i></i><span class="eq"><i></i><i></i><i></i></span></span><span class="t">first snow</span><span class="d" id="d1">3:43</span></button></li><li><button data-n="2"><span class="th"><i></i><span class="eq"><i></i><i></i><i></i></span></span><span class="t">low battery</span><span class="d" id="d2">1:28</span></button></li><li><button data-n="3"><span class="th"><i></i><span class="eq"><i></i><i></i><i></i></span></span><span class="t">beyond</span><span class="d" id="d3">4:35</span></button></li><li><button data-n="4"><span class="th"><i></i><span class="eq"><i></i><i></i><i></i></span></span><span class="t">halfmoon</span><span class="d" id="d4">3:12</span></button></li><!--/seo:list--></ul>
     </div>
   </div>
 </div></section>
@@ -268,12 +273,15 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
 .imp p{margin:0 0 6px;color:#3a3236}.imp p.small{font-size:13px;color:var(--mute);margin-top:10px}.imp a{color:inherit}.imp mark{background:#ba0b2f1f;color:var(--red);padding:0 4px;border-radius:4px}
 .imp .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;font-size:22px}.imp .x:hover{background:#16121310}
 </style>
+<!--seo:lyrics-->
+<div class="vh" id="lyrics"><h2>Lyrics</h2><h3>lighthouse</h3><p>(ahh)<br>Static on the shoreline, every signal gone<br>Typing out a lifeboat, deleting it till dawn<br>You were always somewhere past the edge of what I see<br>Waving in a language that was never made for me<br>And the dark keeps asking<br>Who&#x27;s gonna call me home<br>Watashi ga toudai ni naru<br>Iwa no ue, hitori moeru<br>Mawaru, mawaru<br>Yoru ga michi o shiru made<br>Dare mo mitsukete kurenai nara<br>Watashi ga hikari ni naru<br>(akari, akari)<br>Left my name in salt on every window of the train<br>Ghosted by the moon, lowkey ghosted by the rain<br>Every wave that broke me washed a little of the stone<br>Now the light gets out through every crack I&#x27;ve ever known<br>And the dark keeps asking<br>Who&#x27;s gonna call me home<br>Watashi ga toudai ni naru<br>Iwa no ue, hitori moeru<br>Mawaru, mawaru<br>Yoru ga michi o shiru made<br>Dare mo mitsukete kurenai nara<br>Watashi ga hikari ni naru<br>(akari, akari)<br>(akari)<br>Somewhere on a shore like mine<br>Someone sees a light and calls it a sign<br>(akari)<br>Watashi ga toudai ni naru<br>Hitoribocchi no tame ni moeru<br>Mawaru, mawaru<br>Yoru ga michi o shiru made<br>Dare mo kimi o mitsukenai nara<br>Watashi ga kimi no hikari ni naru<br>(akari)</p><h3>first snow</h3><p>Woke up and the world forgot its name<br>Every street a blank page, every rooftop the same<br>Breath like a ghost in the window light<br>One season ending, one starting overnight<br>Leave the footprints, let them fill<br>Nothing written, nothing still<br>So I&#x27;m dancing in the snow<br>Where the old me used to go<br>Every flake a soft new start<br>Landing where I fell apart<br>(hatsuyuki)<br>(hatsu-, hatsu-, hatsuyuki)<br>I was snow in a dome on a shelf<br>Shaken by hands, never fell by myself<br>Now the sky&#x27;s wide open and it&#x27;s finally coming down<br>No glass, no shelf, no pretty little town<br>New season, new era, unbothered and light<br>Lowkey I&#x27;ve been waiting all my life for tonight<br>So I&#x27;m dancing in the snow<br>Where the old me used to go<br>Every flake a soft new start<br>Landing where I fell apart<br>(hatsuyuki)<br>(hatsu-, hatsu-, hatsuyuki)<br>Hold still<br>Let it land<br>(hatsuyuki)<br>For once, it lands<br>So I&#x27;m dancing in the snow<br>(hatsu-, hatsu-, hatsuyuki)<br>Dancing in the snow<br>So I&#x27;m dancing in the snow<br>(hatsu-, hatsu-, hatsuyuki)<br>Dancing in the snow<br>(hatsuyuki)</p><h3>low battery</h3><p>I&#x27;m on one percent, still smiling on the lockscreen<br>Low power mode, low power mode<br>(daijōbu)<br>3:07, the ceiling&#x27;s my horizon<br>Even my own heart is leaving me on read<br>I&#x27;m on one percent, still smiling on the lockscreen<br>(daijōbu, daijōbu)<br>Calendar says &quot;touch grass&quot;, the rain says &quot;not today&quot;<br>Seventeen voice notes I leave unplayed<br>Everyone says &quot;you got this&quot;, nobody asks what &quot;this&quot; is<br>I&#x27;m on one per- one per- one percent<br>(dai- daijō-)<br>Maybe I&#x27;m not broken, maybe I just need a charge<br>Maybe &quot;I&#x27;m fine&quot; is a lie I can unlearn<br>Press play on the voice notes, let somebody in<br>One percent is still a place to begin<br>I&#x27;m on one percent<br>(daijōbu?)<br>I&#x27;m on one per-</p><h3>beyond</h3><p>Oil on my father&#x27;s hands, fire in my mother&#x27;s hair<br>Two words for every welcome, and none of them were mine<br>Maine pines in the winter, I was the color in the snow<br>Always at the doorway, never sure if I could stay<br>So I built my walls from silence<br>Called it safe, called it strong<br>But the cracks were letting light in<br>All along<br>Beyond the wall, there&#x27;s a garden growing<br>Hands in the dark that I couldn&#x27;t see<br>Beyond the fear of never belonging<br>Somebody saved a place for me<br>Beyond, beyond<br>You laughed about my jacket, said it made the evening bright<br>Sat with me on the tailgate till the morning broke the night<br>Never asked me where I&#x27;m from, only where I want to go<br>Funny how a stranger turns to home<br>So I built my walls from silence<br>Called it safe, called it strong<br>But the cracks were letting light in<br>All along<br>Beyond the wall, there&#x27;s a garden growing<br>Hands in the dark that I couldn&#x27;t see<br>Beyond the fear of never belonging<br>Somebody saved a place for me<br>Beyond, beyond<br>(koko ni iru)<br>I was half of everything<br>(koko ni iru)<br>Now I&#x27;m whole in someone&#x27;s eyes<br>Ash becomes the field<br>Where the wildflowers rise<br>(koko ni iru, koko ni iru)<br>Beyond the wall, we are the garden<br>Hands in the dark, now I can see<br>Beyond the fear of never belonging<br>There was always a place for me<br>Beyond, beyond<br>Beyond<br>(koko ni iru)</p><h3>halfmoon</h3><p>Left side says I&#x27;m too much<br>(hāfu)<br>Right side says not enough<br>(hāfu)<br>Born on a hyphen, raised on a seam<br>Fluent in silence on both sides of the screen<br>I&#x27;m a halfmoon, halfmoon<br>Showing you just what you want to see<br>Halfmoon, halfmoon<br>The dark side&#x27;s still me<br>The dark side&#x27;s still me<br>(the dark side&#x27;s still me)<br>Hāfu, hāfu, half of a whole<br>Hāfu, hāfu, nobody knows<br>Hāfu, hāfu, half of a whole<br>Hāfu, hāfu, nobody knows<br>&quot;Where are you from?&quot;<br>&quot;No, like, from-from?&quot;<br>(Here we go again)<br>Smile for the photo, they crop out half<br>But the drum in my chest doesn&#x27;t beat in halves<br>I&#x27;m a halfmoon, halfmoon<br>Showing you just what you want to see<br>Halfmoon, halfmoon<br>The dark side&#x27;s still me<br>(the dark side&#x27;s still me)<br>Hāfu, hāfu, half of a whole<br>Hāfu, hāfu, nobody knows<br>Hāfu, hāfu, half of a whole<br>Hāfu, hāfu, nobody knows<br>(sore! sore! ha!)<br>Half in the light<br>Half in the dark<br>Count me whole<br>Or don&#x27;t count me at all<br>I&#x27;m a halfmoon, halfmoon<br>Showing you just what you want to see<br>Halfmoon, halfmoon<br>The dark side&#x27;s still me<br>(the dark side&#x27;s still me)<br>(hāfu)</p></div>
+<!--/seo:lyrics-->
 <section class="bio" id="bio"><div class="wrap bgrid">
   <div class="btxt">
     <h2>Who is Liv?</h2>
-    <p>Liv Haibara has always been a little too loud for the room she was standing in. Too much for some, not enough for others. The girl in the doorway, never sure if she could stay. Music became the one place where she didn't have to choose a side.</p>
+    <p>Liv Haibara is a virtual singer-songwriter. She has always been a little too loud for the room she was standing in. Too much for some, not enough for others. The girl in the doorway, never sure if she could stay. Music became the one place where she didn't have to choose a side.</p>
     <p>She writes about the years nobody prepares you for: the first heartbreak, the first empty apartment, the nights running on one percent. Her songs don't pretend it gets easy. They float and drive at the same time, dark at the edges, always pulling toward the light.</p>
-    <p>In the end, it's all about growing up and finding out you were whole all along. Liv is a virtual artist: her voice, her face and her films are made with AI. What she sings about is real.</p>
+    <p>In the end, it's all about growing up and finding out you were whole all along. Her voice, her face and her films are made with AI. What she sings about is real.</p>
     <p class="k">Behind every dark wall hides a bright garden.</p>
     <div class="facts"><span>Virtual artist</span><span>Created with AI</span><span>Songs about growing up</span></div>
   </div>
@@ -323,14 +331,14 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
 {
 /* ===== Content ===== */
 const tracks=[ // empty src = demo sound
-  {t:"lighthouse",d:"3:43",src:"audio/lighthouse.mp3",img:"img/lighthouse.jpg",k:[196,246.9,293.7,392]},
-  {t:"first snow",d:"3:43",src:"audio/first_snow.mp3",img:"img/reach.jpg",k:[196,246.9,293.7,392]},
-  {t:"low battery",d:"1:28",src:"audio/low_battery.mp3",img:"img/dance.jpg",k:[174.6,220,261.6,349.2]},
-  {t:"beyond",d:"4:35",src:"audio/beyond.mp3",img:"img/studio.jpg",k:[220,277.2,329.6,415.3]},
-  {t:"halfmoon",d:"3:12",src:"audio/halfmoon.mp3",img:"img/garden.jpg",k:[220,277.2,329.6,415.3]}
+  {t:"lighthouse",d:"3:43",src:"audio/lighthouse.mp3",img:"img/lighthouse.jpg",alt:"Liv Haibara on the rocks in front of a lighthouse",k:[196,246.9,293.7,392]},
+  {t:"first snow",d:"3:43",src:"audio/first_snow.mp3",img:"img/reach.jpg",alt:"Liv Haibara reaching for the light in a bright studio",k:[196,246.9,293.7,392]},
+  {t:"low battery",d:"1:28",src:"audio/low_battery.mp3?v=2",img:"img/dance.jpg",alt:"Liv Haibara dancing in a blue spotlight",k:[174.6,220,261.6,349.2]},
+  {t:"beyond",d:"4:35",src:"audio/beyond.mp3?v=2",img:"img/studio.jpg",alt:"Liv Haibara standing in a misty white studio",k:[220,277.2,329.6,415.3]},
+  {t:"halfmoon",d:"3:12",src:"audio/halfmoon.mp3?v=2",img:"img/garden.jpg",alt:"Liv Haibara among wildflowers and string lights",k:[220,277.2,329.6,415.3]}
 ];
 const VIDEOS=[
-  {t:"low battery",yt:"roPny9lefkg",url:"https://www.youtube.com/watch?v=roPny9lefkg",ar:"16/9",cls:"wide",img:"img/dance.jpg",pos:"50% 12%"}
+  {t:"low battery",yt:"roPny9lefkg",url:"https://www.youtube.com/watch?v=roPny9lefkg",ar:"16/9",cls:"wide",img:"img/dance.jpg",alt:"Liv Haibara dancing in a blue spotlight",pos:"50% 12%"}
 ];
 const WORDS=["lighthouse","first snow","low battery","beyond","halfmoon"];
 
@@ -342,7 +350,7 @@ const row=WORDS.map(w=>`${w}<b>ハイバラ</b>`).join("");
 $("mq").innerHTML=`<span>${row}${row}</span><span>${row}${row}</span>`;
 
 /* videos */
-$("vids").innerHTML=VIDEOS.map((v,n)=>`<figure class="v ${v.cls}"><div class="clip" style="--ar:${v.ar}"><a class="poster" data-n="${n}" href="${v.url}" aria-label="Play the ${v.t} teaser"><img src="${v.img}" alt="" loading="lazy" style="object-position:${v.pos||"50% 50%"}"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a></div><figcaption><b>${v.t}</b><a href="${v.url}" target="_blank" rel="noopener">Teaser · YouTube ↗</a></figcaption></figure>`).join("");
+$("vids").innerHTML=VIDEOS.map((v,n)=>`<figure class="v ${v.cls}"><div class="clip" style="--ar:${v.ar}"><a class="poster" data-n="${n}" href="${v.url}" aria-label="Play the ${v.t} teaser"><img src="${v.img}" alt="${v.alt||""}" loading="lazy" style="object-position:${v.pos||"50% 50%"}"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a></div><figcaption><b>${v.t}</b><a href="${v.url}" target="_blank" rel="noopener">Teaser · YouTube ↗</a></figcaption></figure>`).join("");
 $("vids").onclick=e=>{
   const a=e.target.closest(".poster");if(!a||!EMBED)return;
   e.preventDefault();audio.pause();const v=VIDEOS[+a.dataset.n];
@@ -350,7 +358,7 @@ $("vids").onclick=e=>{
 };
 
 /* hero strip */
-$("strip").innerHTML=[0,1,4].map(n=>`<button data-play="${n}" aria-label="Play ${tracks[n].t}"><img src="${tracks[n].img}" alt=""><span>${tracks[n].t}</span></button>`).join("");
+$("strip").innerHTML=[0,1,4].map(n=>`<button data-play="${n}" aria-label="Play ${tracks[n].t}"><img src="${tracks[n].img}" alt="${tracks[n].alt||""}"><span>${tracks[n].t}</span></button>`).join("");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;load(+b.dataset.play,true);$("songs").scrollIntoView({behavior:"smooth"})});
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -506,7 +514,8 @@ addEventListener("hashchange",()=>{const n=tracks.findIndex(x=>slug(x.t)===locat
 /* ===== Shader background: flowing smoke in black and brand red, reacts to music + pointer ===== */
 /* who is liv: two columns of photos and short films, drifting at different speeds */
 const LIB=["v:gold","m-window","m-chain","v:portrait","m-ferry-apple","m-dj","m-konbini","m-mirror","v:coat","m-taxi","m-ramen","m-parking","m-clapper"];
-const fig=p=>p.startsWith("v:")?`<figure><video src="video/${p.slice(2)}.mp4" poster="video/${p.slice(2)}.jpg" muted loop playsinline autoplay preload="none" aria-hidden="true"></video></figure>`:`<figure><img src="img/${p}.jpg" alt="Liv Haibara" loading="lazy"></figure>`;
+const ALT={"m-window": "Liv Haibara looking out of a window", "m-chain": "Liv Haibara biting a silver chain", "m-ferry-apple": "Liv Haibara eating an apple on a ferry", "m-dj": "Liv Haibara laughing behind the DJ decks", "m-konbini": "Liv Haibara in front of a convenience store at night", "m-mirror": "Liv Haibara in a long black coat on the street", "m-taxi": "Liv Haibara laughing in the back of a car", "m-ramen": "Liv Haibara with pigtails in a ramen bar", "m-parking": "Liv Haibara crouching in a parking garage", "m-clapper": "Liv Haibara holding a film clapper on set"};
+const fig=p=>p.startsWith("v:")?`<figure><video src="video/${p.slice(2)}.mp4" poster="video/${p.slice(2)}.jpg" muted loop playsinline autoplay preload="none" aria-hidden="true"></video></figure>`:`<figure><img src="img/${p}.jpg" alt="${ALT[p]||"Liv Haibara"}" loading="lazy"></figure>`;
 $("colA").innerHTML=LIB.filter((_,i)=>i%2==0).map(fig).join("");$("colB").innerHTML=LIB.filter((_,i)=>i%2).map(fig).join("");
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(e.isIntersecting){e.target.classList.add("in");v&&v.play().catch(()=>{})}else v&&v.pause()}),{rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll(".lib figure").forEach(f=>io.observe(f));

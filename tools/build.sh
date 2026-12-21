@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 SITE="https://livhaibara.com"
 rm -rf dist && mkdir -p dist
-cp index.html dist/
+cp index.html sitemap.xml llms.txt dist/
 cp -r img video fonts audio brand dist/
 rm -f dist/brand/overview.png dist/brand/favicon-a* dist/brand/favicon-c* dist/brand/og-b.jpg dist/brand/og-c.jpg
 
@@ -31,7 +31,8 @@ if [ "$BRANCH" != "main" ]; then
   printf "User-agent: *\nDisallow: /\n" > dist/robots.txt
   sed -i 's#<meta name="description"#<meta name="robots" content="noindex, nofollow">\n<meta name="description"#' dist/index.html
 else
-  printf "User-agent: *\nAllow: /\n" > dist/robots.txt
+  # search engines and AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended …) are all welcome
+  printf "User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n" > dist/robots.txt
 fi
 echo "built dist/ for branch ${BRANCH}"
 du -sh dist
