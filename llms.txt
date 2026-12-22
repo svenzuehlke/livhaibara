@@ -19,15 +19,17 @@ Liv Haibara is a virtual artist: vocals, visuals and videos are made with ai, th
 - [first snow](https://www.youtube.com/watch?v=mlbh4p1RkFc): Music video for first snow by Liv Haibara.
 - [lighthouse (music video)](https://www.youtube.com/watch?v=7mJeiP_wJI0): Music video for lighthouse by Liv Haibara.
 
-## How Liv was made
+## How Liv came alive
 
 Liv Haibara is a project about blurring the line between the real and the artificial world. she isn't quite real and isn't quite fake, and that tension is the same one running through her story: growing up, not belonging, putting yourself back together.
 
-01. inspiration: it starts with moodboards: film stills, fashion, places, light. a mix of japanese and western culture, tokyo streets and northern coastlines, quiet japanese aesthetics and western pop and fashion, two worlds she never fully belongs to.
-02. images: those references are turned into Liv with seedream 5.5. faces, outfits, hair and places stay consistent across scenes, built up with character sheets for her face, hands and feet.
-03. motion: the images come to life in two ways: → one continuous 45-second take generated with happy wan, then re-synced shot by shot with seedance 2.5 and higgsfield lipsync → or scene by scene, built directly in seedance 2.5 to the music
-04. edit: the cut is made in adobe premiere with claude connected directly to the timeline: clips placed on the beat, lipsync aligned to the vocals, story and pacing shaped to the song.
-05. music: every song and every frame is created with ai and directed by a human.
+every song begins with moodboards: film stills, fashion, places, light. a mix of japanese and western culture, tokyo streets and northern coastlines, quiet japanese aesthetics and western pop and fashion, two worlds she never fully belongs to. from there Liv takes shape in seedream 5.5, her face, hands, hair and outfits held together across every scene by character sheets.
+
+then she starts to move. sometimes in one continuous 45-second take made with happy wan and re-synced shot by shot with seedance 2.5 and higgsfield lipsync, sometimes scene by scene in seedance 2.5, built straight to the music. the cut happens in adobe premiere with claude connected to the timeline: clips on the beat, lips on the vocals, the story shaped to the song.
+
+every song and every frame is created with ai and directed by a human.
+
+real inspiration. artificial body. a story somewhere in between.
 
 ## Profiles
 

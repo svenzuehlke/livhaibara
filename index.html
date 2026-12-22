@@ -309,47 +309,36 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
 </div></section>
 
 <style>
-/* how Liv was made: folded away like an FAQ entry; the text is in the page, so search engines and AI crawlers still read it */
+/* how Liv came alive: folded away like an FAQ entry; the text is in the page, so search engines and AI crawlers still read it */
 .how{border-top:1px solid var(--line);padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(36px,5vw,60px)}
-.hd summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer}
+.hd summary{list-style:none;display:flex;align-items:center;gap:18px;cursor:pointer;width:max-content;max-width:100%}
 .hd summary::-webkit-details-marker{display:none}
-.how h2{font-size:clamp(34px,4.6vw,60px);line-height:.9;margin:0}
+.how h2{font-size:clamp(34px,4.6vw,60px);line-height:.9;margin:0;transition:color .25s}
 .how h2 .st{color:var(--red);font-family:"Inter Tight",sans-serif;font-size:.4em;vertical-align:top;margin-left:.1em}
-.hd .pl{flex:none;position:relative;width:clamp(44px,4vw,56px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);transition:background .25s,border-color .25s,transform .4s}
-.hd .pl::before,.hd .pl::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;border-radius:2px;background:var(--ink);transition:transform .4s,background .25s}
+.hd summary:hover h2{color:var(--red)}
+/* a small, quiet plus that turns into a minus */
+.hd .pl{flex:none;position:relative;width:14px;height:14px;opacity:.55;transition:opacity .25s}
+.hd .pl::before,.hd .pl::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.5px;margin-top:-.75px;background:var(--ink);transition:transform .4s}
 .hd .pl::after{transform:rotate(90deg)}
-.hd summary:hover .pl{background:var(--red);border-color:var(--red)}.hd summary:hover .pl::before,.hd summary:hover .pl::after{background:#fff}
-.hd[open] .pl{transform:rotate(45deg)}
+.hd summary:hover .pl{opacity:1}
+.hd[open] .pl::after{transform:rotate(0deg)}
 .hd::details-content{block-size:0;overflow:hidden;transition:block-size .5s,content-visibility .5s allow-discrete}
 .hd[open]::details-content{block-size:auto}
 :root{interpolate-size:allow-keywords}
-.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px);align-items:start;padding-top:clamp(28px,4vw,48px)}
-.htxt p{font-size:clamp(17px,1.5vw,20px);line-height:1.6;margin:0 0 16px;max-width:560px;color:#2b2326}
-.htxt p.k{color:var(--red);font-family:var(--brand);font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin-top:26px}
-.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.steps li{display:grid;grid-template-columns:clamp(48px,5vw,72px) minmax(0,1fr);gap:12px;padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid var(--line)}
-.steps .no{font-family:var(--brand);color:var(--red);font-size:clamp(22px,2vw,28px);line-height:1}
-.steps h3{font-size:clamp(26px,2.4vw,34px);margin:0 0 8px}
-.steps p{margin:0;font-size:16px;line-height:1.65;color:#4a4044}
-.steps .ar{display:block;margin-top:6px}
-@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.htxt{max-width:720px;padding-top:clamp(24px,3vw,36px)}
+.htxt p{font-size:clamp(17px,1.5vw,20px);line-height:1.7;margin:0 0 18px;color:#2b2326}
+.htxt p.k{color:var(--red);font-family:var(--brand);font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin-top:28px}
 </style>
 <section class="how" id="how"><div class="wrap">
   <details class="hd">
-    <summary><h2>how Liv was <span style="white-space:nowrap">made<span class="st" aria-hidden="true">✦</span></span></h2><span class="pl" aria-hidden="true"></span></summary>
-    <div class="hgrid">
-  <div class="htxt">
-    <p>Liv Haibara is a project about blurring the line between the real and the artificial world. she isn't quite real and isn't quite fake, and that tension is the same one running through her story: growing up, not belonging, putting yourself back together.</p>
-    <p class="k">real inspiration. artificial body. a story somewhere in between.</p>
-  </div>
-  <ol class="steps">
-    <li><span class="no">01</span><div><h3>inspiration</h3><p>it starts with moodboards: film stills, fashion, places, light. a mix of japanese and western culture, tokyo streets and northern coastlines, quiet japanese aesthetics and western pop and fashion, two worlds she never fully belongs to.</p></div></li>
-    <li><span class="no">02</span><div><h3>images</h3><p>those references are turned into Liv with seedream 5.5. faces, outfits, hair and places stay consistent across scenes, built up with character sheets for her face, hands and feet.</p></div></li>
-    <li><span class="no">03</span><div><h3>motion</h3><p>the images come to life in two ways:<span class="ar">→ one continuous 45-second take generated with happy wan, then re-synced shot by shot with seedance 2.5 and higgsfield lipsync</span><span class="ar">→ or scene by scene, built directly in seedance 2.5 to the music</span></p></div></li>
-    <li><span class="no">04</span><div><h3>edit</h3><p>the cut is made in adobe premiere with claude connected directly to the timeline: clips placed on the beat, lipsync aligned to the vocals, story and pacing shaped to the song.</p></div></li>
-    <li><span class="no">05</span><div><h3>music</h3><p>every song and every frame is created with ai and directed by a human.</p></div></li>
-  </ol>
-</div>
+    <summary><h2>how Liv came <span style="white-space:nowrap">alive<span class="st" aria-hidden="true">✦</span></span></h2><span class="pl" aria-hidden="true"></span></summary>
+    <div class="htxt">
+      <p>Liv Haibara is a project about blurring the line between the real and the artificial world. she isn't quite real and isn't quite fake, and that tension is the same one running through her story: growing up, not belonging, putting yourself back together.</p>
+      <p>every song begins with moodboards: film stills, fashion, places, light. a mix of japanese and western culture, tokyo streets and northern coastlines, quiet japanese aesthetics and western pop and fashion, two worlds she never fully belongs to. from there Liv takes shape in seedream 5.5, her face, hands, hair and outfits held together across every scene by character sheets.</p>
+      <p>then she starts to move. sometimes in one continuous 45-second take made with happy wan and re-synced shot by shot with seedance 2.5 and higgsfield lipsync, sometimes scene by scene in seedance 2.5, built straight to the music. the cut happens in adobe premiere with claude connected to the timeline: clips on the beat, lips on the vocals, the story shaped to the song.</p>
+      <p>every song and every frame is created with ai and directed by a human.</p>
+      <p class="k">real inspiration. artificial body. a story somewhere in between.</p>
+    </div>
   </details>
 </div></section>
 <section class="social"><div class="wrap">

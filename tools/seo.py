@@ -89,13 +89,11 @@ llms = ["# Liv Haibara", "", "> " + DESC, "",
 llms += ["- [%s](%s#%s): song by Liv Haibara, %s, with synced lyrics on the website" % (t["t"], SITE, slug(t["t"]), t["d"]) for t in tracks]
 llms += ["", "## Videos", ""]
 llms += ["- [%s](https://www.youtube.com/watch?v=%s): %s" % (title, yt, desc) for yt, title, desc, _, _ in VIDEOS]
-# the "how Liv was made" section of the page, as plain text
+# the "how Liv came alive" section of the page, as plain text
 how = re.search(r'<section class="how".*?</section>', s, re.S).group(0)
-steps = re.findall(r'<span class="no">(\d+)</span><div><h3>(.*?)</h3><p>(.*?)</p>', how, re.S)
-intro = re.sub(r"<[^>]+>", "", re.search(r'<div class="htxt">.*?<p>(.*?)</p>', how, re.S).group(1))
-llms += ["", "## How Liv was made", "", intro, ""]
-llms += ["%s. %s: %s" % (n, h, html.unescape(re.sub(r"<[^>]+>", " ", p)).replace("  ", " ").strip()) for n, h, p in steps]
-llms += ["", "## Profiles", "", "- [YouTube](%s): music videos and songs" % SAME_AS[0], "- [Instagram](%s): @livhaibara" % SAME_AS[1],
+paras = [html.unescape(re.sub(r"<[^>]+>", "", p)).strip() for p in re.findall(r'<p(?: class="k")?>(.*?)</p>', how, re.S)]
+llms += ["", "## How Liv came alive", ""] + [x for p in paras for x in (p, "")]
+llms += ["## Profiles", "", "- [YouTube](%s): music videos and songs" % SAME_AS[0], "- [Instagram](%s): @livhaibara" % SAME_AS[1],
          "", "## Contact", "", "- hello@livhaibara.com", ""]
 (ROOT / "llms.txt").write_text("\n".join(llms), encoding="utf8")
 print("ok:", [t["t"] for t in tracks])
