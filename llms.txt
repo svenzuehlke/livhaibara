@@ -1,8 +1,8 @@
 # Liv Haibara
 
-> Liv Haibara is a virtual singer-songwriter whose voice, look and music videos are created with AI. Her songs are about growing up, falling apart and getting back up.
+> Liv Haibara is a virtual singer-songwriter whose voice, look and music videos are created with ai. her songs are about growing up, falling apart and getting back up.
 
-Liv Haibara is a virtual artist: vocals, visuals and videos are made with AI, the stories she sings about are human. Official website: https://livhaibara.com/
+Liv Haibara is a virtual artist: vocals, visuals and videos are made with ai, the stories she sings about are human. Official website: https://livhaibara.com/
 
 ## Songs
 
@@ -18,6 +18,16 @@ Liv Haibara is a virtual artist: vocals, visuals and videos are made with AI, th
 - [lighthouse (dance version)](https://www.youtube.com/watch?v=BuKVDAEpF24): Dance version of lighthouse by Liv Haibara.
 - [first snow](https://www.youtube.com/watch?v=mlbh4p1RkFc): Music video for first snow by Liv Haibara.
 - [lighthouse (music video)](https://www.youtube.com/watch?v=7mJeiP_wJI0): Music video for lighthouse by Liv Haibara.
+
+## How Liv was made
+
+Liv Haibara is a project about blurring the line between the real and the artificial world. she isn't quite real and isn't quite fake, and that tension is the same one running through her story: growing up, not belonging, putting yourself back together.
+
+01. inspiration: it starts with moodboards: film stills, fashion, places, light. a mix of japanese and western culture, tokyo streets and northern coastlines, quiet japanese aesthetics and western pop and fashion, two worlds she never fully belongs to.
+02. images: those references are turned into Liv with seedream 5.5. faces, outfits, hair and places stay consistent across scenes, built up with character sheets for her face, hands and feet.
+03. motion: the images come to life in two ways: → one continuous 45-second take generated with happy wan, then re-synced shot by shot with seedance 2.5 and higgsfield lipsync → or scene by scene, built directly in seedance 2.5 to the music
+04. edit: the cut is made in adobe premiere with claude connected directly to the timeline: clips placed on the beat, lipsync aligned to the vocals, story and pacing shaped to the song.
+05. music: every song and every frame is created with ai and directed by a human.
 
 ## Profiles
 

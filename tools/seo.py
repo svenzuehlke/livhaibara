@@ -18,8 +18,8 @@ SITE = "https://livhaibara.com/"
 INDEX = ROOT / "index.html"
 s = INDEX.read_text(encoding="utf8")
 
-DESC = ("Liv Haibara is a virtual singer-songwriter whose voice, look and music videos are created with AI. "
-        "Her songs are about growing up, falling apart and getting back up.")
+DESC = ("Liv Haibara is a virtual singer-songwriter whose voice, look and music videos are created with ai. "
+        "her songs are about growing up, falling apart and getting back up.")
 SAME_AS = ["https://www.youtube.com/@LivHaibara", "https://instagram.com/livhaibara"]
 # YouTube videos linked from the page: id, title, description, thumbnail, upload date
 VIDEOS = [
@@ -84,11 +84,17 @@ INDEX.write_text(s, encoding="utf8")
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     "  <url><loc>%s</loc></url>\n</urlset>\n" % SITE, encoding="utf8")
 llms = ["# Liv Haibara", "", "> " + DESC, "",
-        "Liv Haibara is a virtual artist: vocals, visuals and videos are made with AI, the stories she sings about are human. "
+        "Liv Haibara is a virtual artist: vocals, visuals and videos are made with ai, the stories she sings about are human. "
         "Official website: %s" % SITE, "", "## Songs", ""]
 llms += ["- [%s](%s#%s): song by Liv Haibara, %s, with synced lyrics on the website" % (t["t"], SITE, slug(t["t"]), t["d"]) for t in tracks]
 llms += ["", "## Videos", ""]
 llms += ["- [%s](https://www.youtube.com/watch?v=%s): %s" % (title, yt, desc) for yt, title, desc, _, _ in VIDEOS]
+# the "how Liv was made" section of the page, as plain text
+how = re.search(r'<section class="how".*?</section>', s, re.S).group(0)
+steps = re.findall(r'<span class="no">(\d+)</span><div><h3>(.*?)</h3><p>(.*?)</p>', how, re.S)
+intro = re.sub(r"<[^>]+>", "", re.search(r'<div class="htxt">.*?<p>(.*?)</p>', how, re.S).group(1))
+llms += ["", "## How Liv was made", "", intro, ""]
+llms += ["%s. %s: %s" % (n, h, html.unescape(re.sub(r"<[^>]+>", " ", p)).replace("  ", " ").strip()) for n, h, p in steps]
 llms += ["", "## Profiles", "", "- [YouTube](%s): music videos and songs" % SAME_AS[0], "- [Instagram](%s): @livhaibara" % SAME_AS[1],
          "", "## Contact", "", "- hello@livhaibara.com", ""]
 (ROOT / "llms.txt").write_text("\n".join(llms), encoding="utf8")
