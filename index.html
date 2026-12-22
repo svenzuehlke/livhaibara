@@ -309,29 +309,26 @@ footer button{font-size:14px;color:#ffffffa0;text-decoration:underline;text-unde
 </div></section>
 
 <style>
-/* how Liv came alive: folded away like an FAQ entry; the text is in the page, so search engines and AI crawlers still read it */
-.how{border-top:1px solid var(--line);padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(36px,5vw,60px)}
-.hd summary{list-style:none;display:flex;align-items:center;gap:18px;cursor:pointer;width:max-content;max-width:100%}
+/* how Liv came alive: a quiet FAQ box; the text is in the page, so search engines and AI crawlers still read it */
+.how{padding-top:0;padding-bottom:clamp(56px,7vw,90px)}
+.hd{max-width:860px;background:#ffffff8c;border:1px solid var(--line);border-radius:16px;transition:background .25s}
+.hd:hover,.hd[open]{background:#ffffffb8}
+.hd summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;cursor:pointer}
 .hd summary::-webkit-details-marker{display:none}
-.how h2{font-size:clamp(34px,4.6vw,60px);line-height:.9;margin:0;transition:color .25s}
-.how h2 .st{color:var(--red);font-family:"Inter Tight",sans-serif;font-size:.4em;vertical-align:top;margin-left:.1em}
-.hd summary:hover h2{color:var(--red)}
-/* a small, quiet plus that turns into a minus */
-.hd .pl{flex:none;position:relative;width:14px;height:14px;opacity:.55;transition:opacity .25s}
-.hd .pl::before,.hd .pl::after{content:"";position:absolute;left:0;top:50%;width:14px;height:1.5px;margin-top:-.75px;background:var(--ink);transition:transform .4s}
-.hd .pl::after{transform:rotate(90deg)}
-.hd summary:hover .pl{opacity:1}
-.hd[open] .pl::after{transform:rotate(0deg)}
-.hd::details-content{block-size:0;overflow:hidden;transition:block-size .5s,content-visibility .5s allow-discrete}
+.how h2{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:18px;line-height:1.3;letter-spacing:0;margin:0}
+.how h2 .st{color:var(--red);font-size:.8em}
+.hd .cv{flex:none;color:var(--ink);transition:transform .35s}
+.hd[open] .cv{transform:rotate(180deg)}
+.hd::details-content{block-size:0;overflow:hidden;transition:block-size .45s,content-visibility .45s allow-discrete}
 .hd[open]::details-content{block-size:auto}
 :root{interpolate-size:allow-keywords}
-.htxt{max-width:720px;padding-top:clamp(24px,3vw,36px)}
-.htxt p{font-size:clamp(17px,1.5vw,20px);line-height:1.7;margin:0 0 18px;color:#2b2326}
-.htxt p.k{color:var(--red);font-family:var(--brand);font-size:clamp(26px,2.6vw,36px);line-height:1.1;margin-top:28px}
+.htxt{padding:0 26px 24px}
+.htxt p{font-size:16px;line-height:1.7;margin:0 0 14px;color:#3a3135}
+.htxt p.k{color:var(--red);font-style:italic;margin:18px 0 0}
 </style>
 <section class="how" id="how"><div class="wrap">
   <details class="hd">
-    <summary><h2>how Liv came <span style="white-space:nowrap">alive<span class="st" aria-hidden="true">✦</span></span></h2><span class="pl" aria-hidden="true"></span></summary>
+    <summary><h2>how Liv came alive <span class="st" aria-hidden="true">✦</span></h2><svg class="cv" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="htxt">
       <p>Liv Haibara is a project about blurring the line between the real and the artificial world. she isn't quite real and isn't quite fake, and that tension is the same one running through her story: growing up, not belonging, putting yourself back together.</p>
       <p>every song begins with moodboards: film stills, fashion, places, light. a mix of japanese and western culture, tokyo streets and northern coastlines, quiet japanese aesthetics and western pop and fashion, two worlds she never fully belongs to. from there Liv takes shape in seedream 5.5, her face, hands, hair and outfits held together across every scene by character sheets.</p>
