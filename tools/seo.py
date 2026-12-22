@@ -24,8 +24,9 @@ SAME_AS = ["https://www.youtube.com/@LivHaibara", "https://instagram.com/livhaib
 # YouTube videos linked from the page: id, title, description, thumbnail, upload date
 VIDEOS = [
     ("roPny9lefkg", "low battery", "Video for low battery by Liv Haibara.", SITE + "img/dance.jpg", "2026-12-16"),
-    ("mlbh4p1RkFc", "first snow", "Music video for first snow by Liv Haibara.",
-     "https://i.ytimg.com/vi/mlbh4p1RkFc/maxresdefault.jpg", "2026-12-16"),
+    ("BuKVDAEpF24", "lighthouse (dance version)", "Dance version of lighthouse by Liv Haibara.", SITE + "img/v-pier-dance.jpg", "2026-12-21"),
+    ("mlbh4p1RkFc", "first snow", "Music video for first snow by Liv Haibara.", SITE + "img/first-snow.jpg", "2026-12-16"),
+    ("7mJeiP_wJI0", "lighthouse (music video)", "Music video for lighthouse by Liv Haibara.", SITE + "img/v-lighthouse.jpg", "2026-12-21"),
 ]
 
 # ---- read songs and lyrics from the page
