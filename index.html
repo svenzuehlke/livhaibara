@@ -128,7 +128,24 @@ section{padding:clamp(70px,10vw,130px) 0}
 .head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
 .head h2{font-size:clamp(44px,6.5vw,84px)}
 .head p{color:var(--mute);margin:0;max-width:420px}
-.vids{max-width:1040px;margin:0 auto}
+/* video carousel: the active video sits in the middle, the neighbours peek in, it loops endlessly */
+#videos{overflow-x:clip}
+.vids{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;--sw:min(860px,72vw);--gap:28px}
+@media(max-width:700px){.vids{--sw:78vw;--gap:10px}}
+.vids .v{position:absolute;left:50%;top:0;width:var(--sw);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s}
+.vids .v.jump{transition:none}
+.vids .v:not(.on) .clip{cursor:pointer}
+.vids .v:not(.on) .poster{pointer-events:none}
+.vids .v:not(.on) .play{opacity:0}
+.vids .v figcaption{justify-content:center;opacity:0;transition:opacity .4s}
+.vids .v.on figcaption{opacity:1}
+.vnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px}
+.vnav .dt{display:flex;gap:8px}
+.vnav .dt button{width:22px;height:3px;padding:0;border:0;border-radius:2px;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
+.vnav .dt button.on{width:36px;background:var(--red)}
+.vnav .ar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
+.vnav .ar:hover{background:var(--red);border-color:var(--red);color:#fff}
+.vall{display:flex;justify-content:center;margin-top:18px}.vall a{text-decoration:none}
 .v{margin:0}
 .v figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
 .v figcaption b{font-family:var(--brand);font-weight:400;font-size:clamp(24px,2.6vw,32px)}
@@ -145,6 +162,8 @@ section{padding:clamp(70px,10vw,130px) 0}
 <section id="videos"><div class="wrap">
   <div class="head"><h2>Videos</h2><p>Short films from Liv's world. More are on the way.</p></div>
   <div class="vids" id="vids"></div>
+  <div class="vnav"><button class="ar" id="vPrev" type="button" aria-label="Previous video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><div class="dt" id="vDots"></div><button class="ar" id="vNext" type="button" aria-label="Next video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="vall"><a class="share" href="https://www.youtube.com/@LivHaibara" target="_blank" rel="noopener">Watch all on YouTube <span aria-hidden="true">↗</span></a></div>
 </div></section>
 
 
@@ -337,9 +356,13 @@ const tracks=[ // empty src = demo sound
   {t:"beyond",d:"4:35",src:"audio/beyond.mp3?v=2",img:"img/studio.jpg",alt:"Liv Haibara standing in a misty white studio",k:[220,277.2,329.6,415.3]},
   {t:"halfmoon",d:"3:12",src:"audio/halfmoon.mp3?v=2",img:"img/garden.jpg",alt:"Liv Haibara among wildflowers and string lights",k:[220,277.2,329.6,415.3]}
 ];
-const VIDEOS=[
-  {t:"low battery",yt:"roPny9lefkg",url:"https://www.youtube.com/watch?v=roPny9lefkg",ar:"16/9",cls:"wide",img:"img/dance.jpg",alt:"Liv Haibara dancing in a blue spotlight",pos:"50% 12%"}
+const VIDEOS=[ // own stills instead of YouTube thumbnails; the player only loads on click
+  {t:"low battery",yt:"roPny9lefkg",img:"img/dance.jpg",alt:"Liv Haibara dancing in a blue spotlight",pos:"50% 12%"},
+  {t:"first snow",yt:"mlbh4p1RkFc",img:"img/reach.jpg",alt:"Liv Haibara reaching for the light in a bright studio"},
+  {t:"video 3",yt:"BuKVDAEpF24",img:"img/studio.jpg",alt:"Liv Haibara standing in a misty white studio"},
+  {t:"video 4",yt:"7mJeiP_wJI0",img:"img/garden.jpg",alt:"Liv Haibara among wildflowers and string lights"}
 ];
+const CHANNEL="https://www.youtube.com/@LivHaibara";
 const WORDS=["lighthouse","first snow","low battery","beyond","halfmoon"];
 
 const $=id=>document.getElementById(id);
@@ -350,12 +373,48 @@ const row=WORDS.map(w=>`${w}<b>ハイバラ</b>`).join("");
 $("mq").innerHTML=`<span>${row}${row}</span><span>${row}${row}</span>`;
 
 /* videos */
-$("vids").innerHTML=VIDEOS.map((v,n)=>`<figure class="v ${v.cls}"><div class="clip" style="--ar:${v.ar}"><a class="poster" data-n="${n}" href="${v.url}" aria-label="Play the ${v.t} teaser"><img src="${v.img}" alt="${v.alt||""}" loading="lazy" style="object-position:${v.pos||"50% 50%"}"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a></div><figcaption><b>${v.t}</b><a href="${v.url}" target="_blank" rel="noopener">Teaser · YouTube ↗</a></figcaption></figure>`).join("");
+const poster=(v,n)=>`<a class="poster" data-n="${n}" href="https://www.youtube.com/watch?v=${v.yt}" aria-label="Play ${v.t}"><img src="${v.img}" alt="${v.alt||""}" loading="lazy" style="object-position:${v.pos||"50% 50%"}"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></a>`;
+$("vids").innerHTML=VIDEOS.map((v,n)=>`<figure class="v" data-n="${n}"><div class="clip" style="--ar:16/9">${poster(v,n)}</div><figcaption><b>${v.t}</b></figcaption></figure>`).join("");
+$("vDots").innerHTML=VIDEOS.map((v,n)=>`<button type="button" data-n="${n}" aria-label="Show ${v.t}"></button>`).join("");
+let vCur=0,vDrag=0;const vEls=[...$("vids").children],vD=new Array(VIDEOS.length).fill(0);
+function vLayout(){
+  const N=VIDEOS.length,el=vEls[0],sw=el.offsetWidth,gap=parseFloat(getComputedStyle($("vids")).getPropertyValue("--gap"))||28;
+  $("vids").style.height=el.offsetHeight+"px";
+  vEls.forEach((f,n)=>{
+    let d=((n-vCur)%N+N)%N;if(d>N/2)d-=N;          /* shortest way round the loop */
+    f.classList.toggle("jump",Math.abs(d-vD[n])>1.5);vD[n]=d;  /* wrapping from one end to the other happens unseen */
+    const x=d*(sw+gap)+vDrag;
+    f.style.transform=`translateX(calc(-50% + ${x}px)) scale(${d?.86:1})`;
+    f.style.opacity=Math.abs(d)>1?0:d?.45:1;f.style.zIndex=d?1:2;f.classList.toggle("on",!d);
+    f.setAttribute("aria-hidden",d?"true":"false");
+  });
+  [...$("vDots").children].forEach((b,n)=>b.classList.toggle("on",n===vCur));
+}
+function vGo(n){
+  const N=VIDEOS.length;n=(n%N+N)%N;if(n===vCur)return;
+  /* a running video stops when it leaves the middle */
+  const old=vEls[vCur].querySelector(".clip");if(old.querySelector("iframe"))old.innerHTML=poster(VIDEOS[vCur],vCur);
+  vCur=n;vLayout();
+}
+$("vPrev").onclick=()=>vGo(vCur-1);$("vNext").onclick=()=>vGo(vCur+1);
+$("vDots").onclick=e=>{const b=e.target.closest("button");if(b)vGo(+b.dataset.n)};
+$("vids").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")vGo(vCur-1);if(e.key==="ArrowRight")vGo(vCur+1)});
+/* swipe / drag */
+let vX=null,vMoved=false;
+$("vids").addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button)return;vX=e.clientX;vMoved=false});
+addEventListener("pointermove",e=>{if(vX===null)return;const dx=e.clientX-vX;if(Math.abs(dx)>6){vMoved=true;vDrag=dx;vEls.forEach(f=>f.style.transition="none");vLayout()}});
+addEventListener("pointerup",e=>{if(vX===null)return;const dx=e.clientX-vX;vX=null;vEls.forEach(f=>f.style.transition="");vDrag=0;
+  if(vMoved&&Math.abs(dx)>50)vGo(vCur+(dx<0?1:-1));else vLayout()});
 $("vids").onclick=e=>{
+  if(vMoved){e.preventDefault();vMoved=false;return}
+  const f=e.target.closest(".v");if(!f)return;
+  if(+f.dataset.n!==vCur){e.preventDefault();vGo(+f.dataset.n);return}   /* a side video comes to the middle first */
   const a=e.target.closest(".poster");if(!a||!EMBED)return;
-  e.preventDefault();audio.pause();const v=VIDEOS[+a.dataset.n];
-  a.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title="${v.t} teaser"></iframe>`;
+  e.preventDefault();audio.pause();const v=VIDEOS[vCur];
+  a.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title="${v.t}"></iframe>`;
 };
+addEventListener("resize",vLayout);vLayout();
+document.fonts&&document.fonts.ready.then(vLayout);
 
 /* hero strip */
 $("strip").innerHTML=[0,1,4].map(n=>`<button data-play="${n}" aria-label="Play ${tracks[n].t}"><img src="${tracks[n].img}" alt="${tracks[n].alt||""}"><span>${tracks[n].t}</span></button>`).join("");
