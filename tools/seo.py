@@ -23,6 +23,7 @@ DESC = ("Liv Haibara is a virtual singer-songwriter whose voice, look and music 
 SAME_AS = ["https://www.youtube.com/@LivHaibara", "https://instagram.com/livhaibara", "https://open.spotify.com/artist/2YwkUSfIEphwkiw4DEV4Xy", "https://music.apple.com/us/artist/liv-haibara/6850327063", "https://music.amazon.de/artists/B0HX69C6KT/liv-haibara", "https://link.deezer.com/s/35kJtyClgADqCu5Z0cODc", "https://music.youtube.com/channel/UCyN1_lPSwvFYfKbuVHLG92g"]
 # YouTube videos linked from the page: id, title, description, thumbnail, upload date
 VIDEOS = [
+    ("5grffrXqHL8", "kitsune", "Video for kitsune by Liv Haibara.", SITE + "img/v-kitsune.jpg", "2026-12-25"),
     ("roPny9lefkg", "low battery", "Video for low battery by Liv Haibara.", SITE + "img/dance.jpg", "2026-12-16"),
     ("BuKVDAEpF24", "lighthouse (dance version)", "Dance version of lighthouse by Liv Haibara.", SITE + "img/v-pier-dance.jpg", "2026-12-21"),
     ("mlbh4p1RkFc", "first snow", "Music video for first snow by Liv Haibara.", SITE + "img/first-snow.jpg", "2026-12-16"),
