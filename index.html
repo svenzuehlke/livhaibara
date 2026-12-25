@@ -114,7 +114,7 @@ body.np-on .hero .tag{opacity:0}
     <div class="hrow">
       <div><p class="intro">songs for anyone who ever felt a little lost. Liv sings about growing up, falling apart and getting back up.</p>
       <div class="cta"><button class="btn p" data-play="0"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>play lighthouse</button><a class="btn g" href="https://open.spotify.com/artist/2YwkUSfIEphwkiw4DEV4Xy" target="_blank" rel="noopener">listen on spotify <span aria-hidden="true">↗</span></a></div>
-      <p class="also">also on <a href="https://music.apple.com/us/artist/liv-haibara/6850327063" target="_blank" rel="noopener">apple music</a> · <a href="https://music.amazon.de/artists/B0HX69C6KT/liv-haibara" target="_blank" rel="noopener">amazon music</a> · <a href="https://link.deezer.com/s/35kJtyClgADqCu5Z0cODc" target="_blank" rel="noopener">deezer</a> · <a href="https://music.youtube.com/channel/UCyN1_lPSwvFYfKbuVHLG92g" target="_blank" rel="noopener">youtube music</a></p></div>
+      <p class="also">also on <a href="https://music.apple.com/us/artist/liv-haibara/6850327063" target="_blank" rel="noopener">apple music</a> · <a href="https://music.amazon.de/artists/B0HX69C6KT/liv-haibara" target="_blank" rel="noopener">amazon music</a> · <a href="https://link.deezer.com/s/35kJtyClgADqCu5Z0cODc" target="_blank" rel="noopener">deezer</a> · <a href="https://music.youtube.com/channel/UCyN1_lPSwvFYfKbuVHLG92g" target="_blank" rel="noopener">youtube music</a> · <a href="https://song.link/s/69NpHTDMVccU5XKN0vVDu0" target="_blank" rel="noopener" aria-label="lighthouse on all platforms">more</a></p></div>
       <div class="strip" id="strip"></div>
     </div>
   </div>
@@ -239,7 +239,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
   <div class="player">
     <div class="cover"><video id="pv" src="video/dance.mp4" poster="video/dance.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><canvas id="viz"></canvas><em>ハイバラ</em><b id="cTitle">halfmoon</b></div>
     <div class="now">
-      <div class="meta"><small>Liv Haibara</small><h3 id="title">halfmoon</h3><button class="share" id="share" type="button">share this song <span aria-hidden="true">↗</span></button><button class="share lyrT" id="lyrT" type="button" aria-pressed="true">lyrics</button><a class="share lsn" id="lsSp" href="https://open.spotify.com/artist/2YwkUSfIEphwkiw4DEV4Xy" target="_blank" rel="noopener">spotify <span aria-hidden="true">↗</span></a><a class="share lsn" id="lsAm" href="https://music.apple.com/us/artist/liv-haibara/6850327063" target="_blank" rel="noopener">apple music <span aria-hidden="true">↗</span></a><div class="lyr" id="lyr" aria-live="off"></div></div>
+      <div class="meta"><small>Liv Haibara</small><h3 id="title">halfmoon</h3><button class="share" id="share" type="button">share this song <span aria-hidden="true">↗</span></button><button class="share lyrT" id="lyrT" type="button" aria-pressed="true">lyrics</button><a class="share lsn" id="lsSp" href="https://open.spotify.com/artist/2YwkUSfIEphwkiw4DEV4Xy" target="_blank" rel="noopener">spotify <span aria-hidden="true">↗</span></a><a class="share lsn" id="lsAm" href="https://music.apple.com/us/artist/liv-haibara/6850327063" target="_blank" rel="noopener">apple music <span aria-hidden="true">↗</span></a><a class="share lsn" id="lsAll" href="https://song.link/s/69NpHTDMVccU5XKN0vVDu0" target="_blank" rel="noopener">more <span aria-hidden="true">↗</span></a><div class="lyr" id="lyr" aria-live="off"></div></div>
       <div class="seek">
         <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
         <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
@@ -583,7 +583,7 @@ function nudgeTick(){
   const n=$("nudge");n.classList.add("on");setTimeout(()=>n.classList.remove("on"),10000);
 }
 $("nudgeX").onclick=()=>$("nudge").classList.remove("on");
-function lsnUpdate(){const t=tracks[i];$("lsSp").href=t.sp||SPOTIFY;$("lsAm").href=t.am||"https://music.apple.com/us/artist/liv-haibara/6850327063";$("lsSp").setAttribute("aria-label","listen to "+t.t+" on spotify");$("lsAm").setAttribute("aria-label","listen to "+t.t+" on apple music")}
+function lsnUpdate(){const t=tracks[i];const id=(t.sp||"").split("/track/")[1];$("lsAll").hidden=!id;if(id){$("lsAll").href="https://song.link/s/"+id;$("lsAll").setAttribute("aria-label","listen to "+t.t+" on all platforms")}$("lsSp").href=t.sp||SPOTIFY;$("lsAm").href=t.am||"https://music.apple.com/us/artist/liv-haibara/6850327063";$("lsSp").setAttribute("aria-label","listen to "+t.t+" on spotify");$("lsAm").setAttribute("aria-label","listen to "+t.t+" on apple music")}
 function lyrPrepare(){lsnUpdate();
   lyrKey=tracks[i].t;lyrEv=LRC[lyrKey]||[];lyrD=lyrBuild(lyrEv);lyrLine=-2;lyrAd=-2;
   $("lyr").innerHTML="";
