@@ -20,7 +20,7 @@ s = INDEX.read_text(encoding="utf8")
 
 DESC = ("Liv Haibara is a virtual singer-songwriter whose voice, look and music videos are created with ai. "
         "her songs are about growing up, falling apart and getting back up.")
-SAME_AS = ["https://www.youtube.com/@LivHaibara", "https://instagram.com/livhaibara"]
+SAME_AS = ["https://www.youtube.com/@LivHaibara", "https://instagram.com/livhaibara", "https://open.spotify.com/artist/2YwkUSfIEphwkiw4DEV4Xy", "https://music.apple.com/us/artist/liv-haibara/6850327063", "https://music.amazon.de/artists/B0HX69C6KT/liv-haibara", "https://link.deezer.com/s/35kJtyClgADqCu5Z0cODc", "https://music.youtube.com/channel/UCyN1_lPSwvFYfKbuVHLG92g"]
 # YouTube videos linked from the page: id, title, description, thumbnail, upload date
 VIDEOS = [
     ("roPny9lefkg", "low battery", "Video for low battery by Liv Haibara.", SITE + "img/dance.jpg", "2026-12-16"),
@@ -31,7 +31,7 @@ VIDEOS = [
 
 # ---- read songs and lyrics from the page
 tr = re.search(r"const tracks=\[(.*?)\n\];", s, re.S).group(1)
-tracks = [dict(t=m[1], d=m[2]) for m in re.finditer(r'\{t:"([^"]+)",d:"([^"]+)"', tr)]
+tracks = [dict(t=m[1], d=m[2], sp=m[3], am=m[4]) for m in re.finditer(r'\{t:"([^"]+)",d:"([^"]+)"(?:,sp:"([^"]+)",am:"([^"]+)")?', tr)]
 lrc = json.loads(re.search(r"const LRC=(\{.*?\});\n", s, re.S).group(1))
 slug = lambda t: re.sub(r"\s+", "-", t.lower())
 iso = lambda d: "PT%dM%02dS" % tuple(int(x) for x in d.split(":"))
@@ -50,7 +50,8 @@ graph = [
      "description": DESC, "image": SITE + "brand/og-a.jpg", "sameAs": SAME_AS,
      "track": {"@type": "ItemList", "numberOfItems": len(tracks), "itemListElement": [
          {"@type": "ListItem", "position": n + 1, "item": {"@type": "MusicRecording", "name": t["t"],
-          "duration": iso(t["d"]), "url": SITE + "#" + slug(t["t"]), "byArtist": liv}} for n, t in enumerate(tracks)]}},
+          "duration": iso(t["d"]), "url": SITE + "#" + slug(t["t"]), "byArtist": liv,
+          **({"sameAs": [t["sp"], t["am"]]} if t.get("sp") else {})}} for n, t in enumerate(tracks)]}},
 ] + [
     {"@type": "VideoObject", "name": "Liv Haibara – " + title, "description": desc, "thumbnailUrl": thumb,
      "uploadDate": date, "embedUrl": "https://www.youtube-nocookie.com/embed/" + yt,
@@ -86,14 +87,17 @@ INDEX.write_text(s, encoding="utf8")
 llms = ["# Liv Haibara", "", "> " + DESC, "",
         "Liv Haibara is a virtual artist: vocals, visuals and videos are made with ai, the stories she sings about are human. "
         "Official website: %s" % SITE, "", "## Songs", ""]
-llms += ["- [%s](%s#%s): song by Liv Haibara, %s, with synced lyrics on the website" % (t["t"], SITE, slug(t["t"]), t["d"]) for t in tracks]
+llms += ["- [%s](%s#%s): song by Liv Haibara, %s, with synced lyrics on the website%s" % (t["t"], SITE, slug(t["t"]), t["d"],
+          " · [spotify](%s) · [apple music](%s)" % (t["sp"], t["am"]) if t.get("sp") else "") for t in tracks]
 llms += ["", "## Videos", ""]
 llms += ["- [%s](https://www.youtube.com/watch?v=%s): %s" % (title, yt, desc) for yt, title, desc, _, _ in VIDEOS]
 # the "how Liv came alive" section of the page, as plain text
 how = re.search(r'<section class="how".*?</section>', s, re.S).group(0)
 paras = [html.unescape(re.sub(r"<[^>]+>", "", p)).strip() for p in re.findall(r'<p(?: class="k")?>(.*?)</p>', how, re.S)]
 llms += ["", "## How Liv came alive", ""] + [x for p in paras for x in (p, "")]
-llms += ["## Profiles", "", "- [YouTube](%s): music videos and songs" % SAME_AS[0], "- [Instagram](%s): @livhaibara" % SAME_AS[1],
+llms += ["## Listen", "", "- [Spotify](%s)" % SAME_AS[2], "- [Apple Music](%s)" % SAME_AS[3], "- [Amazon Music](%s)" % SAME_AS[4],
+         "- [Deezer](%s)" % SAME_AS[5], "- [YouTube Music](%s)" % SAME_AS[6], "",
+         "## Profiles", "", "- [YouTube](%s): music videos and songs" % SAME_AS[0], "- [Instagram](%s): @livhaibara" % SAME_AS[1],
          "", "## Contact", "", "- hello@livhaibara.com", ""]
 (ROOT / "llms.txt").write_text("\n".join(llms), encoding="utf8")
 print("ok:", [t["t"] for t in tracks])
