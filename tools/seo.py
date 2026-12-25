@@ -96,7 +96,7 @@ how = re.search(r'<section class="how".*?</section>', s, re.S).group(0)
 paras = [html.unescape(re.sub(r"<[^>]+>", "", p)).strip() for p in re.findall(r'<p(?: class="k")?>(.*?)</p>', how, re.S)]
 llms += ["", "## How Liv came alive", ""] + [x for p in paras for x in (p, "")]
 llms += ["## Listen", "", "- [Spotify](%s)" % SAME_AS[2], "- [Apple Music](%s)" % SAME_AS[3], "- [Amazon Music](%s)" % SAME_AS[4],
-         "- [Deezer](%s)" % SAME_AS[5], "- [YouTube Music](%s)" % SAME_AS[6], "",
+         "- [Deezer](%s)" % SAME_AS[5], "- [YouTube Music](%s)" % SAME_AS[6], "- [All platforms](https://artist.link/livhaibara)", "",
          "## Profiles", "", "- [YouTube](%s): music videos and songs" % SAME_AS[0], "- [Instagram](%s): @livhaibara" % SAME_AS[1],
          "", "## Contact", "", "- hello@livhaibara.com", ""]
 (ROOT / "llms.txt").write_text("\n".join(llms), encoding="utf8")
